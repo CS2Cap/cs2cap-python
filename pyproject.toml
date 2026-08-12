@@ -1,6 +1,6 @@
 [project]
 name = "cs2cap"
-version = "3.0.0"
+version = "3.1.0"
 description = "CS2Cap market data API client"
 authors = [
   {name = "CS2Cap", email = "support@cs2c.app"},

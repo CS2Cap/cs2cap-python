@@ -11,6 +11,7 @@ cs2cap/api/account_api_keys_api.py
 cs2cap/api/account_watchlist_api.py
 cs2cap/api/account_webhooks_api.py
 cs2cap/api/bids_api.py
+cs2cap/api/feed_api.py
 cs2cap/api/foreign_exchange_api.py
 cs2cap/api/images_api.py
 cs2cap/api/inventory_api.py
@@ -205,6 +206,7 @@ docs/ChildAPIKeyUpdateRequest.md
 docs/CursorPaginationMeta.md
 docs/ErrorResponse.md
 docs/FXRatesResponse.md
+docs/FeedApi.md
 docs/ForeignExchangeApi.md
 docs/ImagesApi.md
 docs/IndicatorDataCoverage.md
@@ -362,6 +364,7 @@ test/test_child_api_key_list_response.py
 test/test_child_api_key_update_request.py
 test/test_cursor_pagination_meta.py
 test/test_error_response.py
+test/test_feed_api.py
 test/test_foreign_exchange_api.py
 test/test_fx_rates_response.py
 test/test_images_api.py

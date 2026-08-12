@@ -59,6 +59,7 @@ class AllProviders(str, Enum):
     SKINSCOM = 'skinscom'
     SKINSMONKEY = 'skinsmonkey'
     SKINSWAP = 'skinswap'
+    SKINSWAP_T = 'skinswap_t'
     SKINVAULT = 'skinvault'
     STEAM = 'steam'
     SWAPGG = 'swapgg'

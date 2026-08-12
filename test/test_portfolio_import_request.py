@@ -37,7 +37,10 @@ class TestPortfolioImportRequest(unittest.TestCase):
             return PortfolioImportRequest(
                 asset_ids = [
                     ''
-                    ]
+                    ],
+                prices = {
+                    'key' : 0.0
+                    }
             )
         else:
             return PortfolioImportRequest(

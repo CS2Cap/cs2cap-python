@@ -26,7 +26,7 @@ Filters:
 
 Response:
 - opportunities ranked by estimated net profit in USD with buy-side and sell-side provider context
-- pagination total reflects the capped set of ranked opportunities, not a count of all possible matches
+- pagination total reflects every matching item across the market
 
 Tier: Quant-only.
 
@@ -113,6 +113,7 @@ Name | Type | Description  | Notes
 **429** | Rate limit exceeded (burst or monthly quota). |  * Retry-After - Seconds to wait before retrying when present. <br>  * X-RateLimit-Tier - Authenticated caller tier code when available. <br>  * X-RateLimit-Limit - Request limit for the rate-limit window that was exceeded. <br>  * X-RateLimit-Remaining - Remaining requests in the rate-limit window that was exceeded. <br>  * X-RateLimit-Reset - Seconds until the rate-limit window resets. <br>  |
 **422** | Request validation failed. The detail list contains field-specific validation errors. |  * X-RateLimit-Tier - Authenticated caller tier code when available. <br>  |
 **400** | Invalid cursor or unsupported cursor parameter. |  -  |
+**503** | FX rates or analytics database capacity are temporarily unavailable. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

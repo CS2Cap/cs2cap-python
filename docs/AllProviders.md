@@ -70,6 +70,8 @@ All available provider keys.  Members are generated from canonical endpoint meta
 
 * `SKINSWAP` (value: `'skinswap'`)
 
+* `SKINSWAP_T` (value: `'skinswap_t'`)
+
 * `SKINVAULT` (value: `'skinvault'`)
 
 * `STEAM` (value: `'steam'`)

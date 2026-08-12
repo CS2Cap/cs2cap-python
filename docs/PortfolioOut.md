@@ -9,6 +9,10 @@ Name | Type | Description | Notes
 **id** | **str** | Portfolio UUID. | 
 **name** | **str** | Display name. | 
 **item_count** | **int** | Number of items currently in the portfolio. | 
+**currency** | **str** | Portfolio base currency (ISO 4217). | [optional] [default to 'USD']
+**price_provider** | **str** |  | [optional] 
+**total_value** | **int** |  | [optional] 
+**change_24h_pct** | **float** |  | [optional] 
 **created_at** | **datetime** | When the portfolio was created. | 
 **updated_at** | **datetime** | When the portfolio was last modified. | 
 

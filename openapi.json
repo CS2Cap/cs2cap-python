@@ -2355,6 +2355,414 @@
         ]
       }
     },
+    "/v1/feed/prices": {
+      "get": {
+        "tags": [
+          "Feed"
+        ],
+        "summary": "Subscribe to Price Changes",
+        "description": "Server-Sent Events stream of price changes. An event fires when a provider refresh detects added, updated, or removed listings — granularity follows each provider's refresh cadence (typically minutes).\n\nDelivery is fire-and-forget: events during a disconnect are not replayed. On reconnect, fetch current state from `/v1/prices`, then resume the stream.\n\nPrices are in USD minor units (2550 = $25.50).",
+        "operationId": "subscribeToPriceChanges",
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "providers",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/AllProviders"
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Providers to stream. Repeatable, e.g. providers=steam&providers=csfloat. Omit to stream all providers.",
+              "title": "Providers"
+            },
+            "description": "Providers to stream. Repeatable, e.g. providers=steam&providers=csfloat. Omit to stream all providers."
+          },
+          {
+            "name": "item_ids",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "integer"
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Optional exact catalog item_id filter (repeatable). Prefer this over `market_hash_names` for phased items (Dopplers, Gammas), where one market_hash_name covers every phase but each phase has its own item_id.",
+              "title": "Item Ids"
+            },
+            "description": "Optional exact catalog item_id filter (repeatable). Prefer this over `market_hash_names` for phased items (Dopplers, Gammas), where one market_hash_name covers every phase but each phase has its own item_id."
+          },
+          {
+            "name": "market_hash_names",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Optional market_hash_name filter (repeatable). For a phased item this matches every phase; use `item_ids` to select one. Combined with `item_ids`, at most 100 values per connection.",
+              "title": "Market Hash Names"
+            },
+            "description": "Optional market_hash_name filter (repeatable). For a phased item this matches every phase; use `item_ids` to select one. Combined with `item_ids`, at most 100 values per connection."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Server-Sent Events stream. Emits a `ready` event on connect, then `prices.changed`/`bids.changed` events with changed items, plus `: ping` heartbeat comments roughly every 20 seconds.",
+            "content": {
+              "application/json": {
+                "schema": {}
+              },
+              "text/event-stream": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "event: ready\ndata: {\"providers\":[\"csfloat\"],\"item_ids_filter_count\":0,\"market_hash_names_filter_count\":0}\n\nevent: prices.changed\ndata: {\"provider\":\"csfloat\",\"seen_at\":\"2026-07-12T14:03:22+00:00\",\"items\":[{\"item_id\":4821,\"market_hash_name\":\"AK-47 | Redline (Field-Tested)\",\"price\":2550,\"qty\":3,\"phase\":null,\"change\":\"updated\"}]}\n\n"
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid authentication credentials.",
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "UNAUTHORIZED",
+                  "detail": "Missing Authorization header"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Authenticated but not permitted to access this resource.",
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "FORBIDDEN",
+                  "detail": "Account is disabled"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded (burst or monthly quota).",
+            "content": {
+              "application/json": {
+                "examples": {
+                  "burstRateLimit": {
+                    "summary": "Per-window rate limit exceeded",
+                    "value": {
+                      "code": "RATE_LIMIT_EXCEEDED",
+                      "detail": "Too Many Requests"
+                    }
+                  },
+                  "monthlyQuotaExceeded": {
+                    "summary": "Monthly quota exhausted",
+                    "value": {
+                      "code": "RATE_LIMIT_MONTHLY_QUOTA_EXCEEDED",
+                      "detail": "Monthly quota exceeded (500000/500000 requests)."
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "description": "Seconds to wait before retrying when present.",
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "X-RateLimit-Tier": {
+                "description": "Authenticated caller tier code.",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-RateLimit-Limit": {
+                "description": "Request limit for the rate-limit window that was exceeded.",
+                "schema": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "X-RateLimit-Remaining": {
+                "description": "Remaining requests in the rate-limit window that was exceeded.",
+                "schema": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "X-RateLimit-Reset": {
+                "description": "Seconds until the rate-limit window resets.",
+                "schema": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Request validation failed. The detail list contains field-specific validation errors.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationErrorResponse"
+                }
+              }
+            },
+            "headers": {
+              "X-RateLimit-Tier": {
+                "description": "Authenticated caller tier code when available.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/feed/bids": {
+      "get": {
+        "tags": [
+          "Feed"
+        ],
+        "summary": "Subscribe to Bid Changes",
+        "description": "Server-Sent Events stream of buy-order (bid) changes. Same contract as `/v1/feed/prices`: fire-and-forget delivery, provider-cadence granularity, USD minor units. On reconnect, fetch current state from `/v1/bids`.",
+        "operationId": "subscribeToBidChanges",
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "providers",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/AllProviders"
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Providers to stream. Repeatable, e.g. providers=steam&providers=csfloat. Omit to stream all providers.",
+              "title": "Providers"
+            },
+            "description": "Providers to stream. Repeatable, e.g. providers=steam&providers=csfloat. Omit to stream all providers."
+          },
+          {
+            "name": "item_ids",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "integer"
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Optional exact catalog item_id filter (repeatable). Prefer this over `market_hash_names` for phased items (Dopplers, Gammas), where one market_hash_name covers every phase but each phase has its own item_id.",
+              "title": "Item Ids"
+            },
+            "description": "Optional exact catalog item_id filter (repeatable). Prefer this over `market_hash_names` for phased items (Dopplers, Gammas), where one market_hash_name covers every phase but each phase has its own item_id."
+          },
+          {
+            "name": "market_hash_names",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Optional market_hash_name filter (repeatable). For a phased item this matches every phase; use `item_ids` to select one. Combined with `item_ids`, at most 100 values per connection.",
+              "title": "Market Hash Names"
+            },
+            "description": "Optional market_hash_name filter (repeatable). For a phased item this matches every phase; use `item_ids` to select one. Combined with `item_ids`, at most 100 values per connection."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Server-Sent Events stream. Emits a `ready` event on connect, then `prices.changed`/`bids.changed` events with changed items, plus `: ping` heartbeat comments roughly every 20 seconds.",
+            "content": {
+              "application/json": {
+                "schema": {}
+              },
+              "text/event-stream": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "event: ready\ndata: {\"providers\":[\"csfloat\"],\"item_ids_filter_count\":0,\"market_hash_names_filter_count\":0}\n\nevent: prices.changed\ndata: {\"provider\":\"csfloat\",\"seen_at\":\"2026-07-12T14:03:22+00:00\",\"items\":[{\"item_id\":4821,\"market_hash_name\":\"AK-47 | Redline (Field-Tested)\",\"price\":2550,\"qty\":3,\"phase\":null,\"change\":\"updated\"}]}\n\n"
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid authentication credentials.",
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "UNAUTHORIZED",
+                  "detail": "Missing Authorization header"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Authenticated but not permitted to access this resource.",
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "FORBIDDEN",
+                  "detail": "Account is disabled"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded (burst or monthly quota).",
+            "content": {
+              "application/json": {
+                "examples": {
+                  "burstRateLimit": {
+                    "summary": "Per-window rate limit exceeded",
+                    "value": {
+                      "code": "RATE_LIMIT_EXCEEDED",
+                      "detail": "Too Many Requests"
+                    }
+                  },
+                  "monthlyQuotaExceeded": {
+                    "summary": "Monthly quota exhausted",
+                    "value": {
+                      "code": "RATE_LIMIT_MONTHLY_QUOTA_EXCEEDED",
+                      "detail": "Monthly quota exceeded (500000/500000 requests)."
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "description": "Seconds to wait before retrying when present.",
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "X-RateLimit-Tier": {
+                "description": "Authenticated caller tier code.",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-RateLimit-Limit": {
+                "description": "Request limit for the rate-limit window that was exceeded.",
+                "schema": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "X-RateLimit-Remaining": {
+                "description": "Remaining requests in the rate-limit window that was exceeded.",
+                "schema": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "X-RateLimit-Reset": {
+                "description": "Seconds until the rate-limit window resets.",
+                "schema": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Request validation failed. The detail list contains field-specific validation errors.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationErrorResponse"
+                }
+              }
+            },
+            "headers": {
+              "X-RateLimit-Tier": {
+                "description": "Authenticated caller tier code when available.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/v1/sales": {
       "get": {
         "tags": [
@@ -7536,7 +7944,7 @@
           "Market Intelligence"
         ],
         "summary": "Get Arbitrage Opportunities",
-        "description": "Scan providers for cross-market arbitrage opportunities.\n\nFilters:\n- `min_spread_pct`\n- `providers_buy` and `providers_sell` (sell-side limited to buy-order providers)\n- offset pagination via `offset`\n\nResponse:\n- opportunities ranked by estimated net profit in USD with buy-side and sell-side provider context\n- pagination total reflects the capped set of ranked opportunities, not a count of all possible matches\n\nTier: Quant-only.",
+        "description": "Scan providers for cross-market arbitrage opportunities.\n\nFilters:\n- `min_spread_pct`\n- `providers_buy` and `providers_sell` (sell-side limited to buy-order providers)\n- offset pagination via `offset`\n\nResponse:\n- opportunities ranked by estimated net profit in USD with buy-side and sell-side provider context\n- pagination total reflects every matching item across the market\n\nTier: Quant-only.",
         "operationId": "getArbitrageOpportunities",
         "security": [
           {
@@ -7784,6 +8192,16 @@
           },
           "400": {
             "description": "Invalid cursor or unsupported cursor parameter.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "FX rates or analytics database capacity are temporarily unavailable.",
             "content": {
               "application/json": {
                 "schema": {
@@ -9535,6 +9953,32 @@
         "summary": "List Portfolios",
         "description": "List all named portfolios belonging to the authenticated user.",
         "operationId": "listPortfolios",
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "include",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "const": "value",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Set to 'value' to include total_value and change_24h_pct per portfolio.",
+              "title": "Include"
+            },
+            "description": "Set to 'value' to include total_value and change_24h_pct per portfolio."
+          }
+        ],
         "responses": {
           "200": {
             "description": "Successful Response",
@@ -9550,12 +9994,12 @@
             "description": "Missing or invalid authentication credentials.",
             "content": {
               "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                },
                 "example": {
                   "code": "UNAUTHORIZED",
                   "detail": "Missing Authorization header"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
                 }
               }
             }
@@ -9572,6 +10016,29 @@
           },
           "429": {
             "description": "Rate limit exceeded (burst or monthly quota).",
+            "content": {
+              "application/json": {
+                "examples": {
+                  "burstRateLimit": {
+                    "summary": "Per-window rate limit exceeded",
+                    "value": {
+                      "code": "RATE_LIMIT_EXCEEDED",
+                      "detail": "Too Many Requests"
+                    }
+                  },
+                  "monthlyQuotaExceeded": {
+                    "summary": "Monthly quota exhausted",
+                    "value": {
+                      "code": "RATE_LIMIT_MONTHLY_QUOTA_EXCEEDED",
+                      "detail": "Monthly quota exceeded (500000/500000 requests)."
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
             "headers": {
               "Retry-After": {
                 "description": "Seconds to wait before retrying when present.",
@@ -9590,50 +10057,34 @@
                 "description": "Request limit for the rate-limit window that was exceeded.",
                 "schema": {
                   "type": "integer",
-                  "minimum": 0.0
+                  "minimum": 0
                 }
               },
               "X-RateLimit-Remaining": {
                 "description": "Remaining requests in the rate-limit window that was exceeded.",
                 "schema": {
                   "type": "integer",
-                  "minimum": 0.0
+                  "minimum": 0
                 }
               },
               "X-RateLimit-Reset": {
                 "description": "Seconds until the rate-limit window resets.",
                 "schema": {
                   "type": "integer",
-                  "minimum": 0.0
-                }
-              }
-            },
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                },
-                "examples": {
-                  "burstRateLimit": {
-                    "summary": "Per-window rate limit exceeded",
-                    "value": {
-                      "code": "RATE_LIMIT_EXCEEDED",
-                      "detail": "Too Many Requests"
-                    }
-                  },
-                  "monthlyQuotaExceeded": {
-                    "summary": "Monthly quota exhausted",
-                    "value": {
-                      "code": "RATE_LIMIT_MONTHLY_QUOTA_EXCEEDED",
-                      "detail": "Monthly quota exceeded (500000/500000 requests)."
-                    }
-                  }
+                  "minimum": 0
                 }
               }
             }
           },
           "422": {
             "description": "Request validation failed. The detail list contains field-specific validation errors.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationErrorResponse"
+                }
+              }
+            },
             "headers": {
               "X-RateLimit-Tier": {
                 "description": "Authenticated caller tier code when available.",
@@ -9641,21 +10092,9 @@
                   "type": "string"
                 }
               }
-            },
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ValidationErrorResponse"
-                }
-              }
             }
           }
-        },
-        "security": [
-          {
-            "BearerAuth": []
-          }
-        ]
+        }
       },
       "post": {
         "tags": [
@@ -9664,15 +10103,20 @@
         "summary": "Create Portfolio",
         "description": "Create a new named portfolio. The maximum number of portfolios depends on your tier. Portfolios store items persistently and can be valued at any time.",
         "operationId": "createPortfolio",
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
         "requestBody": {
+          "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/PortfolioCreate"
               }
             }
-          },
-          "required": true
+          }
         },
         "responses": {
           "201": {
@@ -9689,12 +10133,12 @@
             "description": "Missing or invalid authentication credentials.",
             "content": {
               "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                },
                 "example": {
                   "code": "UNAUTHORIZED",
                   "detail": "Missing Authorization header"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
                 }
               }
             }
@@ -9711,6 +10155,29 @@
           },
           "429": {
             "description": "Rate limit exceeded (burst or monthly quota).",
+            "content": {
+              "application/json": {
+                "examples": {
+                  "burstRateLimit": {
+                    "summary": "Per-window rate limit exceeded",
+                    "value": {
+                      "code": "RATE_LIMIT_EXCEEDED",
+                      "detail": "Too Many Requests"
+                    }
+                  },
+                  "monthlyQuotaExceeded": {
+                    "summary": "Monthly quota exhausted",
+                    "value": {
+                      "code": "RATE_LIMIT_MONTHLY_QUOTA_EXCEEDED",
+                      "detail": "Monthly quota exceeded (500000/500000 requests)."
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
             "headers": {
               "Retry-After": {
                 "description": "Seconds to wait before retrying when present.",
@@ -9729,62 +10196,39 @@
                 "description": "Request limit for the rate-limit window that was exceeded.",
                 "schema": {
                   "type": "integer",
-                  "minimum": 0.0
+                  "minimum": 0
                 }
               },
               "X-RateLimit-Remaining": {
                 "description": "Remaining requests in the rate-limit window that was exceeded.",
                 "schema": {
                   "type": "integer",
-                  "minimum": 0.0
+                  "minimum": 0
                 }
               },
               "X-RateLimit-Reset": {
                 "description": "Seconds until the rate-limit window resets.",
                 "schema": {
                   "type": "integer",
-                  "minimum": 0.0
-                }
-              }
-            },
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                },
-                "examples": {
-                  "burstRateLimit": {
-                    "summary": "Per-window rate limit exceeded",
-                    "value": {
-                      "code": "RATE_LIMIT_EXCEEDED",
-                      "detail": "Too Many Requests"
-                    }
-                  },
-                  "monthlyQuotaExceeded": {
-                    "summary": "Monthly quota exhausted",
-                    "value": {
-                      "code": "RATE_LIMIT_MONTHLY_QUOTA_EXCEEDED",
-                      "detail": "Monthly quota exceeded (500000/500000 requests)."
-                    }
-                  }
+                  "minimum": 0
                 }
               }
             }
           },
           "422": {
             "description": "Request validation failed. The detail list contains field-specific validation errors.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationErrorResponse"
+                }
+              }
+            },
             "headers": {
               "X-RateLimit-Tier": {
                 "description": "Authenticated caller tier code when available.",
                 "schema": {
                   "type": "string"
-                }
-              }
-            },
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ValidationErrorResponse"
                 }
               }
             }
@@ -9799,12 +10243,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "BearerAuth": []
-          }
-        ]
+        }
       }
     },
     "/v1/portfolio/{portfolio_id}": {
@@ -9963,7 +10402,7 @@
           "Portfolio"
         ],
         "summary": "Import Steam Inventory",
-        "description": "Import items from the user's Steam inventory into a portfolio. Optionally supply `asset_ids` to import only specific items. Items already present (by Steam asset ID) are skipped. Items not matched in the CS2C catalog are returned in `unresolved` and are not stored.",
+        "description": "Import items from the user's Steam inventory into a portfolio. Optionally supply `asset_ids` to import only specific items. Items already present (by Steam asset ID) are skipped. Items not matched in the CS2C catalog are returned in `unresolved` and are not stored. Optionally supply `prices` to record a matching 'buy' transaction (dated today, marketplace 'steam') for each newly imported asset, giving imports cost basis.",
         "operationId": "importSteamInventory",
         "security": [
           {
@@ -10655,12 +11094,18 @@
             "in": "query",
             "required": false,
             "schema": {
-              "type": "string",
-              "description": "Target currency code.",
-              "default": "USD",
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Target currency code. Defaults to the portfolio's base currency.",
               "title": "Currency"
             },
-            "description": "Target currency code."
+            "description": "Target currency code. Defaults to the portfolio's base currency."
           },
           {
             "name": "providers",
@@ -10901,12 +11346,18 @@
             "in": "query",
             "required": false,
             "schema": {
-              "type": "string",
-              "description": "Target currency code.",
-              "default": "USD",
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Target currency code. Defaults to the portfolio's base currency.",
               "title": "Currency"
             },
-            "description": "Target currency code."
+            "description": "Target currency code. Defaults to the portfolio's base currency."
           },
           {
             "name": "providers",
@@ -12531,6 +12982,7 @@
           "skinscom",
           "skinsmonkey",
           "skinswap",
+          "skinswap_t",
           "skinvault",
           "steam",
           "swapgg",
@@ -15413,7 +15865,7 @@
               }
             ],
             "title": "Best Bid Usd",
-            "description": "Best bid price in USD major units."
+            "description": "Highest eligible bid in USD major units, excluding same-provider bids greater than or equal to the current ask."
           },
           "avg_spread_pct": {
             "anyOf": [
@@ -15605,7 +16057,7 @@
               }
             ],
             "title": "Listing Score",
-            "description": "Listing-count component score."
+            "description": "Fresh competitive listing-depth component score (0-15)."
           },
           "gap_score": {
             "anyOf": [
@@ -15617,7 +16069,7 @@
               }
             ],
             "title": "Gap Score",
-            "description": "Gap component score."
+            "description": "Fee-adjusted same-provider execution-quality component score (0-25)."
           },
           "volume_score": {
             "anyOf": [
@@ -15629,7 +16081,7 @@
               }
             ],
             "title": "Volume Score",
-            "description": "Volume component score."
+            "description": "Smoothed confirmed sales-velocity component score (0-45)."
           },
           "stability_score": {
             "anyOf": [
@@ -15641,7 +16093,7 @@
               }
             ],
             "title": "Stability Score",
-            "description": "24h price stability bonus (0-8)."
+            "description": "Provider-normalized 24h price-stability component score (0-5)."
           },
           "external_score": {
             "anyOf": [
@@ -15653,7 +16105,7 @@
               }
             ],
             "title": "External Score",
-            "description": "External confirmation component score (0-25): Steam volume + Buff163 depth."
+            "description": "Provider and sales-data coverage confidence score (0-10)."
           },
           "liquidity_last_updated": {
             "anyOf": [
@@ -15805,7 +16257,7 @@
           "timeframe": {
             "type": "string",
             "title": "Timeframe",
-            "description": "Liquidity scoring horizon used for this query. Controls which depletion volume window (24h, 7d, or 30d) feeds the liquidity volume score. Does not affect price change fields, bid/ask values, spread, or trade counts."
+            "description": "Requested liquidity horizon. Liquidity v2 currently normalizes all requests to its canonical 24h score, which smooths confirmed 24h/7d/30d sales evidence."
           }
         },
         "type": "object",
@@ -16151,6 +16603,22 @@
             ],
             "title": "Asset Ids",
             "description": "Steam asset IDs to import. Omit to import the entire inventory. Only items resolvable in the CS2C catalog are stored."
+          },
+          "prices": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "type": "integer",
+                  "minimum": 0.0
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Prices",
+            "description": "Optional per-unit purchase price in minor units, keyed by Steam asset ID. Each imported asset with a price gets a matching 'buy' transaction (dated today, marketplace 'steam', portfolio base currency) so imports carry cost basis."
           }
         },
         "additionalProperties": false,
@@ -16520,6 +16988,48 @@
             "type": "integer",
             "title": "Item Count",
             "description": "Number of items currently in the portfolio."
+          },
+          "currency": {
+            "type": "string",
+            "title": "Currency",
+            "description": "Portfolio base currency (ISO 4217).",
+            "default": "USD"
+          },
+          "price_provider": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Price Provider",
+            "description": "Pinned pricing provider key, or null for best ask across all providers."
+          },
+          "total_value": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Total Value",
+            "description": "Current total value in minor units of the base currency. Only present when the list endpoint is called with include=value."
+          },
+          "change_24h_pct": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Change 24H Pct",
+            "description": "Percent change vs the previous daily close. Only present with include=value when a previous close exists."
           },
           "created_at": {
             "type": "string",

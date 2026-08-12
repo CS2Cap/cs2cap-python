@@ -38,6 +38,10 @@ class TestPortfolioOut(unittest.TestCase):
                 id = '',
                 name = '',
                 item_count = 56,
+                currency = 'USD',
+                price_provider = '',
+                total_value = 56,
+                change_24h_pct = 1.337,
                 created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
                 updated_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f')
             )

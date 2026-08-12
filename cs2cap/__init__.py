@@ -14,7 +14,7 @@
 """  # noqa: E501
 
 
-__version__ = "3.0.0"
+__version__ = "3.1.0"
 
 # Define package exports
 __all__ = [
@@ -23,6 +23,7 @@ __all__ = [
     "AccountWatchlistApi",
     "AccountWebhooksApi",
     "BidsApi",
+    "FeedApi",
     "ForeignExchangeApi",
     "ImagesApi",
     "InventoryApi",
@@ -186,6 +187,7 @@ from cs2cap.api.account_alerts_api import AccountAlertsApi as AccountAlertsApi
 from cs2cap.api.account_watchlist_api import AccountWatchlistApi as AccountWatchlistApi
 from cs2cap.api.account_webhooks_api import AccountWebhooksApi as AccountWebhooksApi
 from cs2cap.api.bids_api import BidsApi as BidsApi
+from cs2cap.api.feed_api import FeedApi as FeedApi
 from cs2cap.api.foreign_exchange_api import ForeignExchangeApi as ForeignExchangeApi
 from cs2cap.api.images_api import ImagesApi as ImagesApi
 from cs2cap.api.inventory_api import InventoryApi as InventoryApi
@@ -346,3 +348,6 @@ from cs2cap.models.webhook_endpoints_response import WebhookEndpointsResponse as
 from cs2cap.models.webhook_secret_response import WebhookSecretResponse as WebhookSecretResponse
 from cs2cap.models.webhook_update_request import WebhookUpdateRequest as WebhookUpdateRequest
 
+from cs2cap.feed import FeedEvent as FeedEvent
+from cs2cap.feed import FeedItemChange as FeedItemChange
+from cs2cap.feed import FeedStream as FeedStream

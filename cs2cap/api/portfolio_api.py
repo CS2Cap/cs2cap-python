@@ -1526,7 +1526,7 @@ class PortfolioApi:
     def get_portfolio_value(
         self,
         portfolio_id: UUID,
-        currency: Annotated[Optional[StrictStr], Field(description="Target currency code.")] = None,
+        currency: Annotated[Optional[StrictStr], Field(description="Target currency code. Defaults to the portfolio's base currency.")] = None,
         providers: Annotated[Optional[List[StrictStr]], Field(description="Provider keys to include. Repeat to pass multiple, e.g. providers=steam&providers=skinport. Omit for all providers.")] = None,
         _request_timeout: Union[
             None,
@@ -1547,7 +1547,7 @@ class PortfolioApi:
 
         :param portfolio_id: (required)
         :type portfolio_id: UUID
-        :param currency: Target currency code.
+        :param currency: Target currency code. Defaults to the portfolio's base currency.
         :type currency: str
         :param providers: Provider keys to include. Repeat to pass multiple, e.g. providers=steam&providers=skinport. Omit for all providers.
         :type providers: List[str]
@@ -1606,7 +1606,7 @@ class PortfolioApi:
     def get_portfolio_value_with_http_info(
         self,
         portfolio_id: UUID,
-        currency: Annotated[Optional[StrictStr], Field(description="Target currency code.")] = None,
+        currency: Annotated[Optional[StrictStr], Field(description="Target currency code. Defaults to the portfolio's base currency.")] = None,
         providers: Annotated[Optional[List[StrictStr]], Field(description="Provider keys to include. Repeat to pass multiple, e.g. providers=steam&providers=skinport. Omit for all providers.")] = None,
         _request_timeout: Union[
             None,
@@ -1627,7 +1627,7 @@ class PortfolioApi:
 
         :param portfolio_id: (required)
         :type portfolio_id: UUID
-        :param currency: Target currency code.
+        :param currency: Target currency code. Defaults to the portfolio's base currency.
         :type currency: str
         :param providers: Provider keys to include. Repeat to pass multiple, e.g. providers=steam&providers=skinport. Omit for all providers.
         :type providers: List[str]
@@ -1686,7 +1686,7 @@ class PortfolioApi:
     def get_portfolio_value_without_preload_content(
         self,
         portfolio_id: UUID,
-        currency: Annotated[Optional[StrictStr], Field(description="Target currency code.")] = None,
+        currency: Annotated[Optional[StrictStr], Field(description="Target currency code. Defaults to the portfolio's base currency.")] = None,
         providers: Annotated[Optional[List[StrictStr]], Field(description="Provider keys to include. Repeat to pass multiple, e.g. providers=steam&providers=skinport. Omit for all providers.")] = None,
         _request_timeout: Union[
             None,
@@ -1707,7 +1707,7 @@ class PortfolioApi:
 
         :param portfolio_id: (required)
         :type portfolio_id: UUID
-        :param currency: Target currency code.
+        :param currency: Target currency code. Defaults to the portfolio's base currency.
         :type currency: str
         :param providers: Provider keys to include. Repeat to pass multiple, e.g. providers=steam&providers=skinport. Omit for all providers.
         :type providers: List[str]
@@ -1840,7 +1840,7 @@ class PortfolioApi:
         start_date: Annotated[Optional[date], Field(description="Inclusive UTC start date (YYYY-MM-DD).")] = None,
         end_date: Annotated[Optional[date], Field(description="Inclusive UTC end date (YYYY-MM-DD). Defaults to today.")] = None,
         lookback: Annotated[Optional[StrictStr], Field(description="Optional lookback in days, e.g. `30d`. Overrides start_date.")] = None,
-        currency: Annotated[Optional[StrictStr], Field(description="Target currency code.")] = None,
+        currency: Annotated[Optional[StrictStr], Field(description="Target currency code. Defaults to the portfolio's base currency.")] = None,
         providers: Annotated[Optional[List[StrictStr]], Field(description="Provider keys to include. Repeat to pass multiple, e.g. providers=steam&providers=skinport. Omit for all providers.")] = None,
         limit: Annotated[Optional[Annotated[int, Field(strict=True, ge=1)]], Field(description="Maximum number of daily points to return.")] = None,
         cursor: Annotated[Optional[StrictStr], Field(description="Opaque cursor from `pagination.next_cursor`.")] = None,
@@ -1870,7 +1870,7 @@ class PortfolioApi:
         :type end_date: date
         :param lookback: Optional lookback in days, e.g. `30d`. Overrides start_date.
         :type lookback: str
-        :param currency: Target currency code.
+        :param currency: Target currency code. Defaults to the portfolio's base currency.
         :type currency: str
         :param providers: Provider keys to include. Repeat to pass multiple, e.g. providers=steam&providers=skinport. Omit for all providers.
         :type providers: List[str]
@@ -1945,7 +1945,7 @@ class PortfolioApi:
         start_date: Annotated[Optional[date], Field(description="Inclusive UTC start date (YYYY-MM-DD).")] = None,
         end_date: Annotated[Optional[date], Field(description="Inclusive UTC end date (YYYY-MM-DD). Defaults to today.")] = None,
         lookback: Annotated[Optional[StrictStr], Field(description="Optional lookback in days, e.g. `30d`. Overrides start_date.")] = None,
-        currency: Annotated[Optional[StrictStr], Field(description="Target currency code.")] = None,
+        currency: Annotated[Optional[StrictStr], Field(description="Target currency code. Defaults to the portfolio's base currency.")] = None,
         providers: Annotated[Optional[List[StrictStr]], Field(description="Provider keys to include. Repeat to pass multiple, e.g. providers=steam&providers=skinport. Omit for all providers.")] = None,
         limit: Annotated[Optional[Annotated[int, Field(strict=True, ge=1)]], Field(description="Maximum number of daily points to return.")] = None,
         cursor: Annotated[Optional[StrictStr], Field(description="Opaque cursor from `pagination.next_cursor`.")] = None,
@@ -1975,7 +1975,7 @@ class PortfolioApi:
         :type end_date: date
         :param lookback: Optional lookback in days, e.g. `30d`. Overrides start_date.
         :type lookback: str
-        :param currency: Target currency code.
+        :param currency: Target currency code. Defaults to the portfolio's base currency.
         :type currency: str
         :param providers: Provider keys to include. Repeat to pass multiple, e.g. providers=steam&providers=skinport. Omit for all providers.
         :type providers: List[str]
@@ -2050,7 +2050,7 @@ class PortfolioApi:
         start_date: Annotated[Optional[date], Field(description="Inclusive UTC start date (YYYY-MM-DD).")] = None,
         end_date: Annotated[Optional[date], Field(description="Inclusive UTC end date (YYYY-MM-DD). Defaults to today.")] = None,
         lookback: Annotated[Optional[StrictStr], Field(description="Optional lookback in days, e.g. `30d`. Overrides start_date.")] = None,
-        currency: Annotated[Optional[StrictStr], Field(description="Target currency code.")] = None,
+        currency: Annotated[Optional[StrictStr], Field(description="Target currency code. Defaults to the portfolio's base currency.")] = None,
         providers: Annotated[Optional[List[StrictStr]], Field(description="Provider keys to include. Repeat to pass multiple, e.g. providers=steam&providers=skinport. Omit for all providers.")] = None,
         limit: Annotated[Optional[Annotated[int, Field(strict=True, ge=1)]], Field(description="Maximum number of daily points to return.")] = None,
         cursor: Annotated[Optional[StrictStr], Field(description="Opaque cursor from `pagination.next_cursor`.")] = None,
@@ -2080,7 +2080,7 @@ class PortfolioApi:
         :type end_date: date
         :param lookback: Optional lookback in days, e.g. `30d`. Overrides start_date.
         :type lookback: str
-        :param currency: Target currency code.
+        :param currency: Target currency code. Defaults to the portfolio's base currency.
         :type currency: str
         :param providers: Provider keys to include. Repeat to pass multiple, e.g. providers=steam&providers=skinport. Omit for all providers.
         :type providers: List[str]
@@ -2287,7 +2287,7 @@ class PortfolioApi:
     ) -> PortfolioImportResult:
         """Import Steam Inventory
 
-        Import items from the user's Steam inventory into a portfolio. Optionally supply `asset_ids` to import only specific items. Items already present (by Steam asset ID) are skipped. Items not matched in the CS2C catalog are returned in `unresolved` and are not stored.
+        Import items from the user's Steam inventory into a portfolio. Optionally supply `asset_ids` to import only specific items. Items already present (by Steam asset ID) are skipped. Items not matched in the CS2C catalog are returned in `unresolved` and are not stored. Optionally supply `prices` to record a matching 'buy' transaction (dated today, marketplace 'steam') for each newly imported asset, giving imports cost basis.
 
         :param portfolio_id: (required)
         :type portfolio_id: UUID
@@ -2364,7 +2364,7 @@ class PortfolioApi:
     ) -> ApiResponse[PortfolioImportResult]:
         """Import Steam Inventory
 
-        Import items from the user's Steam inventory into a portfolio. Optionally supply `asset_ids` to import only specific items. Items already present (by Steam asset ID) are skipped. Items not matched in the CS2C catalog are returned in `unresolved` and are not stored.
+        Import items from the user's Steam inventory into a portfolio. Optionally supply `asset_ids` to import only specific items. Items already present (by Steam asset ID) are skipped. Items not matched in the CS2C catalog are returned in `unresolved` and are not stored. Optionally supply `prices` to record a matching 'buy' transaction (dated today, marketplace 'steam') for each newly imported asset, giving imports cost basis.
 
         :param portfolio_id: (required)
         :type portfolio_id: UUID
@@ -2441,7 +2441,7 @@ class PortfolioApi:
     ) -> RESTResponseType:
         """Import Steam Inventory
 
-        Import items from the user's Steam inventory into a portfolio. Optionally supply `asset_ids` to import only specific items. Items already present (by Steam asset ID) are skipped. Items not matched in the CS2C catalog are returned in `unresolved` and are not stored.
+        Import items from the user's Steam inventory into a portfolio. Optionally supply `asset_ids` to import only specific items. Items already present (by Steam asset ID) are skipped. Items not matched in the CS2C catalog are returned in `unresolved` and are not stored. Optionally supply `prices` to record a matching 'buy' transaction (dated today, marketplace 'steam') for each newly imported asset, giving imports cost basis.
 
         :param portfolio_id: (required)
         :type portfolio_id: UUID
@@ -2853,6 +2853,7 @@ class PortfolioApi:
     @validate_call
     def list_portfolios(
         self,
+        include: Annotated[Optional[StrictStr], Field(description="Set to 'value' to include total_value and change_24h_pct per portfolio.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2870,6 +2871,8 @@ class PortfolioApi:
 
         List all named portfolios belonging to the authenticated user.
 
+        :param include: Set to 'value' to include total_value and change_24h_pct per portfolio.
+        :type include: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2893,6 +2896,7 @@ class PortfolioApi:
         """ # noqa: E501
 
         _param = self._list_portfolios_serialize(
+            include=include,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2920,6 +2924,7 @@ class PortfolioApi:
     @validate_call
     def list_portfolios_with_http_info(
         self,
+        include: Annotated[Optional[StrictStr], Field(description="Set to 'value' to include total_value and change_24h_pct per portfolio.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2937,6 +2942,8 @@ class PortfolioApi:
 
         List all named portfolios belonging to the authenticated user.
 
+        :param include: Set to 'value' to include total_value and change_24h_pct per portfolio.
+        :type include: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2960,6 +2967,7 @@ class PortfolioApi:
         """ # noqa: E501
 
         _param = self._list_portfolios_serialize(
+            include=include,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2987,6 +2995,7 @@ class PortfolioApi:
     @validate_call
     def list_portfolios_without_preload_content(
         self,
+        include: Annotated[Optional[StrictStr], Field(description="Set to 'value' to include total_value and change_24h_pct per portfolio.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3004,6 +3013,8 @@ class PortfolioApi:
 
         List all named portfolios belonging to the authenticated user.
 
+        :param include: Set to 'value' to include total_value and change_24h_pct per portfolio.
+        :type include: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -3027,6 +3038,7 @@ class PortfolioApi:
         """ # noqa: E501
 
         _param = self._list_portfolios_serialize(
+            include=include,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -3049,6 +3061,7 @@ class PortfolioApi:
 
     def _list_portfolios_serialize(
         self,
+        include,
         _request_auth,
         _content_type,
         _headers,
@@ -3071,6 +3084,10 @@ class PortfolioApi:
 
         # process the path parameters
         # process the query parameters
+        if include is not None:
+            
+            _query_params.append(('include', include))
+            
         # process the header parameters
         # process the form parameters
         # process the body parameter

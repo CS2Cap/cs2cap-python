@@ -7,6 +7,7 @@ Request body for POST /v1/portfolio/{portfolio_id}/import.
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **asset_ids** | **List[str]** |  | [optional] 
+**prices** | **Dict[str, int]** |  | [optional] 
 
 ## Example
 

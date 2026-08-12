@@ -36,6 +36,24 @@ with cs2cap.ApiClient(configuration) as client:
     print(client.sanitize_for_serialization(response))
 ```
 
+## Real-time feeds
+
+`FeedStream` subscribes to the price and bid feeds over Server-Sent Events and yields
+decoded events as they arrive. Requires a Quant-tier key.
+
+```python
+with cs2cap.ApiClient(configuration) as client:
+    feed = cs2cap.FeedStream(client)
+
+    for event in feed.stream_prices(providers=["steam"], item_ids=[17464]):
+        for item in event.items:
+            print(event.provider, item.item_id, item.change, item.price)
+```
+
+Use `feed.stream_bids(...)` for buy-order changes. Leaving the loop closes the
+connection. The feed has no replay buffer, so re-fetch current state from `/prices` or
+`/bids` before reconnecting.
+
 ## Documentation
 
 Full endpoint reference, guides, and tier details are at

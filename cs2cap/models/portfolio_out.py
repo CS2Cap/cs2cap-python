@@ -18,8 +18,8 @@ import re  # noqa: F401
 import json
 
 from datetime import datetime
-from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
-from typing import Any, ClassVar, Dict, List
+from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt, StrictStr
+from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -30,9 +30,13 @@ class PortfolioOut(BaseModel):
     id: StrictStr = Field(description="Portfolio UUID.")
     name: StrictStr = Field(description="Display name.")
     item_count: StrictInt = Field(description="Number of items currently in the portfolio.")
+    currency: Optional[StrictStr] = Field(default='USD', description="Portfolio base currency (ISO 4217).")
+    price_provider: Optional[StrictStr] = None
+    total_value: Optional[StrictInt] = None
+    change_24h_pct: Optional[Union[StrictFloat, StrictInt]] = None
     created_at: datetime = Field(description="When the portfolio was created.")
     updated_at: datetime = Field(description="When the portfolio was last modified.")
-    __properties: ClassVar[List[str]] = ["id", "name", "item_count", "created_at", "updated_at"]
+    __properties: ClassVar[List[str]] = ["id", "name", "item_count", "currency", "price_provider", "total_value", "change_24h_pct", "created_at", "updated_at"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -73,6 +77,21 @@ class PortfolioOut(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # set to None if price_provider (nullable) is None
+        # and model_fields_set contains the field
+        if self.price_provider is None and "price_provider" in self.model_fields_set:
+            _dict['price_provider'] = None
+
+        # set to None if total_value (nullable) is None
+        # and model_fields_set contains the field
+        if self.total_value is None and "total_value" in self.model_fields_set:
+            _dict['total_value'] = None
+
+        # set to None if change_24h_pct (nullable) is None
+        # and model_fields_set contains the field
+        if self.change_24h_pct is None and "change_24h_pct" in self.model_fields_set:
+            _dict['change_24h_pct'] = None
+
         return _dict
 
     @classmethod
@@ -88,6 +107,10 @@ class PortfolioOut(BaseModel):
             "id": obj.get("id"),
             "name": obj.get("name"),
             "item_count": obj.get("item_count"),
+            "currency": obj.get("currency") if obj.get("currency") is not None else 'USD',
+            "price_provider": obj.get("price_provider"),
+            "total_value": obj.get("total_value"),
+            "change_24h_pct": obj.get("change_24h_pct"),
             "created_at": obj.get("created_at"),
             "updated_at": obj.get("updated_at")
         })

@@ -69,7 +69,7 @@ class MarketIntelligenceApi:
     ) -> MarketArbitrageResponse:
         """Get Arbitrage Opportunities
 
-        Scan providers for cross-market arbitrage opportunities.  Filters: - `min_spread_pct` - `providers_buy` and `providers_sell` (sell-side limited to buy-order providers) - offset pagination via `offset`  Response: - opportunities ranked by estimated net profit in USD with buy-side and sell-side provider context - pagination total reflects the capped set of ranked opportunities, not a count of all possible matches  Tier: Quant-only.
+        Scan providers for cross-market arbitrage opportunities.  Filters: - `min_spread_pct` - `providers_buy` and `providers_sell` (sell-side limited to buy-order providers) - offset pagination via `offset`  Response: - opportunities ranked by estimated net profit in USD with buy-side and sell-side provider context - pagination total reflects every matching item across the market  Tier: Quant-only.
 
         :param limit: Maximum number of results to return. Defaults to the effective tier cap.
         :type limit: int
@@ -122,6 +122,7 @@ class MarketIntelligenceApi:
             '429': "ErrorResponse",
             '422': "ValidationErrorResponse",
             '400': "ErrorResponse",
+            '503': "ErrorResponse",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -157,7 +158,7 @@ class MarketIntelligenceApi:
     ) -> ApiResponse[MarketArbitrageResponse]:
         """Get Arbitrage Opportunities
 
-        Scan providers for cross-market arbitrage opportunities.  Filters: - `min_spread_pct` - `providers_buy` and `providers_sell` (sell-side limited to buy-order providers) - offset pagination via `offset`  Response: - opportunities ranked by estimated net profit in USD with buy-side and sell-side provider context - pagination total reflects the capped set of ranked opportunities, not a count of all possible matches  Tier: Quant-only.
+        Scan providers for cross-market arbitrage opportunities.  Filters: - `min_spread_pct` - `providers_buy` and `providers_sell` (sell-side limited to buy-order providers) - offset pagination via `offset`  Response: - opportunities ranked by estimated net profit in USD with buy-side and sell-side provider context - pagination total reflects every matching item across the market  Tier: Quant-only.
 
         :param limit: Maximum number of results to return. Defaults to the effective tier cap.
         :type limit: int
@@ -210,6 +211,7 @@ class MarketIntelligenceApi:
             '429': "ErrorResponse",
             '422': "ValidationErrorResponse",
             '400': "ErrorResponse",
+            '503': "ErrorResponse",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -245,7 +247,7 @@ class MarketIntelligenceApi:
     ) -> RESTResponseType:
         """Get Arbitrage Opportunities
 
-        Scan providers for cross-market arbitrage opportunities.  Filters: - `min_spread_pct` - `providers_buy` and `providers_sell` (sell-side limited to buy-order providers) - offset pagination via `offset`  Response: - opportunities ranked by estimated net profit in USD with buy-side and sell-side provider context - pagination total reflects the capped set of ranked opportunities, not a count of all possible matches  Tier: Quant-only.
+        Scan providers for cross-market arbitrage opportunities.  Filters: - `min_spread_pct` - `providers_buy` and `providers_sell` (sell-side limited to buy-order providers) - offset pagination via `offset`  Response: - opportunities ranked by estimated net profit in USD with buy-side and sell-side provider context - pagination total reflects every matching item across the market  Tier: Quant-only.
 
         :param limit: Maximum number of results to return. Defaults to the effective tier cap.
         :type limit: int
@@ -298,6 +300,7 @@ class MarketIntelligenceApi:
             '429': "ErrorResponse",
             '422': "ValidationErrorResponse",
             '400': "ErrorResponse",
+            '503': "ErrorResponse",
         }
         response_data = self.api_client.call_api(
             *_param,

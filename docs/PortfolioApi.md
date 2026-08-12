@@ -478,7 +478,7 @@ with cs2cap.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = cs2cap.PortfolioApi(api_client)
     portfolio_id = UUID('38400000-8cf0-11bd-b23e-10b96e4ef00d') # UUID | 
-    currency = 'USD' # str | Target currency code. (optional) (default to 'USD')
+    currency = 'currency_example' # str | Target currency code. Defaults to the portfolio's base currency. (optional)
     providers = ['providers_example'] # List[str] | Provider keys to include. Repeat to pass multiple, e.g. providers=steam&providers=skinport. Omit for all providers. (optional)
 
     try:
@@ -498,7 +498,7 @@ with cs2cap.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **portfolio_id** | **UUID**|  | 
- **currency** | **str**| Target currency code. | [optional] [default to &#39;USD&#39;]
+ **currency** | **str**| Target currency code. Defaults to the portfolio&#39;s base currency. | [optional] 
  **providers** | [**List[str]**](str.md)| Provider keys to include. Repeat to pass multiple, e.g. providers&#x3D;steam&amp;providers&#x3D;skinport. Omit for all providers. | [optional] 
 
 ### Return type
@@ -568,7 +568,7 @@ with cs2cap.ApiClient(configuration) as api_client:
     start_date = '2013-10-20' # date | Inclusive UTC start date (YYYY-MM-DD). (optional)
     end_date = '2013-10-20' # date | Inclusive UTC end date (YYYY-MM-DD). Defaults to today. (optional)
     lookback = 'lookback_example' # str | Optional lookback in days, e.g. `30d`. Overrides start_date. (optional)
-    currency = 'USD' # str | Target currency code. (optional) (default to 'USD')
+    currency = 'currency_example' # str | Target currency code. Defaults to the portfolio's base currency. (optional)
     providers = ['providers_example'] # List[str] | Provider keys to include. Repeat to pass multiple, e.g. providers=steam&providers=skinport. Omit for all providers. (optional)
     limit = 56 # int | Maximum number of daily points to return. (optional)
     cursor = 'cursor_example' # str | Opaque cursor from `pagination.next_cursor`. (optional)
@@ -594,7 +594,7 @@ Name | Type | Description  | Notes
  **start_date** | **date**| Inclusive UTC start date (YYYY-MM-DD). | [optional] 
  **end_date** | **date**| Inclusive UTC end date (YYYY-MM-DD). Defaults to today. | [optional] 
  **lookback** | **str**| Optional lookback in days, e.g. &#x60;30d&#x60;. Overrides start_date. | [optional] 
- **currency** | **str**| Target currency code. | [optional] [default to &#39;USD&#39;]
+ **currency** | **str**| Target currency code. Defaults to the portfolio&#39;s base currency. | [optional] 
  **providers** | [**List[str]**](str.md)| Provider keys to include. Repeat to pass multiple, e.g. providers&#x3D;steam&amp;providers&#x3D;skinport. Omit for all providers. | [optional] 
  **limit** | **int**| Maximum number of daily points to return. | [optional] 
  **cursor** | **str**| Opaque cursor from &#x60;pagination.next_cursor&#x60;. | [optional] 
@@ -632,7 +632,7 @@ Name | Type | Description  | Notes
 
 Import Steam Inventory
 
-Import items from the user's Steam inventory into a portfolio. Optionally supply `asset_ids` to import only specific items. Items already present (by Steam asset ID) are skipped. Items not matched in the CS2C catalog are returned in `unresolved` and are not stored.
+Import items from the user's Steam inventory into a portfolio. Optionally supply `asset_ids` to import only specific items. Items already present (by Steam asset ID) are skipped. Items not matched in the CS2C catalog are returned in `unresolved` and are not stored. Optionally supply `prices` to record a matching 'buy' transaction (dated today, marketplace 'steam') for each newly imported asset, giving imports cost basis.
 
 ### Example
 
@@ -798,7 +798,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **list_portfolios**
-> PortfolioListResponse list_portfolios()
+> PortfolioListResponse list_portfolios(include=include)
 
 List Portfolios
 
@@ -834,10 +834,11 @@ configuration = cs2cap.Configuration(
 with cs2cap.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = cs2cap.PortfolioApi(api_client)
+    include = 'include_example' # str | Set to 'value' to include total_value and change_24h_pct per portfolio. (optional)
 
     try:
         # List Portfolios
-        api_response = api_instance.list_portfolios()
+        api_response = api_instance.list_portfolios(include=include)
         print("The response of PortfolioApi->list_portfolios:\n")
         pprint(api_response)
     except Exception as e:
@@ -848,7 +849,10 @@ with cs2cap.ApiClient(configuration) as api_client:
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **include** | **str**| Set to &#39;value&#39; to include total_value and change_24h_pct per portfolio. | [optional] 
 
 ### Return type
 
