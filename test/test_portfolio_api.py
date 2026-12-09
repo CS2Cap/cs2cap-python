@@ -89,6 +89,13 @@ class TestPortfolioApi(unittest.TestCase):
         """
         pass
 
+    def test_list_portfolio_positions(self) -> None:
+        """Test case for list_portfolio_positions
+
+        List Portfolio Positions
+        """
+        pass
+
     def test_list_portfolios(self) -> None:
         """Test case for list_portfolios
 

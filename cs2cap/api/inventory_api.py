@@ -17,6 +17,7 @@ from typing_extensions import Annotated
 
 from pydantic import Field, StrictStr
 from typing_extensions import Annotated
+from cs2cap.models.steam_inventory_lookup_response import SteamInventoryLookupResponse
 from cs2cap.models.steam_inventory_response import SteamInventoryResponse
 
 from cs2cap.api_client import ApiClient, RequestSerialized
@@ -314,10 +315,10 @@ class InventoryApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> SteamInventoryResponse:
+    ) -> SteamInventoryLookupResponse:
         """Get Steam Inventory by Steam ID
 
-        Fetch the CS2 inventory for any Steam account by Steam64ID or vanity URL. Accepts a 17-digit Steam64ID (e.g. `76561197964243909`) or a custom URL name (e.g. `dadscap`). Vanity URL resolution requires a Steam Web API key to be configured. No data is persisted.
+        Fetch the CS2 inventory for any Steam account by Steam64ID or vanity URL. Accepts a 17-digit Steam64ID (e.g. `76561197964243909`) or a custom URL name (e.g. `dadscap`). Includes a profile summary (persona name, avatar) when available. No data is persisted.
 
         :param steam_id: Steam64ID (17-digit) or vanity URL name (e.g. 'dadscap'). (required)
         :type steam_id: str
@@ -352,7 +353,7 @@ class InventoryApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "SteamInventoryResponse",
+            '200': "SteamInventoryLookupResponse",
             '401': "ErrorResponse",
             '403': "ErrorResponse",
             '429': "ErrorResponse",
@@ -387,10 +388,10 @@ class InventoryApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[SteamInventoryResponse]:
+    ) -> ApiResponse[SteamInventoryLookupResponse]:
         """Get Steam Inventory by Steam ID
 
-        Fetch the CS2 inventory for any Steam account by Steam64ID or vanity URL. Accepts a 17-digit Steam64ID (e.g. `76561197964243909`) or a custom URL name (e.g. `dadscap`). Vanity URL resolution requires a Steam Web API key to be configured. No data is persisted.
+        Fetch the CS2 inventory for any Steam account by Steam64ID or vanity URL. Accepts a 17-digit Steam64ID (e.g. `76561197964243909`) or a custom URL name (e.g. `dadscap`). Includes a profile summary (persona name, avatar) when available. No data is persisted.
 
         :param steam_id: Steam64ID (17-digit) or vanity URL name (e.g. 'dadscap'). (required)
         :type steam_id: str
@@ -425,7 +426,7 @@ class InventoryApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "SteamInventoryResponse",
+            '200': "SteamInventoryLookupResponse",
             '401': "ErrorResponse",
             '403': "ErrorResponse",
             '429': "ErrorResponse",
@@ -463,7 +464,7 @@ class InventoryApi:
     ) -> RESTResponseType:
         """Get Steam Inventory by Steam ID
 
-        Fetch the CS2 inventory for any Steam account by Steam64ID or vanity URL. Accepts a 17-digit Steam64ID (e.g. `76561197964243909`) or a custom URL name (e.g. `dadscap`). Vanity URL resolution requires a Steam Web API key to be configured. No data is persisted.
+        Fetch the CS2 inventory for any Steam account by Steam64ID or vanity URL. Accepts a 17-digit Steam64ID (e.g. `76561197964243909`) or a custom URL name (e.g. `dadscap`). Includes a profile summary (persona name, avatar) when available. No data is persisted.
 
         :param steam_id: Steam64ID (17-digit) or vanity URL name (e.g. 'dadscap'). (required)
         :type steam_id: str
@@ -498,7 +499,7 @@ class InventoryApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "SteamInventoryResponse",
+            '200': "SteamInventoryLookupResponse",
             '401': "ErrorResponse",
             '403': "ErrorResponse",
             '429': "ErrorResponse",

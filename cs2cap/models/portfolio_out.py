@@ -18,8 +18,9 @@ import re  # noqa: F401
 import json
 
 from datetime import datetime
-from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional, Union
+from cs2cap.models.managed_unit_out import ManagedUnitOut
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -34,9 +35,24 @@ class PortfolioOut(BaseModel):
     price_provider: Optional[StrictStr] = None
     total_value: Optional[StrictInt] = None
     change_24h_pct: Optional[Union[StrictFloat, StrictInt]] = None
+    source: StrictStr = Field(description="How the portfolio is maintained: 'manual', 'extension' when the browser extension syncs its holdings, or 'steam_public' when they come from the public Steam inventory.")
+    managed_steamid: Optional[StrictStr] = None
+    managed_units: Optional[List[ManagedUnitOut]] = None
+    icon_shape: Optional[StrictStr] = Field(default='circle', description="Portfolio icon shape.")
+    icon_color: Optional[StrictInt] = Field(default=1, description="Portfolio icon colour as a chart palette slot, 1-8.")
     created_at: datetime = Field(description="When the portfolio was created.")
     updated_at: datetime = Field(description="When the portfolio was last modified.")
-    __properties: ClassVar[List[str]] = ["id", "name", "item_count", "currency", "price_provider", "total_value", "change_24h_pct", "created_at", "updated_at"]
+    __properties: ClassVar[List[str]] = ["id", "name", "item_count", "currency", "price_provider", "total_value", "change_24h_pct", "source", "managed_steamid", "managed_units", "icon_shape", "icon_color", "created_at", "updated_at"]
+
+    @field_validator('icon_shape')
+    def icon_shape_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['circle', 'triangle', 'square', 'diamond', 'hexagon']):
+            raise ValueError("must be one of enum values ('circle', 'triangle', 'square', 'diamond', 'hexagon')")
+        return value
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -77,6 +93,13 @@ class PortfolioOut(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of each item in managed_units (list)
+        _items = []
+        if self.managed_units:
+            for _item_managed_units in self.managed_units:
+                if _item_managed_units:
+                    _items.append(_item_managed_units.to_dict())
+            _dict['managed_units'] = _items
         # set to None if price_provider (nullable) is None
         # and model_fields_set contains the field
         if self.price_provider is None and "price_provider" in self.model_fields_set:
@@ -91,6 +114,16 @@ class PortfolioOut(BaseModel):
         # and model_fields_set contains the field
         if self.change_24h_pct is None and "change_24h_pct" in self.model_fields_set:
             _dict['change_24h_pct'] = None
+
+        # set to None if managed_steamid (nullable) is None
+        # and model_fields_set contains the field
+        if self.managed_steamid is None and "managed_steamid" in self.model_fields_set:
+            _dict['managed_steamid'] = None
+
+        # set to None if managed_units (nullable) is None
+        # and model_fields_set contains the field
+        if self.managed_units is None and "managed_units" in self.model_fields_set:
+            _dict['managed_units'] = None
 
         return _dict
 
@@ -111,6 +144,11 @@ class PortfolioOut(BaseModel):
             "price_provider": obj.get("price_provider"),
             "total_value": obj.get("total_value"),
             "change_24h_pct": obj.get("change_24h_pct"),
+            "source": obj.get("source"),
+            "managed_steamid": obj.get("managed_steamid"),
+            "managed_units": [ManagedUnitOut.from_dict(_item) for _item in obj["managed_units"]] if obj.get("managed_units") is not None else None,
+            "icon_shape": obj.get("icon_shape") if obj.get("icon_shape") is not None else 'circle',
+            "icon_color": obj.get("icon_color") if obj.get("icon_color") is not None else 1,
             "created_at": obj.get("created_at"),
             "updated_at": obj.get("updated_at")
         })

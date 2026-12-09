@@ -45,15 +45,21 @@ class TestSaleRecordDetail(unittest.TestCase):
                 var_float = 1.337,
                 paint_seed = 56,
                 stickers = [
-                    cs2cap.models.sticker_info.StickerInfo(
+                    cs2cap.models.placed_sticker_info.PlacedStickerInfo(
                         name = '', 
                         slot = 56, 
-                        wear = 1.337, )
+                        wear = 1.337, 
+                        offset_x = 1.337, 
+                        offset_y = 1.337, 
+                        rotation = 1.337, )
                     ],
                 charms = [
-                    cs2cap.models.charm_info.CharmInfo(
+                    cs2cap.models.placed_charm_info.PlacedCharmInfo(
                         name = '', 
-                        pattern_id = 56, )
+                        pattern_id = 56, 
+                        offset_x = 1.337, 
+                        offset_y = 1.337, 
+                        offset_z = 1.337, )
                     ],
                 inspect = cs2cap.models.inspect_info.InspectInfo(
                     in_game = '', 

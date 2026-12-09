@@ -13,6 +13,7 @@ Method | HTTP request | Description
 [**get_portfolio_value_history**](PortfolioApi.md#get_portfolio_value_history) | **GET** /v1/portfolio/{portfolio_id}/history | Get Portfolio Value History
 [**import_steam_inventory**](PortfolioApi.md#import_steam_inventory) | **POST** /v1/portfolio/{portfolio_id}/import | Import Steam Inventory
 [**list_portfolio_items**](PortfolioApi.md#list_portfolio_items) | **GET** /v1/portfolio/{portfolio_id}/items | List Portfolio Items
+[**list_portfolio_positions**](PortfolioApi.md#list_portfolio_positions) | **GET** /v1/portfolio/{portfolio_id}/positions | List Portfolio Positions
 [**list_portfolios**](PortfolioApi.md#list_portfolios) | **GET** /v1/portfolio | List Portfolios
 [**list_transactions**](PortfolioApi.md#list_transactions) | **GET** /v1/portfolio/{portfolio_id}/transactions | List Transactions
 [**remove_item_from_portfolio**](PortfolioApi.md#remove_item_from_portfolio) | **DELETE** /v1/portfolio/{portfolio_id}/items/{entry_id} | Remove Item from Portfolio
@@ -102,6 +103,7 @@ Name | Type | Description  | Notes
 **403** | Authenticated but not permitted to access this resource. |  -  |
 **429** | Rate limit exceeded (burst or monthly quota). |  * Retry-After - Seconds to wait before retrying when present. <br>  * X-RateLimit-Tier - Authenticated caller tier code when available. <br>  * X-RateLimit-Limit - Request limit for the rate-limit window that was exceeded. <br>  * X-RateLimit-Remaining - Remaining requests in the rate-limit window that was exceeded. <br>  * X-RateLimit-Reset - Seconds until the rate-limit window resets. <br>  |
 **422** | Request validation failed. The detail list contains field-specific validation errors. |  * X-RateLimit-Tier - Authenticated caller tier code when available. <br>  |
+**409** | Portfolio is synced by the browser extension and cannot be edited manually. |  -  |
 **400** | Missing item identifier. |  -  |
 **404** | Portfolio or item not found. |  -  |
 
@@ -354,6 +356,7 @@ void (empty response body)
 **403** | Authenticated but not permitted to access this resource. |  -  |
 **429** | Rate limit exceeded (burst or monthly quota). |  * Retry-After - Seconds to wait before retrying when present. <br>  * X-RateLimit-Tier - Authenticated caller tier code when available. <br>  * X-RateLimit-Limit - Request limit for the rate-limit window that was exceeded. <br>  * X-RateLimit-Remaining - Remaining requests in the rate-limit window that was exceeded. <br>  * X-RateLimit-Reset - Seconds until the rate-limit window resets. <br>  |
 **422** | Request validation failed. The detail list contains field-specific validation errors. |  * X-RateLimit-Tier - Authenticated caller tier code when available. <br>  |
+**409** | Portfolio is synced by the browser extension while its Steam account is still paired; unpair the account first. |  -  |
 **404** | Portfolio not found. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -441,7 +444,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **get_portfolio_value**
-> PortfolioResponse get_portfolio_value(portfolio_id, currency=currency, providers=providers)
+> PortfolioResponse get_portfolio_value(portfolio_id, currency=currency, providers=providers, line_items=line_items)
 
 Get Portfolio Value
 
@@ -480,10 +483,11 @@ with cs2cap.ApiClient(configuration) as api_client:
     portfolio_id = UUID('38400000-8cf0-11bd-b23e-10b96e4ef00d') # UUID | 
     currency = 'currency_example' # str | Target currency code. Defaults to the portfolio's base currency. (optional)
     providers = ['providers_example'] # List[str] | Provider keys to include. Repeat to pass multiple, e.g. providers=steam&providers=skinport. Omit for all providers. (optional)
+    line_items = True # bool | Include per-entry `line_items`. Set to false for totals only: `line_items` is returned empty and every total is unchanged. (optional) (default to True)
 
     try:
         # Get Portfolio Value
-        api_response = api_instance.get_portfolio_value(portfolio_id, currency=currency, providers=providers)
+        api_response = api_instance.get_portfolio_value(portfolio_id, currency=currency, providers=providers, line_items=line_items)
         print("The response of PortfolioApi->get_portfolio_value:\n")
         pprint(api_response)
     except Exception as e:
@@ -500,6 +504,7 @@ Name | Type | Description  | Notes
  **portfolio_id** | **UUID**|  | 
  **currency** | **str**| Target currency code. Defaults to the portfolio&#39;s base currency. | [optional] 
  **providers** | [**List[str]**](str.md)| Provider keys to include. Repeat to pass multiple, e.g. providers&#x3D;steam&amp;providers&#x3D;skinport. Omit for all providers. | [optional] 
+ **line_items** | **bool**| Include per-entry &#x60;line_items&#x60;. Set to false for totals only: &#x60;line_items&#x60; is returned empty and every total is unchanged. | [optional] [default to True]
 
 ### Return type
 
@@ -532,7 +537,7 @@ Name | Type | Description  | Notes
 
 Get Portfolio Value History
 
-Replay saved-portfolio holdings from the transaction ledger and return daily historical valuation points priced from stored daily market closes. This endpoint is daily-only because portfolio transactions are date-granular.
+Return daily historical valuation points for a saved portfolio. Each day's holdings are derived from the portfolio's recorded transactions and priced at that day's market close. This endpoint is daily-only because portfolio transactions are date-granular. Portfolios synced by the browser extension always use the holdings basis, whatever `basis` is requested.
 
 ### Example
 
@@ -709,13 +714,14 @@ Name | Type | Description  | Notes
 **403** | No linked Steam account. |  -  |
 **429** | Rate limit exceeded (burst or monthly quota). |  * Retry-After - Seconds to wait before retrying when present. <br>  * X-RateLimit-Tier - Authenticated caller tier code when available. <br>  * X-RateLimit-Limit - Request limit for the rate-limit window that was exceeded. <br>  * X-RateLimit-Remaining - Remaining requests in the rate-limit window that was exceeded. <br>  * X-RateLimit-Reset - Seconds until the rate-limit window resets. <br>  |
 **422** | Request validation failed. The detail list contains field-specific validation errors. |  * X-RateLimit-Tier - Authenticated caller tier code when available. <br>  |
+**409** | Portfolio is synced by the browser extension and cannot be edited manually. |  -  |
 **404** | Portfolio not found. |  -  |
 **503** | Steam inventory unavailable. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **list_portfolio_items**
-> List[PortfolioItemOut] list_portfolio_items(portfolio_id)
+> List[PortfolioItemOut] list_portfolio_items(portfolio_id, item_id=item_id, casket_id=casket_id)
 
 List Portfolio Items
 
@@ -752,10 +758,12 @@ with cs2cap.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = cs2cap.PortfolioApi(api_client)
     portfolio_id = UUID('38400000-8cf0-11bd-b23e-10b96e4ef00d') # UUID | 
+    item_id = 56 # int | Only entries of this catalog item. (optional)
+    casket_id = 'casket_id_example' # str | Only entries in this storage unit. Use `inventory` for entries outside any storage unit. (optional)
 
     try:
         # List Portfolio Items
-        api_response = api_instance.list_portfolio_items(portfolio_id)
+        api_response = api_instance.list_portfolio_items(portfolio_id, item_id=item_id, casket_id=casket_id)
         print("The response of PortfolioApi->list_portfolio_items:\n")
         pprint(api_response)
     except Exception as e:
@@ -770,10 +778,107 @@ with cs2cap.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **portfolio_id** | **UUID**|  | 
+ **item_id** | **int**| Only entries of this catalog item. | [optional] 
+ **casket_id** | **str**| Only entries in this storage unit. Use &#x60;inventory&#x60; for entries outside any storage unit. | [optional] 
 
 ### Return type
 
 [**List[PortfolioItemOut]**](PortfolioItemOut.md)
+
+### Authorization
+
+[BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Successful Response |  -  |
+**401** | Missing or invalid authentication credentials. |  -  |
+**403** | Authenticated but not permitted to access this resource. |  -  |
+**429** | Rate limit exceeded (burst or monthly quota). |  * Retry-After - Seconds to wait before retrying when present. <br>  * X-RateLimit-Tier - Authenticated caller tier code when available. <br>  * X-RateLimit-Limit - Request limit for the rate-limit window that was exceeded. <br>  * X-RateLimit-Remaining - Remaining requests in the rate-limit window that was exceeded. <br>  * X-RateLimit-Reset - Seconds until the rate-limit window resets. <br>  |
+**422** | Request validation failed. The detail list contains field-specific validation errors. |  * X-RateLimit-Tier - Authenticated caller tier code when available. <br>  |
+**404** | Portfolio not found. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **list_portfolio_positions**
+> PortfolioPositionsResponse list_portfolio_positions(portfolio_id, limit=limit, offset=offset, sort=sort, dir=dir, q=q, casket_id=casket_id)
+
+List Portfolio Positions
+
+Items in a saved portfolio grouped by catalog item, valued at the best ask (honoring the portfolio's pinned price provider) and paginated. Each position carries its quantity per storage unit. Totals cover every position matching the filters, not just the page. Positions without price data sort last when sorting by value. All money values are in minor units (e.g. USD cents).
+
+### Example
+
+* Bearer Authentication (BearerAuth):
+
+```python
+import cs2cap
+from cs2cap.models.portfolio_positions_response import PortfolioPositionsResponse
+from cs2cap.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.cs2c.app
+# See configuration.py for a list of all supported configuration parameters.
+configuration = cs2cap.Configuration(
+    host = "https://api.cs2c.app"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization: BearerAuth
+configuration = cs2cap.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with cs2cap.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = cs2cap.PortfolioApi(api_client)
+    portfolio_id = UUID('38400000-8cf0-11bd-b23e-10b96e4ef00d') # UUID | 
+    limit = 50 # int | Positions per page. (optional) (default to 50)
+    offset = 0 # int | Positions to skip. (optional) (default to 0)
+    sort = value # str | Sort key. (optional) (default to value)
+    dir = desc # str | Sort direction. (optional) (default to desc)
+    q = 'q_example' # str | Case-insensitive substring of the market hash name. (optional)
+    casket_id = 'casket_id_example' # str | Only positions with at least one entry in this storage unit, with quantity, value and totals scoped to that unit's entries (`units` still lists every location). Use `inventory` for entries outside any storage unit. (optional)
+
+    try:
+        # List Portfolio Positions
+        api_response = api_instance.list_portfolio_positions(portfolio_id, limit=limit, offset=offset, sort=sort, dir=dir, q=q, casket_id=casket_id)
+        print("The response of PortfolioApi->list_portfolio_positions:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling PortfolioApi->list_portfolio_positions: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **portfolio_id** | **UUID**|  | 
+ **limit** | **int**| Positions per page. | [optional] [default to 50]
+ **offset** | **int**| Positions to skip. | [optional] [default to 0]
+ **sort** | **str**| Sort key. | [optional] [default to value]
+ **dir** | **str**| Sort direction. | [optional] [default to desc]
+ **q** | **str**| Case-insensitive substring of the market hash name. | [optional] 
+ **casket_id** | **str**| Only positions with at least one entry in this storage unit, with quantity, value and totals scoped to that unit&#39;s entries (&#x60;units&#x60; still lists every location). Use &#x60;inventory&#x60; for entries outside any storage unit. | [optional] 
+
+### Return type
+
+[**PortfolioPositionsResponse**](PortfolioPositionsResponse.md)
 
 ### Authorization
 
@@ -1040,6 +1145,7 @@ void (empty response body)
 **403** | Authenticated but not permitted to access this resource. |  -  |
 **429** | Rate limit exceeded (burst or monthly quota). |  * Retry-After - Seconds to wait before retrying when present. <br>  * X-RateLimit-Tier - Authenticated caller tier code when available. <br>  * X-RateLimit-Limit - Request limit for the rate-limit window that was exceeded. <br>  * X-RateLimit-Remaining - Remaining requests in the rate-limit window that was exceeded. <br>  * X-RateLimit-Reset - Seconds until the rate-limit window resets. <br>  |
 **422** | Request validation failed. The detail list contains field-specific validation errors. |  * X-RateLimit-Tier - Authenticated caller tier code when available. <br>  |
+**409** | Portfolio is synced by the browser extension and cannot be edited manually. |  -  |
 **404** | Portfolio or item not found. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

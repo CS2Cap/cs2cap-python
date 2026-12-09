@@ -18,7 +18,7 @@ import re  # noqa: F401
 import json
 
 from datetime import datetime
-from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr, field_validator
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
 from typing import Optional, Set
@@ -34,7 +34,8 @@ class BatchBidQuote(BaseModel):
     num_bids: StrictInt = Field(description="Number of active buy orders.")
     timestamp: Optional[datetime] = None
     last_updated: Optional[datetime] = None
-    __properties: ClassVar[List[str]] = ["provider", "highest_bid", "highest_bid_decimal", "num_bids", "timestamp", "last_updated"]
+    stale: Optional[StrictBool] = Field(default=False, description="`true` when the provider's most recent scan did not include this buy order. The bid shown is the last one observed and may no longer be active.")
+    __properties: ClassVar[List[str]] = ["provider", "highest_bid", "highest_bid_decimal", "num_bids", "timestamp", "last_updated", "stale"]
 
     @field_validator('highest_bid_decimal')
     def highest_bid_decimal_validate_regular_expression(cls, value):
@@ -117,7 +118,8 @@ class BatchBidQuote(BaseModel):
             "highest_bid_decimal": obj.get("highest_bid_decimal"),
             "num_bids": obj.get("num_bids"),
             "timestamp": obj.get("timestamp"),
-            "last_updated": obj.get("last_updated")
+            "last_updated": obj.get("last_updated"),
+            "stale": obj.get("stale") if obj.get("stale") is not None else False
         })
         return _obj
 

@@ -28,6 +28,7 @@ class TransactionCreateRequest(BaseModel):
     """
     Request body for adding a transaction to a portfolio.
     """ # noqa: E501
+    entry_id: Optional[Annotated[str, Field(strict=True)]] = None
     item_id: Optional[StrictInt] = None
     market_hash_name: Optional[StrictStr] = None
     phase: Optional[StrictStr] = None
@@ -40,7 +41,17 @@ class TransactionCreateRequest(BaseModel):
     marketplace: Optional[Annotated[str, Field(strict=True, max_length=64)]] = None
     note: Optional[Annotated[str, Field(strict=True, max_length=1000)]] = None
     currency: Optional[Annotated[str, Field(strict=True, max_length=8)]] = Field(default='USD', description="Currency code.")
-    __properties: ClassVar[List[str]] = ["item_id", "market_hash_name", "phase", "type", "quantity", "price", "date", "fee_amount", "fee_percentage", "marketplace", "note", "currency"]
+    __properties: ClassVar[List[str]] = ["entry_id", "item_id", "market_hash_name", "phase", "type", "quantity", "price", "date", "fee_amount", "fee_percentage", "marketplace", "note", "currency"]
+
+    @field_validator('entry_id')
+    def entry_id_validate_regular_expression(cls, value):
+        """Validates the regular expression"""
+        if value is None:
+            return value
+
+        if not re.match(r"^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$", value):
+            raise ValueError(r"must validate the regular expression /^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/")
+        return value
 
     @field_validator('type')
     def type_validate_enum(cls, value):
@@ -88,6 +99,11 @@ class TransactionCreateRequest(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # set to None if entry_id (nullable) is None
+        # and model_fields_set contains the field
+        if self.entry_id is None and "entry_id" in self.model_fields_set:
+            _dict['entry_id'] = None
+
         # set to None if item_id (nullable) is None
         # and model_fields_set contains the field
         if self.item_id is None and "item_id" in self.model_fields_set:
@@ -135,6 +151,7 @@ class TransactionCreateRequest(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "entry_id": obj.get("entry_id"),
             "item_id": obj.get("item_id"),
             "market_hash_name": obj.get("market_hash_name"),
             "phase": obj.get("phase"),

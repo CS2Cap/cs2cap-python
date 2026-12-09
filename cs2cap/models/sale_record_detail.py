@@ -20,15 +20,15 @@ import json
 from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional, Union
-from cs2cap.models.charm_info import CharmInfo
 from cs2cap.models.inspect_info import InspectInfo
-from cs2cap.models.sticker_info import StickerInfo
+from cs2cap.models.placed_charm_info import PlacedCharmInfo
+from cs2cap.models.placed_sticker_info import PlacedStickerInfo
 from typing import Optional, Set
 from typing_extensions import Self
 
 class SaleRecordDetail(BaseModel):
     """
-    Sale record matching CSFloat API response format.
+    One recorded sale, including float, sticker, charm, and inspect metadata when available.
     """ # noqa: E501
     var_date: datetime = Field(description="ISO 8601 UTC timestamp for this event.", alias="date")
     provider: StrictStr = Field(description="Provider key used by this API.")
@@ -39,8 +39,8 @@ class SaleRecordDetail(BaseModel):
     phase: Optional[StrictStr] = None
     var_float: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, alias="float")
     paint_seed: Optional[StrictInt] = None
-    stickers: Optional[List[StickerInfo]] = None
-    charms: Optional[List[CharmInfo]] = None
+    stickers: Optional[List[PlacedStickerInfo]] = None
+    charms: Optional[List[PlacedCharmInfo]] = None
     inspect: Optional[InspectInfo] = None
     __properties: ClassVar[List[str]] = ["date", "provider", "price", "currency", "item_id", "market_hash_name", "phase", "float", "paint_seed", "stickers", "charms", "inspect"]
 
@@ -151,8 +151,8 @@ class SaleRecordDetail(BaseModel):
             "phase": obj.get("phase"),
             "float": obj.get("float"),
             "paint_seed": obj.get("paint_seed"),
-            "stickers": [StickerInfo.from_dict(_item) for _item in obj["stickers"]] if obj.get("stickers") is not None else None,
-            "charms": [CharmInfo.from_dict(_item) for _item in obj["charms"]] if obj.get("charms") is not None else None,
+            "stickers": [PlacedStickerInfo.from_dict(_item) for _item in obj["stickers"]] if obj.get("stickers") is not None else None,
+            "charms": [PlacedCharmInfo.from_dict(_item) for _item in obj["charms"]] if obj.get("charms") is not None else None,
             "inspect": InspectInfo.from_dict(obj["inspect"]) if obj.get("inspect") is not None else None
         })
         return _obj

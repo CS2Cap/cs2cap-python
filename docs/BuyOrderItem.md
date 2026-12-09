@@ -12,9 +12,10 @@ Name | Type | Description | Notes
 **provider** | **str** | Provider key used by this API. | 
 **highest_bid** | **int** | Money amount in minor units of the response currency (for example USD cents when currency&#x3D;USD). Divide by 100 for display. | 
 **highest_bid_decimal** | **str** |  | [optional] 
-**num_bids** | **int** | Num bids value. | 
+**num_bids** | **int** | Number of active buy orders. | 
 **timestamp** | **datetime** |  | [optional] 
 **last_updated** | **datetime** |  | [optional] 
+**stale** | **bool** | &#x60;true&#x60; when the provider&#39;s most recent scan did not include this buy order. The bid shown is the last one observed and may no longer be active. | [optional] [default to False]
 
 ## Example
 

@@ -25,7 +25,7 @@ from typing_extensions import Self
 
 class SteamInventoryResponse(BaseModel):
     """
-    Response envelope for GET /v1/portfolio/steam-inventory.
+    Response envelope for GET /v1/inventory/steam.
     """ # noqa: E501
     data: List[SteamInventoryItem] = Field(description="Items in the inventory.")
     total_count: StrictInt = Field(description="Total inventory count reported by Steam.")

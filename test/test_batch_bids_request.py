@@ -44,7 +44,8 @@ class TestBatchBidsRequest(unittest.TestCase):
                 providers = [
                     ''
                     ],
-                currency = 'USD'
+                currency = 'USD',
+                exclude_stale = True
             )
         else:
             return BatchBidsRequest(

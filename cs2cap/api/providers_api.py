@@ -57,7 +57,7 @@ class ProvidersApi:
     ) -> Dict[str, ProviderInfo]:
         """List Providers
 
-        List supported marketplace providers with capability, fee, currency, and health metadata.  Use the optional `provider` query parameter to fetch a single provider by key.
+        List supported marketplace providers with capability, fee, currency, and health metadata.  The response is an object keyed by each provider's display name (for example `BUFF163`; the provider key when the name is missing or duplicated). Use the `key` field inside each entry as the stable provider identifier.  Use the optional `provider` query parameter to fetch a single provider by key.
 
         :param provider: Optional provider key filter (e.g. \"skinport\"). Omit to return all providers.
         :type provider: str
@@ -129,7 +129,7 @@ class ProvidersApi:
     ) -> ApiResponse[Dict[str, ProviderInfo]]:
         """List Providers
 
-        List supported marketplace providers with capability, fee, currency, and health metadata.  Use the optional `provider` query parameter to fetch a single provider by key.
+        List supported marketplace providers with capability, fee, currency, and health metadata.  The response is an object keyed by each provider's display name (for example `BUFF163`; the provider key when the name is missing or duplicated). Use the `key` field inside each entry as the stable provider identifier.  Use the optional `provider` query parameter to fetch a single provider by key.
 
         :param provider: Optional provider key filter (e.g. \"skinport\"). Omit to return all providers.
         :type provider: str
@@ -201,7 +201,7 @@ class ProvidersApi:
     ) -> RESTResponseType:
         """List Providers
 
-        List supported marketplace providers with capability, fee, currency, and health metadata.  Use the optional `provider` query parameter to fetch a single provider by key.
+        List supported marketplace providers with capability, fee, currency, and health metadata.  The response is an object keyed by each provider's display name (for example `BUFF163`; the provider key when the name is missing or duplicated). Use the `key` field inside each entry as the stable provider identifier.  Use the optional `provider` query parameter to fetch a single provider by key.
 
         :param provider: Optional provider key filter (e.g. \"skinport\"). Omit to return all providers.
         :type provider: str

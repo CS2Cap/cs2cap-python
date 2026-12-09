@@ -9,9 +9,9 @@ Name | Type | Description | Notes
 **item_id** | **int** | Normalized catalog item ID used by this API. | 
 **market_hash_name** | **str** | Canonical Steam market hash name for the item. | 
 **phase** | **str** |  | [optional] 
-**summary** | [**MarketItemAnalyticsSummary**](MarketItemAnalyticsSummary.md) | Summary value. | 
-**providers** | [**List[MarketItemAnalyticsProvider]**](MarketItemAnalyticsProvider.md) | Providers value. | 
-**coverage** | [**MarketItemAnalyticsCoverage**](MarketItemAnalyticsCoverage.md) | Coverage value. | 
+**summary** | [**MarketItemAnalyticsSummary**](MarketItemAnalyticsSummary.md) | Item-level summary; the same fields &#x60;/v1/market/items&#x60; returns per item. | 
+**providers** | [**List[MarketItemAnalyticsProvider]**](MarketItemAnalyticsProvider.md) | Per-provider price, depth, and volume metrics. | 
+**coverage** | [**MarketItemAnalyticsCoverage**](MarketItemAnalyticsCoverage.md) | Counts of providers that contributed each kind of data. | 
 
 ## Example
 

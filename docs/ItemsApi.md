@@ -13,7 +13,7 @@ Method | HTTP request | Description
 
 Get Item Catalog Metadata
 
-Return catalog counts and filter option values for frontend search controls.
+Return the catalog item count and the available values for each `/v1/items` filter.
 
 ### Example
 
@@ -87,7 +87,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **list_items**
-> ItemsPaginatedResponseItemOut list_items(q=q, item_id=item_id, market_hash_name=market_hash_name, item_type=item_type, item_subtype=item_subtype, weapon_type=weapon_type, base_name=base_name, skin_name=skin_name, wear_name=wear_name, phase=phase, collection=collection, crates=crates, rarity_name=rarity_name, rarity_color=rarity_color, style_name=style_name, is_stattrak=is_stattrak, is_souvenir=is_souvenir, limit=limit, offset=offset)
+> ItemsPaginatedResponseItemOut list_items(only_tradable=only_tradable, q=q, item_id=item_id, market_hash_name=market_hash_name, item_type=item_type, item_subtype=item_subtype, weapon_type=weapon_type, base_name=base_name, skin_name=skin_name, wear_name=wear_name, phase=phase, collection=collection, crates=crates, rarity_name=rarity_name, rarity_color=rarity_color, style_name=style_name, is_stattrak=is_stattrak, is_souvenir=is_souvenir, limit=limit, offset=offset)
 
 List Items
 
@@ -95,7 +95,7 @@ Search the normalized CS2 item catalog with exact-match metadata filters and sim
 
 Filters:
 - exact catalog fields such as `item_type`, `collection`, `rarity_name`, and `phase`
-- `q` for case-insensitive substring search on `market_hash_name`
+- `q` for case-insensitive substring search on the display name
 - `item_id` for direct lookup
 
 Result limiting:
@@ -138,11 +138,12 @@ configuration = cs2cap.Configuration(
 with cs2cap.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = cs2cap.ItemsApi(api_client)
+    only_tradable = True # bool | Return only tradable items (default). Set false to include every item in the game, with market_hash_name null for untradable ones. (optional) (default to True)
     q = 'q_example' # str | Search by name substring (case-insensitive) (optional)
     item_id = 56 # int | Exact item ID match (optional)
     market_hash_name = 'market_hash_name_example' # str | Exact market hash name match (case-insensitive) (optional)
     item_type = 'item_type_example' # str | Exact item type match (case-insensitive). Options: Weapon, Sticker, Sticker Slab, Graffiti, Charm, Crate, Music Kit, Patch, Collectible, Agent, Key, Tool. (optional)
-    item_subtype = 'item_subtype_example' # str | Exact item subtype match (case-insensitive). Options depend on item_type (for example Equipment, Gloves, Rifles, Autograph, Team, Capsule Key). (optional)
+    item_subtype = 'item_subtype_example' # str | Exact item subtype match (case-insensitive). Options depend on item_type (for example Equipment, Gloves, Rifles, Player Autograph, Team Logo, Tournament, Capsule Key). Legacy spellings Team, Event and Autograph are accepted as aliases. (optional)
     weapon_type = 'weapon_type_example' # str | Exact weapon type match (case-insensitive) (optional)
     base_name = 'base_name_example' # str | Exact base name match (case-insensitive) (optional)
     skin_name = 'skin_name_example' # str | Exact skin name match (case-insensitive) (optional)
@@ -160,7 +161,7 @@ with cs2cap.ApiClient(configuration) as api_client:
 
     try:
         # List Items
-        api_response = api_instance.list_items(q=q, item_id=item_id, market_hash_name=market_hash_name, item_type=item_type, item_subtype=item_subtype, weapon_type=weapon_type, base_name=base_name, skin_name=skin_name, wear_name=wear_name, phase=phase, collection=collection, crates=crates, rarity_name=rarity_name, rarity_color=rarity_color, style_name=style_name, is_stattrak=is_stattrak, is_souvenir=is_souvenir, limit=limit, offset=offset)
+        api_response = api_instance.list_items(only_tradable=only_tradable, q=q, item_id=item_id, market_hash_name=market_hash_name, item_type=item_type, item_subtype=item_subtype, weapon_type=weapon_type, base_name=base_name, skin_name=skin_name, wear_name=wear_name, phase=phase, collection=collection, crates=crates, rarity_name=rarity_name, rarity_color=rarity_color, style_name=style_name, is_stattrak=is_stattrak, is_souvenir=is_souvenir, limit=limit, offset=offset)
         print("The response of ItemsApi->list_items:\n")
         pprint(api_response)
     except Exception as e:
@@ -174,11 +175,12 @@ with cs2cap.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
+ **only_tradable** | **bool**| Return only tradable items (default). Set false to include every item in the game, with market_hash_name null for untradable ones. | [optional] [default to True]
  **q** | **str**| Search by name substring (case-insensitive) | [optional] 
  **item_id** | **int**| Exact item ID match | [optional] 
  **market_hash_name** | **str**| Exact market hash name match (case-insensitive) | [optional] 
  **item_type** | **str**| Exact item type match (case-insensitive). Options: Weapon, Sticker, Sticker Slab, Graffiti, Charm, Crate, Music Kit, Patch, Collectible, Agent, Key, Tool. | [optional] 
- **item_subtype** | **str**| Exact item subtype match (case-insensitive). Options depend on item_type (for example Equipment, Gloves, Rifles, Autograph, Team, Capsule Key). | [optional] 
+ **item_subtype** | **str**| Exact item subtype match (case-insensitive). Options depend on item_type (for example Equipment, Gloves, Rifles, Player Autograph, Team Logo, Tournament, Capsule Key). Legacy spellings Team, Event and Autograph are accepted as aliases. | [optional] 
  **weapon_type** | **str**| Exact weapon type match (case-insensitive) | [optional] 
  **base_name** | **str**| Exact base name match (case-insensitive) | [optional] 
  **skin_name** | **str**| Exact skin name match (case-insensitive) | [optional] 

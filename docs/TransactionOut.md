@@ -18,6 +18,7 @@ Name | Type | Description | Notes
 **marketplace** | **str** |  | [optional] 
 **var_date** | **date** | Transaction date. | 
 **note** | **str** |  | [optional] 
+**entry_id** | **str** |  | [optional] 
 **currency** | **str** | Currency code. | 
 **created_at** | **datetime** | When this transaction was recorded. | 
 **updated_at** | **datetime** | When this transaction was last modified. | 

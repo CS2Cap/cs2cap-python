@@ -13,6 +13,11 @@ Name | Type | Description | Notes
 **price_provider** | **str** |  | [optional] 
 **total_value** | **int** |  | [optional] 
 **change_24h_pct** | **float** |  | [optional] 
+**source** | **str** | How the portfolio is maintained: &#39;manual&#39;, &#39;extension&#39; when the browser extension syncs its holdings, or &#39;steam_public&#39; when they come from the public Steam inventory. | 
+**managed_steamid** | **str** |  | [optional] 
+**managed_units** | [**List[ManagedUnitOut]**](ManagedUnitOut.md) |  | [optional] 
+**icon_shape** | **str** | Portfolio icon shape. | [optional] [default to 'circle']
+**icon_color** | **int** | Portfolio icon colour as a chart palette slot, 1-8. | [optional] [default to 1]
 **created_at** | **datetime** | When the portfolio was created. | 
 **updated_at** | **datetime** | When the portfolio was last modified. | 
 

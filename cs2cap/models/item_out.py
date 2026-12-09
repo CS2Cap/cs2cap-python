@@ -28,7 +28,9 @@ class ItemOut(BaseModel):
     Catalog item metadata returned by `/v1/items`.
     """ # noqa: E501
     item_id: Optional[StrictInt] = None
-    market_hash_name: StrictStr = Field(description="Canonical Steam market hash name for the item.")
+    market_hash_name: Optional[StrictStr]
+    name: StrictStr = Field(description="Display name; equals market_hash_name for tradable items.")
+    tradable: Optional[StrictBool] = Field(default=True, description="Whether the item can be traded. Untradable items have no prices, history or analytics.")
     phase: Optional[StrictStr] = None
     item_type: Optional[StrictStr] = None
     item_subtype: Optional[StrictStr] = None
@@ -52,7 +54,7 @@ class ItemOut(BaseModel):
     max_float: Optional[Union[StrictFloat, StrictInt]] = None
     image_url: Optional[StrictStr] = None
     supply: Optional[StrictInt] = None
-    __properties: ClassVar[List[str]] = ["item_id", "market_hash_name", "phase", "item_type", "item_subtype", "weapon_type", "base_name", "skin_name", "wear_name", "def_index", "paint_index", "collection", "collection_image", "crates", "crates_images", "release_date", "rarity_name", "rarity_color", "style_name", "is_stattrak", "is_souvenir", "min_float", "max_float", "image_url", "supply"]
+    __properties: ClassVar[List[str]] = ["item_id", "market_hash_name", "name", "tradable", "phase", "item_type", "item_subtype", "weapon_type", "base_name", "skin_name", "wear_name", "def_index", "paint_index", "collection", "collection_image", "crates", "crates_images", "release_date", "rarity_name", "rarity_color", "style_name", "is_stattrak", "is_souvenir", "min_float", "max_float", "image_url", "supply"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -97,6 +99,11 @@ class ItemOut(BaseModel):
         # and model_fields_set contains the field
         if self.item_id is None and "item_id" in self.model_fields_set:
             _dict['item_id'] = None
+
+        # set to None if market_hash_name (nullable) is None
+        # and model_fields_set contains the field
+        if self.market_hash_name is None and "market_hash_name" in self.model_fields_set:
+            _dict['market_hash_name'] = None
 
         # set to None if phase (nullable) is None
         # and model_fields_set contains the field
@@ -227,6 +234,8 @@ class ItemOut(BaseModel):
         _obj = cls.model_validate({
             "item_id": obj.get("item_id"),
             "market_hash_name": obj.get("market_hash_name"),
+            "name": obj.get("name"),
+            "tradable": obj.get("tradable") if obj.get("tradable") is not None else True,
             "phase": obj.get("phase"),
             "item_type": obj.get("item_type"),
             "item_subtype": obj.get("item_subtype"),

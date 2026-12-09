@@ -10,13 +10,13 @@ Name | Type | Description | Notes
 **market_hash_name** | **str** | Canonical Steam market hash name for the item. | 
 **phase** | **str** |  | [optional] 
 **provider** | **str** | Provider key used by this API. | 
-**interval** | **str** | Interval value. | 
-**close_price_usd** | **str** | USD-denominated value for close price. | 
-**momentum** | [**IndicatorMomentum**](IndicatorMomentum.md) | Momentum value. | 
-**volatility** | [**IndicatorVolatility**](IndicatorVolatility.md) | Volatility value. | 
-**volume** | [**IndicatorVolume**](IndicatorVolume.md) | Volume value. | 
-**signals** | [**IndicatorSignals**](IndicatorSignals.md) | Signals value. | 
-**coverage** | [**IndicatorDataCoverage**](IndicatorDataCoverage.md) | Coverage value. | 
+**interval** | **str** | Candle interval used for indicator computation. | 
+**close_price_usd** | **str** | Latest composite close price as a decimal string in major units of the requested &#x60;currency&#x60;. Despite the &#x60;_usd&#x60; suffix, it is USD only when &#x60;currency&#x3D;USD&#x60;. | 
+**momentum** | [**IndicatorMomentum**](IndicatorMomentum.md) | Momentum indicators. Price-level values (SMA, EMA, Bollinger Bands) are in major units of the requested &#x60;currency&#x60;; RSI is 0-100. | 
+**volatility** | [**IndicatorVolatility**](IndicatorVolatility.md) | Volatility indicators. ATR and Keltner Channels are in major units of the requested &#x60;currency&#x60;. | 
+**volume** | [**IndicatorVolume**](IndicatorVolume.md) | Volume indicators. VWAP is in major units of the requested &#x60;currency&#x60;. | 
+**signals** | [**IndicatorSignals**](IndicatorSignals.md) | Signal labels derived from the indicators. | 
+**coverage** | [**IndicatorDataCoverage**](IndicatorDataCoverage.md) | How many candles were available and which indicators they support. | 
 
 ## Example
 

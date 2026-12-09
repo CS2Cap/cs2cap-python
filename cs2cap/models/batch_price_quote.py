@@ -18,7 +18,7 @@ import re  # noqa: F401
 import json
 
 from datetime import datetime
-from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr, field_validator
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
 from typing import Optional, Set
@@ -34,7 +34,8 @@ class BatchPriceQuote(BaseModel):
     quantity: StrictInt = Field(description="Available quantity at this provider.")
     timestamp: Optional[datetime] = None
     last_updated: Optional[datetime] = None
-    __properties: ClassVar[List[str]] = ["provider", "lowest_ask", "lowest_ask_decimal", "quantity", "timestamp", "last_updated"]
+    stale: Optional[StrictBool] = Field(default=False, description="`true` when the provider's most recent scan did not include this listing. The price shown is the last one observed and may no longer be available.")
+    __properties: ClassVar[List[str]] = ["provider", "lowest_ask", "lowest_ask_decimal", "quantity", "timestamp", "last_updated", "stale"]
 
     @field_validator('lowest_ask_decimal')
     def lowest_ask_decimal_validate_regular_expression(cls, value):
@@ -117,7 +118,8 @@ class BatchPriceQuote(BaseModel):
             "lowest_ask_decimal": obj.get("lowest_ask_decimal"),
             "quantity": obj.get("quantity"),
             "timestamp": obj.get("timestamp"),
-            "last_updated": obj.get("last_updated")
+            "last_updated": obj.get("last_updated"),
+            "stale": obj.get("stale") if obj.get("stale") is not None else False
         })
         return _obj
 

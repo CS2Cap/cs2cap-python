@@ -14,6 +14,8 @@ List Providers
 
 List supported marketplace providers with capability, fee, currency, and health metadata.
 
+The response is an object keyed by each provider's display name (for example `BUFF163`; the provider key when the name is missing or duplicated). Use the `key` field inside each entry as the stable provider identifier.
+
 Use the optional `provider` query parameter to fetch a single provider by key.
 
 ### Example

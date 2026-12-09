@@ -1,6 +1,6 @@
 # SaleRecordDetail
 
-Sale record matching CSFloat API response format.
+One recorded sale, including float, sticker, charm, and inspect metadata when available.
 
 ## Properties
 
@@ -15,8 +15,8 @@ Name | Type | Description | Notes
 **phase** | **str** |  | [optional] 
 **var_float** | **float** |  | [optional] 
 **paint_seed** | **int** |  | [optional] 
-**stickers** | [**List[StickerInfo]**](StickerInfo.md) |  | [optional] 
-**charms** | [**List[CharmInfo]**](CharmInfo.md) |  | [optional] 
+**stickers** | [**List[PlacedStickerInfo]**](PlacedStickerInfo.md) |  | [optional] 
+**charms** | [**List[PlacedCharmInfo]**](PlacedCharmInfo.md) |  | [optional] 
 **inspect** | [**InspectInfo**](InspectInfo.md) |  | [optional] 
 
 ## Example

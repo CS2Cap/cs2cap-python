@@ -21,7 +21,7 @@ from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from cs2cap.models.charm_info import CharmInfo
-from cs2cap.models.sticker_info import StickerInfo
+from cs2cap.models.placed_sticker_info import PlacedStickerInfo
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -34,16 +34,18 @@ class PortfolioItemOut(BaseModel):
     market_hash_name: StrictStr = Field(description="Steam market hash name.")
     phase: Optional[StrictStr] = None
     quantity: StrictInt = Field(description="Number of units held.")
-    source: StrictStr = Field(description="How the item was added: 'steam' or 'manual'.")
+    source: StrictStr = Field(description="How the item was added: 'steam', 'manual', 'csv', or 'extension'.")
     steam_assetid: Optional[StrictStr] = None
+    gc_item_id: Optional[StrictStr] = None
+    casket_id: Optional[StrictStr] = None
     float_value: Optional[Union[StrictFloat, StrictInt]] = None
     paint_seed: Optional[StrictInt] = None
     inspect_link: Optional[StrictStr] = None
     name_tag: Optional[StrictStr] = None
-    stickers: Optional[List[StickerInfo]] = None
+    stickers: Optional[List[PlacedStickerInfo]] = None
     charms: Optional[List[CharmInfo]] = None
     created_at: datetime = Field(description="When this entry was added.")
-    __properties: ClassVar[List[str]] = ["id", "item_id", "market_hash_name", "phase", "quantity", "source", "steam_assetid", "float_value", "paint_seed", "inspect_link", "name_tag", "stickers", "charms", "created_at"]
+    __properties: ClassVar[List[str]] = ["id", "item_id", "market_hash_name", "phase", "quantity", "source", "steam_assetid", "gc_item_id", "casket_id", "float_value", "paint_seed", "inspect_link", "name_tag", "stickers", "charms", "created_at"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -108,6 +110,16 @@ class PortfolioItemOut(BaseModel):
         if self.steam_assetid is None and "steam_assetid" in self.model_fields_set:
             _dict['steam_assetid'] = None
 
+        # set to None if gc_item_id (nullable) is None
+        # and model_fields_set contains the field
+        if self.gc_item_id is None and "gc_item_id" in self.model_fields_set:
+            _dict['gc_item_id'] = None
+
+        # set to None if casket_id (nullable) is None
+        # and model_fields_set contains the field
+        if self.casket_id is None and "casket_id" in self.model_fields_set:
+            _dict['casket_id'] = None
+
         # set to None if float_value (nullable) is None
         # and model_fields_set contains the field
         if self.float_value is None and "float_value" in self.model_fields_set:
@@ -157,11 +169,13 @@ class PortfolioItemOut(BaseModel):
             "quantity": obj.get("quantity"),
             "source": obj.get("source"),
             "steam_assetid": obj.get("steam_assetid"),
+            "gc_item_id": obj.get("gc_item_id"),
+            "casket_id": obj.get("casket_id"),
             "float_value": obj.get("float_value"),
             "paint_seed": obj.get("paint_seed"),
             "inspect_link": obj.get("inspect_link"),
             "name_tag": obj.get("name_tag"),
-            "stickers": [StickerInfo.from_dict(_item) for _item in obj["stickers"]] if obj.get("stickers") is not None else None,
+            "stickers": [PlacedStickerInfo.from_dict(_item) for _item in obj["stickers"]] if obj.get("stickers") is not None else None,
             "charms": [CharmInfo.from_dict(_item) for _item in obj["charms"]] if obj.get("charms") is not None else None,
             "created_at": obj.get("created_at")
         })

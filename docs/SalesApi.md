@@ -26,7 +26,7 @@ With no filters, returns the global recent-sales feed ordered by sale time (most
 
 Pagination:
 - `limit` sets the page size (max 100 for Pro, 1000 for Quant)
-- pass `cursor` from the previous response's `pagination.next_cursor` to page through results; `pagination.total` is `-1` (count intentionally skipped)
+- pass `cursor` from the previous response's `pagination.next_cursor` to page through results; `pagination.total` is always `-1` (no total count is computed)
 
 Behavior:
 - recent-sales data refreshes roughly once every 24 hours, so results may be up to a day old
@@ -77,7 +77,7 @@ with cs2cap.ApiClient(configuration) as api_client:
     charms = 'charms_example' # str | Charm/keychain name to require on returned sales. Only one `charms` value is allowed. (optional)
     currency = 'USD' # str | Target currency. Any ISO 4217 code supported by `/v1/fx` (see `/v1/fx` for the full list). Invalid codes return a 422 validation error. (optional) (default to 'USD')
     limit = 56 # int | Maximum number of results to return. Defaults to the effective tier cap. (optional)
-    cursor = 'cursor_example' # str | Cursor for keyset pagination. Use next_cursor from previous response. When provided, offset is ignored and keyset pagination is used for O(1) seek. (optional)
+    cursor = 'cursor_example' # str | Pagination cursor. Use `next_cursor` from the previous response to fetch the next page. (optional)
 
     try:
         # List Recent Sales
@@ -106,7 +106,7 @@ Name | Type | Description  | Notes
  **charms** | **str**| Charm/keychain name to require on returned sales. Only one &#x60;charms&#x60; value is allowed. | [optional] 
  **currency** | **str**| Target currency. Any ISO 4217 code supported by &#x60;/v1/fx&#x60; (see &#x60;/v1/fx&#x60; for the full list). Invalid codes return a 422 validation error. | [optional] [default to &#39;USD&#39;]
  **limit** | **int**| Maximum number of results to return. Defaults to the effective tier cap. | [optional] 
- **cursor** | **str**| Cursor for keyset pagination. Use next_cursor from previous response. When provided, offset is ignored and keyset pagination is used for O(1) seek. | [optional] 
+ **cursor** | **str**| Pagination cursor. Use &#x60;next_cursor&#x60; from the previous response to fetch the next page. | [optional] 
 
 ### Return type
 
@@ -130,7 +130,7 @@ Name | Type | Description  | Notes
 **403** | Authenticated but not permitted to access this resource. |  -  |
 **429** | Rate limit exceeded (burst or monthly quota). |  * Retry-After - Seconds to wait before retrying when present. <br>  * X-RateLimit-Tier - Authenticated caller tier code when available. <br>  * X-RateLimit-Limit - Request limit for the rate-limit window that was exceeded. <br>  * X-RateLimit-Remaining - Remaining requests in the rate-limit window that was exceeded. <br>  * X-RateLimit-Reset - Seconds until the rate-limit window resets. <br>  |
 **422** | Request validation failed. The detail list contains field-specific validation errors. |  * X-RateLimit-Tier - Authenticated caller tier code when available. <br>  |
-**400** | Invalid cursor or unsupported provider selection. |  -  |
+**400** | Invalid cursor, unsupported provider selection, &#x60;min_float&#x60; greater than &#x60;max_float&#x60;, an empty &#x60;stickers&#x60; or &#x60;charms&#x60; value, or more than one &#x60;charms&#x60; value. |  -  |
 **404** | The requested item could not be resolved. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

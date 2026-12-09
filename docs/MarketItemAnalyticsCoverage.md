@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **provider_count** | **int** | Number of providers with at least one active listing for this item. | 
 **providers_with_volume** | **int** | Providers with depletion activity volume data. | 
-**providers_with_bid_side** | **int** | Providers with bid side value. | 
+**providers_with_bid_side** | **int** | Providers with a bid price. | 
 
 ## Example
 

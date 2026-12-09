@@ -40,7 +40,21 @@ class TestMarketArbitrageResponse(unittest.TestCase):
                     data_source = 'cache', 
                     freshness_sec = 0.0, 
                     window = null, ),
-                data = ERROR_TO_EXAMPLE_VALUE,
+                data = cs2cap.models.market_arbitrage_data.MarketArbitrageData(
+                    items = [
+                        cs2cap.models.market_arbitrage_item.MarketArbitrageItem(
+                            item_id = 56, 
+                            market_hash_name = '', 
+                            phase = '', 
+                            buy_provider = '', 
+                            sell_provider = '', 
+                            buy_price_usd = '1.23', 
+                            sell_price_usd = '1.23', 
+                            gross_spread_pct = 1.337, 
+                            estimated_fees_usd = '1.23', 
+                            net_profit_usd = '1.23', 
+                            last_updated = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), )
+                        ], ),
                 pagination = cs2cap.models.pagination_meta.PaginationMeta(
                     limit = 1.0, 
                     offset = 0.0, 
@@ -56,7 +70,21 @@ class TestMarketArbitrageResponse(unittest.TestCase):
                     data_source = 'cache', 
                     freshness_sec = 0.0, 
                     window = null, ),
-                data = ERROR_TO_EXAMPLE_VALUE,
+                data = cs2cap.models.market_arbitrage_data.MarketArbitrageData(
+                    items = [
+                        cs2cap.models.market_arbitrage_item.MarketArbitrageItem(
+                            item_id = 56, 
+                            market_hash_name = '', 
+                            phase = '', 
+                            buy_provider = '', 
+                            sell_provider = '', 
+                            buy_price_usd = '1.23', 
+                            sell_price_usd = '1.23', 
+                            gross_spread_pct = 1.337, 
+                            estimated_fees_usd = '1.23', 
+                            net_profit_usd = '1.23', 
+                            last_updated = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), )
+                        ], ),
                 pagination = cs2cap.models.pagination_meta.PaginationMeta(
                     limit = 1.0, 
                     offset = 0.0, 

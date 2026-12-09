@@ -42,7 +42,18 @@ class TestMarketIndicatorsItemResponse(unittest.TestCase):
                     window = null, 
                     interval = '', 
                     provider = '', ),
-                data = ERROR_TO_EXAMPLE_VALUE
+                data = cs2cap.models.market_indicators_item_data.MarketIndicatorsItemData(
+                    item_id = 56, 
+                    market_hash_name = '', 
+                    phase = '', 
+                    provider = '', 
+                    interval = '', 
+                    close_price_usd = '1.23', 
+                    momentum = null, 
+                    volatility = null, 
+                    volume = null, 
+                    signals = null, 
+                    coverage = null, )
             )
         else:
             return MarketIndicatorsItemResponse(
@@ -53,7 +64,18 @@ class TestMarketIndicatorsItemResponse(unittest.TestCase):
                     window = null, 
                     interval = '', 
                     provider = '', ),
-                data = ERROR_TO_EXAMPLE_VALUE,
+                data = cs2cap.models.market_indicators_item_data.MarketIndicatorsItemData(
+                    item_id = 56, 
+                    market_hash_name = '', 
+                    phase = '', 
+                    provider = '', 
+                    interval = '', 
+                    close_price_usd = '1.23', 
+                    momentum = null, 
+                    volatility = null, 
+                    volume = null, 
+                    signals = null, 
+                    coverage = null, ),
         )
         """
 

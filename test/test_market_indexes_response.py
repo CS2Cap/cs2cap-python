@@ -41,7 +41,16 @@ class TestMarketIndexesResponse(unittest.TestCase):
                     freshness_sec = 0.0, 
                     window = null, 
                     group_by = 'item_type', ),
-                data = ERROR_TO_EXAMPLE_VALUE
+                data = cs2cap.models.market_indexes_data.MarketIndexesData(
+                    total_marketcap_usd = '1.23', 
+                    groups = [
+                        cs2cap.models.market_index_group.MarketIndexGroup(
+                            group = '', 
+                            marketcap_usd = '1.23', 
+                            item_count = 56, 
+                            included_count = 56, 
+                            excluded_count = 56, )
+                        ], )
             )
         else:
             return MarketIndexesResponse(
@@ -51,7 +60,16 @@ class TestMarketIndexesResponse(unittest.TestCase):
                     freshness_sec = 0.0, 
                     window = null, 
                     group_by = 'item_type', ),
-                data = ERROR_TO_EXAMPLE_VALUE,
+                data = cs2cap.models.market_indexes_data.MarketIndexesData(
+                    total_marketcap_usd = '1.23', 
+                    groups = [
+                        cs2cap.models.market_index_group.MarketIndexGroup(
+                            group = '', 
+                            marketcap_usd = '1.23', 
+                            item_count = 56, 
+                            included_count = 56, 
+                            excluded_count = 56, )
+                        ], ),
         )
         """
 

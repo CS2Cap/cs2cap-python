@@ -40,7 +40,7 @@ class TestMarketIndicatorsItemData(unittest.TestCase):
                 phase = '',
                 provider = '',
                 interval = '',
-                close_price_usd = ERROR_TO_EXAMPLE_VALUE,
+                close_price_usd = '1.23',
                 momentum = cs2cap.models.indicator_momentum.IndicatorMomentum(
                     rsi_14 = 1.337, 
                     macd_line = 1.337, 
@@ -88,7 +88,7 @@ class TestMarketIndicatorsItemData(unittest.TestCase):
                 market_hash_name = '',
                 provider = '',
                 interval = '',
-                close_price_usd = ERROR_TO_EXAMPLE_VALUE,
+                close_price_usd = '1.23',
                 momentum = cs2cap.models.indicator_momentum.IndicatorMomentum(
                     rsi_14 = 1.337, 
                     macd_line = 1.337, 

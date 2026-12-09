@@ -15,11 +15,13 @@ from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
 from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
-from pydantic import Field, StrictInt, StrictStr
+from datetime import datetime
+from pydantic import Field, StrictBool, StrictInt, StrictStr
 from typing import Any, List, Optional
 from typing_extensions import Annotated
 from cs2cap.models.batch_bids_request import BatchBidsRequest
 from cs2cap.models.batch_bids_response import BatchBidsResponse
+from cs2cap.models.bid_snapshot_page import BidSnapshotPage
 from cs2cap.models.bids_response import BidsResponse
 from cs2cap.models.buy_order_provider import BuyOrderProvider
 
@@ -331,6 +333,438 @@ class BidsApi:
 
 
     @validate_call
+    def get_bid_history(
+        self,
+        item_id: Annotated[Optional[StrictInt], Field(description="Filter by item ID")] = None,
+        market_hash_name: Annotated[Optional[StrictStr], Field(description="Filter by market hash name")] = None,
+        phase: Annotated[Optional[Any], Field(description="Filter by phase (e.g., Phase 1, Ruby, Sapphire)")] = None,
+        provider: Annotated[Optional[Any], Field(description="Single buy-order provider key (singular parameter, e.g. provider=csfloat).")] = None,
+        start: Annotated[Optional[datetime], Field(description="ISO 8601 timestamp")] = None,
+        end: Annotated[Optional[datetime], Field(description="ISO 8601 timestamp")] = None,
+        currency: Annotated[Optional[StrictStr], Field(description="Target currency. Any ISO 4217 code supported by `/v1/fx` (see `/v1/fx` for the full list). Invalid codes return a 422 validation error.")] = None,
+        limit: Annotated[Optional[Annotated[int, Field(strict=True, ge=1)]], Field(description="Maximum number of results to return. Defaults to the effective tier cap.")] = None,
+        cursor: Annotated[Optional[StrictStr], Field(description="Pagination cursor. Use `next_cursor` from the previous response to fetch the next page.")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> BidSnapshotPage:
+        """Get Bid History
+
+        Return historical buy-order snapshots.  Parameters: - Filters: `item_id`, `market_hash_name`, `phase`, `provider` (singular buy-order provider key). - Time window: `start`, `end` (ISO 8601). If `start` is omitted, the   endpoint defaults to the last 35 days of raw history. - `currency`: Quote currency (default `USD`). - `limit`: Items per page. - `cursor`: Opaque cursor from `next_cursor` for the next page.  Response: - `items`: Historical snapshots ordered newest first. `highest_bid` is in minor units.   A snapshot is recorded only when the bid or number of bids changes, so each one applies   until the next. No snapshot is recorded when the last bid is removed; use `/v1/bids`   to check whether the item still has one. - `meta`: Applied filters and time window. - `pagination`: Standardized pagination footer with cursor state.  Requirements: - Valid API key with access to `/v1/bids/history`. - `start`/`end` must be valid ISO 8601 timestamps. - Requested time range must be within the endpoint retention window. - `limit` is capped by your tier.
+
+        :param item_id: Filter by item ID
+        :type item_id: int
+        :param market_hash_name: Filter by market hash name
+        :type market_hash_name: str
+        :param phase: Filter by phase (e.g., Phase 1, Ruby, Sapphire)
+        :type phase: PhaseName
+        :param provider: Single buy-order provider key (singular parameter, e.g. provider=csfloat).
+        :type provider: BuyOrderProvider
+        :param start: ISO 8601 timestamp
+        :type start: datetime
+        :param end: ISO 8601 timestamp
+        :type end: datetime
+        :param currency: Target currency. Any ISO 4217 code supported by `/v1/fx` (see `/v1/fx` for the full list). Invalid codes return a 422 validation error.
+        :type currency: str
+        :param limit: Maximum number of results to return. Defaults to the effective tier cap.
+        :type limit: int
+        :param cursor: Pagination cursor. Use `next_cursor` from the previous response to fetch the next page.
+        :type cursor: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._get_bid_history_serialize(
+            item_id=item_id,
+            market_hash_name=market_hash_name,
+            phase=phase,
+            provider=provider,
+            start=start,
+            end=end,
+            currency=currency,
+            limit=limit,
+            cursor=cursor,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "BidSnapshotPage",
+            '401': "ErrorResponse",
+            '403': "ErrorResponse",
+            '429': "ErrorResponse",
+            '422': "ValidationErrorResponse",
+            '400': "ErrorResponse",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def get_bid_history_with_http_info(
+        self,
+        item_id: Annotated[Optional[StrictInt], Field(description="Filter by item ID")] = None,
+        market_hash_name: Annotated[Optional[StrictStr], Field(description="Filter by market hash name")] = None,
+        phase: Annotated[Optional[Any], Field(description="Filter by phase (e.g., Phase 1, Ruby, Sapphire)")] = None,
+        provider: Annotated[Optional[Any], Field(description="Single buy-order provider key (singular parameter, e.g. provider=csfloat).")] = None,
+        start: Annotated[Optional[datetime], Field(description="ISO 8601 timestamp")] = None,
+        end: Annotated[Optional[datetime], Field(description="ISO 8601 timestamp")] = None,
+        currency: Annotated[Optional[StrictStr], Field(description="Target currency. Any ISO 4217 code supported by `/v1/fx` (see `/v1/fx` for the full list). Invalid codes return a 422 validation error.")] = None,
+        limit: Annotated[Optional[Annotated[int, Field(strict=True, ge=1)]], Field(description="Maximum number of results to return. Defaults to the effective tier cap.")] = None,
+        cursor: Annotated[Optional[StrictStr], Field(description="Pagination cursor. Use `next_cursor` from the previous response to fetch the next page.")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[BidSnapshotPage]:
+        """Get Bid History
+
+        Return historical buy-order snapshots.  Parameters: - Filters: `item_id`, `market_hash_name`, `phase`, `provider` (singular buy-order provider key). - Time window: `start`, `end` (ISO 8601). If `start` is omitted, the   endpoint defaults to the last 35 days of raw history. - `currency`: Quote currency (default `USD`). - `limit`: Items per page. - `cursor`: Opaque cursor from `next_cursor` for the next page.  Response: - `items`: Historical snapshots ordered newest first. `highest_bid` is in minor units.   A snapshot is recorded only when the bid or number of bids changes, so each one applies   until the next. No snapshot is recorded when the last bid is removed; use `/v1/bids`   to check whether the item still has one. - `meta`: Applied filters and time window. - `pagination`: Standardized pagination footer with cursor state.  Requirements: - Valid API key with access to `/v1/bids/history`. - `start`/`end` must be valid ISO 8601 timestamps. - Requested time range must be within the endpoint retention window. - `limit` is capped by your tier.
+
+        :param item_id: Filter by item ID
+        :type item_id: int
+        :param market_hash_name: Filter by market hash name
+        :type market_hash_name: str
+        :param phase: Filter by phase (e.g., Phase 1, Ruby, Sapphire)
+        :type phase: PhaseName
+        :param provider: Single buy-order provider key (singular parameter, e.g. provider=csfloat).
+        :type provider: BuyOrderProvider
+        :param start: ISO 8601 timestamp
+        :type start: datetime
+        :param end: ISO 8601 timestamp
+        :type end: datetime
+        :param currency: Target currency. Any ISO 4217 code supported by `/v1/fx` (see `/v1/fx` for the full list). Invalid codes return a 422 validation error.
+        :type currency: str
+        :param limit: Maximum number of results to return. Defaults to the effective tier cap.
+        :type limit: int
+        :param cursor: Pagination cursor. Use `next_cursor` from the previous response to fetch the next page.
+        :type cursor: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._get_bid_history_serialize(
+            item_id=item_id,
+            market_hash_name=market_hash_name,
+            phase=phase,
+            provider=provider,
+            start=start,
+            end=end,
+            currency=currency,
+            limit=limit,
+            cursor=cursor,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "BidSnapshotPage",
+            '401': "ErrorResponse",
+            '403': "ErrorResponse",
+            '429': "ErrorResponse",
+            '422': "ValidationErrorResponse",
+            '400': "ErrorResponse",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def get_bid_history_without_preload_content(
+        self,
+        item_id: Annotated[Optional[StrictInt], Field(description="Filter by item ID")] = None,
+        market_hash_name: Annotated[Optional[StrictStr], Field(description="Filter by market hash name")] = None,
+        phase: Annotated[Optional[Any], Field(description="Filter by phase (e.g., Phase 1, Ruby, Sapphire)")] = None,
+        provider: Annotated[Optional[Any], Field(description="Single buy-order provider key (singular parameter, e.g. provider=csfloat).")] = None,
+        start: Annotated[Optional[datetime], Field(description="ISO 8601 timestamp")] = None,
+        end: Annotated[Optional[datetime], Field(description="ISO 8601 timestamp")] = None,
+        currency: Annotated[Optional[StrictStr], Field(description="Target currency. Any ISO 4217 code supported by `/v1/fx` (see `/v1/fx` for the full list). Invalid codes return a 422 validation error.")] = None,
+        limit: Annotated[Optional[Annotated[int, Field(strict=True, ge=1)]], Field(description="Maximum number of results to return. Defaults to the effective tier cap.")] = None,
+        cursor: Annotated[Optional[StrictStr], Field(description="Pagination cursor. Use `next_cursor` from the previous response to fetch the next page.")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Get Bid History
+
+        Return historical buy-order snapshots.  Parameters: - Filters: `item_id`, `market_hash_name`, `phase`, `provider` (singular buy-order provider key). - Time window: `start`, `end` (ISO 8601). If `start` is omitted, the   endpoint defaults to the last 35 days of raw history. - `currency`: Quote currency (default `USD`). - `limit`: Items per page. - `cursor`: Opaque cursor from `next_cursor` for the next page.  Response: - `items`: Historical snapshots ordered newest first. `highest_bid` is in minor units.   A snapshot is recorded only when the bid or number of bids changes, so each one applies   until the next. No snapshot is recorded when the last bid is removed; use `/v1/bids`   to check whether the item still has one. - `meta`: Applied filters and time window. - `pagination`: Standardized pagination footer with cursor state.  Requirements: - Valid API key with access to `/v1/bids/history`. - `start`/`end` must be valid ISO 8601 timestamps. - Requested time range must be within the endpoint retention window. - `limit` is capped by your tier.
+
+        :param item_id: Filter by item ID
+        :type item_id: int
+        :param market_hash_name: Filter by market hash name
+        :type market_hash_name: str
+        :param phase: Filter by phase (e.g., Phase 1, Ruby, Sapphire)
+        :type phase: PhaseName
+        :param provider: Single buy-order provider key (singular parameter, e.g. provider=csfloat).
+        :type provider: BuyOrderProvider
+        :param start: ISO 8601 timestamp
+        :type start: datetime
+        :param end: ISO 8601 timestamp
+        :type end: datetime
+        :param currency: Target currency. Any ISO 4217 code supported by `/v1/fx` (see `/v1/fx` for the full list). Invalid codes return a 422 validation error.
+        :type currency: str
+        :param limit: Maximum number of results to return. Defaults to the effective tier cap.
+        :type limit: int
+        :param cursor: Pagination cursor. Use `next_cursor` from the previous response to fetch the next page.
+        :type cursor: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._get_bid_history_serialize(
+            item_id=item_id,
+            market_hash_name=market_hash_name,
+            phase=phase,
+            provider=provider,
+            start=start,
+            end=end,
+            currency=currency,
+            limit=limit,
+            cursor=cursor,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "BidSnapshotPage",
+            '401': "ErrorResponse",
+            '403': "ErrorResponse",
+            '429': "ErrorResponse",
+            '422': "ValidationErrorResponse",
+            '400': "ErrorResponse",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _get_bid_history_serialize(
+        self,
+        item_id,
+        market_hash_name,
+        phase,
+        provider,
+        start,
+        end,
+        currency,
+        limit,
+        cursor,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        # process the query parameters
+        if item_id is not None:
+            
+            _query_params.append(('item_id', item_id))
+            
+        if market_hash_name is not None:
+            
+            _query_params.append(('market_hash_name', market_hash_name))
+            
+        if phase is not None:
+            
+            _query_params.append(('phase', _enum_value(phase)))
+            
+        if provider is not None:
+            
+            _query_params.append(('provider', _enum_value(provider)))
+            
+        if start is not None:
+            if isinstance(start, datetime):
+                _query_params.append(
+                    (
+                        'start',
+                        start.strftime(
+                            self.api_client.configuration.datetime_format
+                        )
+                    )
+                )
+            else:
+                _query_params.append(('start', start))
+            
+        if end is not None:
+            if isinstance(end, datetime):
+                _query_params.append(
+                    (
+                        'end',
+                        end.strftime(
+                            self.api_client.configuration.datetime_format
+                        )
+                    )
+                )
+            else:
+                _query_params.append(('end', end))
+            
+        if currency is not None:
+            
+            _query_params.append(('currency', currency))
+            
+        if limit is not None:
+            
+            _query_params.append(('limit', limit))
+            
+        if cursor is not None:
+            
+            _query_params.append(('cursor', cursor))
+            
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'BearerAuth'
+        ]
+
+        return self.api_client.param_serialize(
+            method='GET',
+            resource_path='/v1/bids/history',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
     def list_bids(
         self,
         item_id: Annotated[Optional[StrictInt], Field(description="Filter by item ID. When provided, canonical market_hash_name and phase from catalog are used and take precedence over request market_hash_name/phase.")] = None,
@@ -340,6 +774,7 @@ class BidsApi:
         currency: Annotated[Optional[StrictStr], Field(description="Target currency. Any ISO 4217 code supported by `/v1/fx` (see `/v1/fx` for the full list). Invalid codes return a 422 validation error.")] = None,
         limit: Annotated[Optional[Annotated[int, Field(strict=True, ge=1)]], Field(description="Maximum number of results to return.")] = None,
         offset: Annotated[Optional[Annotated[int, Field(strict=True, ge=0)]], Field(description="Number of results to skip for pagination.")] = None,
+        exclude_stale: Annotated[Optional[StrictBool], Field(description="Leave out buy orders that the provider's most recent scan did not include. When listing without `item_id` or `market_hash_name`, `pagination.total` still counts them, so a page can contain fewer than `limit` items.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -355,7 +790,7 @@ class BidsApi:
     ) -> BidsResponse:
         """List Bids
 
-        Return current highest bids from providers that support buy orders.  Filters: - `item_id` or `market_hash_name` - optional `phase` - `providers` limited to buy-order-capable provider keys - `currency`, `limit`, and `offset`  Behavior: - requesting a provider that does not support buy orders returns `400`  Response: - `meta` with filters and providers queried - flattened per-provider bid rows - offset pagination metadata
+        Return current highest bids from providers that support buy orders.  Filters: - `item_id` or `market_hash_name` - optional `phase` - `providers` limited to buy-order-capable provider keys - `currency`, `limit`, and `offset` - `exclude_stale` to leave out buy orders missing from the provider's most recent scan  Behavior: - requesting a provider that does not support buy orders returns `400` - providers whose data is temporarily unavailable are left out and listed in `meta.unavailable_providers`; `503` only when none are available  Response: - `meta` with filters, providers queried, and unavailable providers - flattened per-provider bid rows - each row carries `stale` - offset pagination metadata
 
         :param item_id: Filter by item ID. When provided, canonical market_hash_name and phase from catalog are used and take precedence over request market_hash_name/phase.
         :type item_id: int
@@ -371,6 +806,8 @@ class BidsApi:
         :type limit: int
         :param offset: Number of results to skip for pagination.
         :type offset: int
+        :param exclude_stale: Leave out buy orders that the provider's most recent scan did not include. When listing without `item_id` or `market_hash_name`, `pagination.total` still counts them, so a page can contain fewer than `limit` items.
+        :type exclude_stale: bool
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -401,6 +838,7 @@ class BidsApi:
             currency=currency,
             limit=limit,
             offset=offset,
+            exclude_stale=exclude_stale,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -437,6 +875,7 @@ class BidsApi:
         currency: Annotated[Optional[StrictStr], Field(description="Target currency. Any ISO 4217 code supported by `/v1/fx` (see `/v1/fx` for the full list). Invalid codes return a 422 validation error.")] = None,
         limit: Annotated[Optional[Annotated[int, Field(strict=True, ge=1)]], Field(description="Maximum number of results to return.")] = None,
         offset: Annotated[Optional[Annotated[int, Field(strict=True, ge=0)]], Field(description="Number of results to skip for pagination.")] = None,
+        exclude_stale: Annotated[Optional[StrictBool], Field(description="Leave out buy orders that the provider's most recent scan did not include. When listing without `item_id` or `market_hash_name`, `pagination.total` still counts them, so a page can contain fewer than `limit` items.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -452,7 +891,7 @@ class BidsApi:
     ) -> ApiResponse[BidsResponse]:
         """List Bids
 
-        Return current highest bids from providers that support buy orders.  Filters: - `item_id` or `market_hash_name` - optional `phase` - `providers` limited to buy-order-capable provider keys - `currency`, `limit`, and `offset`  Behavior: - requesting a provider that does not support buy orders returns `400`  Response: - `meta` with filters and providers queried - flattened per-provider bid rows - offset pagination metadata
+        Return current highest bids from providers that support buy orders.  Filters: - `item_id` or `market_hash_name` - optional `phase` - `providers` limited to buy-order-capable provider keys - `currency`, `limit`, and `offset` - `exclude_stale` to leave out buy orders missing from the provider's most recent scan  Behavior: - requesting a provider that does not support buy orders returns `400` - providers whose data is temporarily unavailable are left out and listed in `meta.unavailable_providers`; `503` only when none are available  Response: - `meta` with filters, providers queried, and unavailable providers - flattened per-provider bid rows - each row carries `stale` - offset pagination metadata
 
         :param item_id: Filter by item ID. When provided, canonical market_hash_name and phase from catalog are used and take precedence over request market_hash_name/phase.
         :type item_id: int
@@ -468,6 +907,8 @@ class BidsApi:
         :type limit: int
         :param offset: Number of results to skip for pagination.
         :type offset: int
+        :param exclude_stale: Leave out buy orders that the provider's most recent scan did not include. When listing without `item_id` or `market_hash_name`, `pagination.total` still counts them, so a page can contain fewer than `limit` items.
+        :type exclude_stale: bool
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -498,6 +939,7 @@ class BidsApi:
             currency=currency,
             limit=limit,
             offset=offset,
+            exclude_stale=exclude_stale,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -534,6 +976,7 @@ class BidsApi:
         currency: Annotated[Optional[StrictStr], Field(description="Target currency. Any ISO 4217 code supported by `/v1/fx` (see `/v1/fx` for the full list). Invalid codes return a 422 validation error.")] = None,
         limit: Annotated[Optional[Annotated[int, Field(strict=True, ge=1)]], Field(description="Maximum number of results to return.")] = None,
         offset: Annotated[Optional[Annotated[int, Field(strict=True, ge=0)]], Field(description="Number of results to skip for pagination.")] = None,
+        exclude_stale: Annotated[Optional[StrictBool], Field(description="Leave out buy orders that the provider's most recent scan did not include. When listing without `item_id` or `market_hash_name`, `pagination.total` still counts them, so a page can contain fewer than `limit` items.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -549,7 +992,7 @@ class BidsApi:
     ) -> RESTResponseType:
         """List Bids
 
-        Return current highest bids from providers that support buy orders.  Filters: - `item_id` or `market_hash_name` - optional `phase` - `providers` limited to buy-order-capable provider keys - `currency`, `limit`, and `offset`  Behavior: - requesting a provider that does not support buy orders returns `400`  Response: - `meta` with filters and providers queried - flattened per-provider bid rows - offset pagination metadata
+        Return current highest bids from providers that support buy orders.  Filters: - `item_id` or `market_hash_name` - optional `phase` - `providers` limited to buy-order-capable provider keys - `currency`, `limit`, and `offset` - `exclude_stale` to leave out buy orders missing from the provider's most recent scan  Behavior: - requesting a provider that does not support buy orders returns `400` - providers whose data is temporarily unavailable are left out and listed in `meta.unavailable_providers`; `503` only when none are available  Response: - `meta` with filters, providers queried, and unavailable providers - flattened per-provider bid rows - each row carries `stale` - offset pagination metadata
 
         :param item_id: Filter by item ID. When provided, canonical market_hash_name and phase from catalog are used and take precedence over request market_hash_name/phase.
         :type item_id: int
@@ -565,6 +1008,8 @@ class BidsApi:
         :type limit: int
         :param offset: Number of results to skip for pagination.
         :type offset: int
+        :param exclude_stale: Leave out buy orders that the provider's most recent scan did not include. When listing without `item_id` or `market_hash_name`, `pagination.total` still counts them, so a page can contain fewer than `limit` items.
+        :type exclude_stale: bool
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -595,6 +1040,7 @@ class BidsApi:
             currency=currency,
             limit=limit,
             offset=offset,
+            exclude_stale=exclude_stale,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -626,6 +1072,7 @@ class BidsApi:
         currency,
         limit,
         offset,
+        exclude_stale,
         _request_auth,
         _content_type,
         _headers,
@@ -677,6 +1124,10 @@ class BidsApi:
             
             _query_params.append(('offset', offset))
             
+        if exclude_stale is not None:
+            
+            _query_params.append(('exclude_stale', exclude_stale))
+            
         # process the header parameters
         # process the form parameters
         # process the body parameter
@@ -717,7 +1168,8 @@ class BidsApi:
     @validate_call
     def stream_full_bids_snapshot(
         self,
-        providers: Optional[List[BuyOrderProvider]] = None,
+        providers: Annotated[Optional[List[BuyOrderProvider]], Field(description="Buy-order provider keys to include. Repeat `providers` to pass multiple values. Omit for all buy-order providers.")] = None,
+        exclude_stale: Annotated[Optional[StrictBool], Field(description="Leave out buy orders that the provider's most recent scan did not include. `X-Snapshot-Total` still counts them.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -733,10 +1185,12 @@ class BidsApi:
     ) -> str:
         """Stream Full Bids Snapshot
 
-        Return the full live bids snapshot as an NDJSON stream.  Behavior: - pro and quant tiers only - requires an API key (not a session token) - optional `providers` filter; omit to stream all providers - fixed USD output - `highest_bid` values are returned in USD minor units - one JSON object per line using the `BuyOrderItem` field set - per-API-key rolling 24h quota of successful stream starts (pro: 50, quant: 300, per endpoint) - max 1 concurrent stream per API key for this endpoint (409 otherwise)
+        Return the full live bids snapshot as an NDJSON stream.  Behavior: - pro and quant tiers only - requires an API key (not a session token) - optional `providers` filter; omit to stream all providers - if some requested providers are temporarily unavailable, the stream returns the others and names the missing ones in `X-Snapshot-Unavailable-Providers`; `503` only when none are available - optional `exclude_stale` filter leaves out buy orders the provider's most recent scan did not include - fixed USD output - `highest_bid` values are returned in USD minor units - one JSON object per line using the `BuyOrderItem` field set - per-API-key rolling 24h quota of successful stream starts (pro: 50, quant: 300, per endpoint) - max 1 concurrent stream per API key for this endpoint (409 otherwise)
 
-        :param providers:
+        :param providers: Buy-order provider keys to include. Repeat `providers` to pass multiple values. Omit for all buy-order providers.
         :type providers: List[BuyOrderProvider]
+        :param exclude_stale: Leave out buy orders that the provider's most recent scan did not include. `X-Snapshot-Total` still counts them.
+        :type exclude_stale: bool
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -761,6 +1215,7 @@ class BidsApi:
 
         _param = self._stream_full_bids_snapshot_serialize(
             providers=providers,
+            exclude_stale=exclude_stale,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -790,7 +1245,8 @@ class BidsApi:
     @validate_call
     def stream_full_bids_snapshot_with_http_info(
         self,
-        providers: Optional[List[BuyOrderProvider]] = None,
+        providers: Annotated[Optional[List[BuyOrderProvider]], Field(description="Buy-order provider keys to include. Repeat `providers` to pass multiple values. Omit for all buy-order providers.")] = None,
+        exclude_stale: Annotated[Optional[StrictBool], Field(description="Leave out buy orders that the provider's most recent scan did not include. `X-Snapshot-Total` still counts them.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -806,10 +1262,12 @@ class BidsApi:
     ) -> ApiResponse[str]:
         """Stream Full Bids Snapshot
 
-        Return the full live bids snapshot as an NDJSON stream.  Behavior: - pro and quant tiers only - requires an API key (not a session token) - optional `providers` filter; omit to stream all providers - fixed USD output - `highest_bid` values are returned in USD minor units - one JSON object per line using the `BuyOrderItem` field set - per-API-key rolling 24h quota of successful stream starts (pro: 50, quant: 300, per endpoint) - max 1 concurrent stream per API key for this endpoint (409 otherwise)
+        Return the full live bids snapshot as an NDJSON stream.  Behavior: - pro and quant tiers only - requires an API key (not a session token) - optional `providers` filter; omit to stream all providers - if some requested providers are temporarily unavailable, the stream returns the others and names the missing ones in `X-Snapshot-Unavailable-Providers`; `503` only when none are available - optional `exclude_stale` filter leaves out buy orders the provider's most recent scan did not include - fixed USD output - `highest_bid` values are returned in USD minor units - one JSON object per line using the `BuyOrderItem` field set - per-API-key rolling 24h quota of successful stream starts (pro: 50, quant: 300, per endpoint) - max 1 concurrent stream per API key for this endpoint (409 otherwise)
 
-        :param providers:
+        :param providers: Buy-order provider keys to include. Repeat `providers` to pass multiple values. Omit for all buy-order providers.
         :type providers: List[BuyOrderProvider]
+        :param exclude_stale: Leave out buy orders that the provider's most recent scan did not include. `X-Snapshot-Total` still counts them.
+        :type exclude_stale: bool
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -834,6 +1292,7 @@ class BidsApi:
 
         _param = self._stream_full_bids_snapshot_serialize(
             providers=providers,
+            exclude_stale=exclude_stale,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -863,7 +1322,8 @@ class BidsApi:
     @validate_call
     def stream_full_bids_snapshot_without_preload_content(
         self,
-        providers: Optional[List[BuyOrderProvider]] = None,
+        providers: Annotated[Optional[List[BuyOrderProvider]], Field(description="Buy-order provider keys to include. Repeat `providers` to pass multiple values. Omit for all buy-order providers.")] = None,
+        exclude_stale: Annotated[Optional[StrictBool], Field(description="Leave out buy orders that the provider's most recent scan did not include. `X-Snapshot-Total` still counts them.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -879,10 +1339,12 @@ class BidsApi:
     ) -> RESTResponseType:
         """Stream Full Bids Snapshot
 
-        Return the full live bids snapshot as an NDJSON stream.  Behavior: - pro and quant tiers only - requires an API key (not a session token) - optional `providers` filter; omit to stream all providers - fixed USD output - `highest_bid` values are returned in USD minor units - one JSON object per line using the `BuyOrderItem` field set - per-API-key rolling 24h quota of successful stream starts (pro: 50, quant: 300, per endpoint) - max 1 concurrent stream per API key for this endpoint (409 otherwise)
+        Return the full live bids snapshot as an NDJSON stream.  Behavior: - pro and quant tiers only - requires an API key (not a session token) - optional `providers` filter; omit to stream all providers - if some requested providers are temporarily unavailable, the stream returns the others and names the missing ones in `X-Snapshot-Unavailable-Providers`; `503` only when none are available - optional `exclude_stale` filter leaves out buy orders the provider's most recent scan did not include - fixed USD output - `highest_bid` values are returned in USD minor units - one JSON object per line using the `BuyOrderItem` field set - per-API-key rolling 24h quota of successful stream starts (pro: 50, quant: 300, per endpoint) - max 1 concurrent stream per API key for this endpoint (409 otherwise)
 
-        :param providers:
+        :param providers: Buy-order provider keys to include. Repeat `providers` to pass multiple values. Omit for all buy-order providers.
         :type providers: List[BuyOrderProvider]
+        :param exclude_stale: Leave out buy orders that the provider's most recent scan did not include. `X-Snapshot-Total` still counts them.
+        :type exclude_stale: bool
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -907,6 +1369,7 @@ class BidsApi:
 
         _param = self._stream_full_bids_snapshot_serialize(
             providers=providers,
+            exclude_stale=exclude_stale,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -932,6 +1395,7 @@ class BidsApi:
     def _stream_full_bids_snapshot_serialize(
         self,
         providers,
+        exclude_stale,
         _request_auth,
         _content_type,
         _headers,
@@ -958,6 +1422,10 @@ class BidsApi:
         if providers is not None:
             
             _query_params.append(('providers', providers))
+            
+        if exclude_stale is not None:
+            
+            _query_params.append(('exclude_stale', exclude_stale))
             
         # process the header parameters
         # process the form parameters

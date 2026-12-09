@@ -57,8 +57,8 @@ connection. The feed has no replay buffer, so re-fetch current state from `/pric
 ## Documentation
 
 Full endpoint reference, guides, and tier details are at
-[docs.cs2cap.com](https://docs.cs2cap.com). See the
-[changelog](https://docs.cs2cap.com/changelog) for API and SDK updates.
+[cs2cap.com/docs](https://cs2cap.com/docs). See the
+[changelog](https://cs2cap.com/docs/changelog) for API and SDK updates.
 
 ## About this package
 

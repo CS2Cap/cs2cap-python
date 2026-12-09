@@ -44,6 +44,16 @@ class TestPortfolioListResponse(unittest.TestCase):
                         price_provider = '', 
                         total_value = 56, 
                         change_24h_pct = 1.337, 
+                        source = '', 
+                        managed_steamid = '', 
+                        managed_units = [
+                            cs2cap.models.managed_unit_out.ManagedUnitOut(
+                                casket_id = '', 
+                                name = '', 
+                                item_count = 56, )
+                            ], 
+                        icon_shape = 'circle', 
+                        icon_color = 56, 
                         created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
                         updated_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), )
                     ]
@@ -59,6 +69,16 @@ class TestPortfolioListResponse(unittest.TestCase):
                         price_provider = '', 
                         total_value = 56, 
                         change_24h_pct = 1.337, 
+                        source = '', 
+                        managed_steamid = '', 
+                        managed_units = [
+                            cs2cap.models.managed_unit_out.ManagedUnitOut(
+                                casket_id = '', 
+                                name = '', 
+                                item_count = 56, )
+                            ], 
+                        icon_shape = 'circle', 
+                        icon_color = 56, 
                         created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
                         updated_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), )
                     ],

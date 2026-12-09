@@ -7,7 +7,9 @@ Catalog item metadata returned by `/v1/items`.
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **item_id** | **int** |  | [optional] 
-**market_hash_name** | **str** | Canonical Steam market hash name for the item. | 
+**market_hash_name** | **str** |  | 
+**name** | **str** | Display name; equals market_hash_name for tradable items. | 
+**tradable** | **bool** | Whether the item can be traded. Untradable items have no prices, history or analytics. | [optional] [default to True]
 **phase** | **str** |  | [optional] 
 **item_type** | **str** |  | [optional] 
 **item_subtype** | **str** |  | [optional] 

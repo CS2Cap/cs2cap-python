@@ -28,7 +28,7 @@ class FXRatesResponse(BaseModel):
     FX rates response - returns USD to X conversion rates.
     """ # noqa: E501
     timestamp: Optional[datetime] = None
-    rates: Dict[str, Union[StrictFloat, StrictInt]] = Field(description="Rates value.")
+    rates: Dict[str, Union[StrictFloat, StrictInt]] = Field(description="Map of ISO 4217 currency code to units of that currency per 1 USD.")
     __properties: ClassVar[List[str]] = ["timestamp", "rates"]
 
     model_config = ConfigDict(

@@ -28,7 +28,7 @@ class MarketItemAnalyticsCoverage(BaseModel):
     """ # noqa: E501
     provider_count: StrictInt = Field(description="Number of providers with at least one active listing for this item.")
     providers_with_volume: StrictInt = Field(description="Providers with depletion activity volume data.")
-    providers_with_bid_side: StrictInt = Field(description="Providers with bid side value.")
+    providers_with_bid_side: StrictInt = Field(description="Providers with a bid price.")
     __properties: ClassVar[List[str]] = ["provider_count", "providers_with_volume", "providers_with_bid_side"]
 
     model_config = ConfigDict(

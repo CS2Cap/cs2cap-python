@@ -1,6 +1,6 @@
 # ValidationErrorItem
 
-Single validation error entry returned by FastAPI/Pydantic.
+Single field-level validation error entry returned for invalid request input.
 
 ## Properties
 

@@ -33,6 +33,13 @@ class TestBidsApi(unittest.TestCase):
         """
         pass
 
+    def test_get_bid_history(self) -> None:
+        """Test case for get_bid_history
+
+        Get Bid History
+        """
+        pass
+
     def test_list_bids(self) -> None:
         """Test case for list_bids
 

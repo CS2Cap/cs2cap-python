@@ -12,6 +12,7 @@ Name | Type | Description | Notes
 **num_bids** | **int** | Number of active buy orders. | 
 **timestamp** | **datetime** |  | [optional] 
 **last_updated** | **datetime** |  | [optional] 
+**stale** | **bool** | &#x60;true&#x60; when the provider&#39;s most recent scan did not include this buy order. The bid shown is the last one observed and may no longer be active. | [optional] [default to False]
 
 ## Example
 

@@ -31,7 +31,7 @@ class MarketArbitrageResponse(BaseModel):
     """ # noqa: E501
     meta: MarketArbitrageMeta = Field(description="Response metadata for this payload.")
     data: MarketArbitrageData = Field(description="Primary data payload for this response.")
-    pagination: PaginationMeta = Field(description="Cursor pagination metadata.")
+    pagination: PaginationMeta = Field(description="Offset pagination metadata.")
     __properties: ClassVar[List[str]] = ["meta", "data", "pagination"]
 
     model_config = ConfigDict(

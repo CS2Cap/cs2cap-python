@@ -45,7 +45,16 @@ class TestPortfolioLineItem(unittest.TestCase):
                 image_url = '',
                 rarity_name = '',
                 rarity_color = '',
-                providers = ERROR_TO_EXAMPLE_VALUE
+                providers = [
+                    cs2cap.models.batch_price_quote.BatchPriceQuote(
+                        provider = '', 
+                        lowest_ask = 56, 
+                        lowest_ask_decimal = '1.23', 
+                        quantity = 56, 
+                        timestamp = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
+                        last_updated = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
+                        stale = True, )
+                    ]
             )
         else:
             return PortfolioLineItem(

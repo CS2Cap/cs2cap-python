@@ -37,6 +37,8 @@ class TestItemOut(unittest.TestCase):
             return ItemOut(
                 item_id = 56,
                 market_hash_name = '',
+                name = '',
+                tradable = True,
                 phase = '',
                 item_type = '',
                 item_subtype = '',
@@ -68,6 +70,7 @@ class TestItemOut(unittest.TestCase):
         else:
             return ItemOut(
                 market_hash_name = '',
+                name = '',
         )
         """
 

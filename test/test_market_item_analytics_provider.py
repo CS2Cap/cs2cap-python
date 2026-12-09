@@ -36,27 +36,27 @@ class TestMarketItemAnalyticsProvider(unittest.TestCase):
         if include_optional:
             return MarketItemAnalyticsProvider(
                 provider = '',
-                ask_usd = ERROR_TO_EXAMPLE_VALUE,
-                bid_usd = ERROR_TO_EXAMPLE_VALUE,
-                spread_usd = ERROR_TO_EXAMPLE_VALUE,
+                ask_usd = '1.23',
+                bid_usd = '1.23',
+                spread_usd = '1.23',
                 spread_pct = 1.337,
                 ask_depth = 56,
                 bid_depth = 56,
                 volume_24h = 56,
                 volume_7d = 56,
-                total_value_24h_usd = ERROR_TO_EXAMPLE_VALUE,
+                total_value_24h_usd = '1.23',
                 price_rate_24h = 1.337,
-                price_diff_24h = ERROR_TO_EXAMPLE_VALUE,
+                price_diff_24h = '1.23',
                 price_rate_7d = 1.337,
-                price_diff_7d = ERROR_TO_EXAMPLE_VALUE,
+                price_diff_7d = '1.23',
                 price_rate_30d = 1.337,
-                price_diff_30d = ERROR_TO_EXAMPLE_VALUE,
+                price_diff_30d = '1.23',
                 bid_anomaly = True
             )
         else:
             return MarketItemAnalyticsProvider(
                 provider = '',
-                ask_usd = ERROR_TO_EXAMPLE_VALUE,
+                ask_usd = '1.23',
         )
         """
 

@@ -17,7 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
@@ -30,7 +30,8 @@ class BatchPricesRequest(BaseModel):
     market_hash_names: Optional[List[StrictStr]] = None
     providers: Optional[List[StrictStr]] = None
     currency: Optional[StrictStr] = Field(default='USD', description="Target currency code for returned prices.")
-    __properties: ClassVar[List[str]] = ["item_ids", "market_hash_names", "providers", "currency"]
+    exclude_stale: Optional[StrictBool] = Field(default=False, description="Leave out quotes for listings that the provider's most recent scan did not include. An item whose only quotes are left out is listed in `items_not_found`.")
+    __properties: ClassVar[List[str]] = ["item_ids", "market_hash_names", "providers", "currency", "exclude_stale"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -101,7 +102,8 @@ class BatchPricesRequest(BaseModel):
             "item_ids": obj.get("item_ids"),
             "market_hash_names": obj.get("market_hash_names"),
             "providers": obj.get("providers"),
-            "currency": obj.get("currency") if obj.get("currency") is not None else 'USD'
+            "currency": obj.get("currency") if obj.get("currency") is not None else 'USD',
+            "exclude_stale": obj.get("exclude_stale") if obj.get("exclude_stale") is not None else False
         })
         return _obj
 

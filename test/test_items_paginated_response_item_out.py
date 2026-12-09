@@ -39,6 +39,8 @@ class TestItemsPaginatedResponseItemOut(unittest.TestCase):
                     cs2cap.models.item_out.ItemOut(
                         item_id = 56, 
                         market_hash_name = '', 
+                        name = '', 
+                        tradable = True, 
                         phase = '', 
                         item_type = '', 
                         item_subtype = '', 
@@ -81,6 +83,8 @@ class TestItemsPaginatedResponseItemOut(unittest.TestCase):
                     cs2cap.models.item_out.ItemOut(
                         item_id = 56, 
                         market_hash_name = '', 
+                        name = '', 
+                        tradable = True, 
                         phase = '', 
                         item_type = '', 
                         item_subtype = '', 

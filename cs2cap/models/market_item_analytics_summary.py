@@ -18,7 +18,7 @@ import re  # noqa: F401
 import json
 
 from datetime import datetime
-from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt, field_validator
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, StrictInt, field_validator
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing_extensions import Annotated
 from typing import Optional, Set
@@ -30,6 +30,7 @@ class MarketItemAnalyticsSummary(BaseModel):
     """ # noqa: E501
     provider_count: StrictInt = Field(description="Number of providers with at least one active listing for this item.")
     best_ask_usd: Optional[Annotated[str, Field(strict=True)]] = None
+    reference_price_usd: Optional[Annotated[str, Field(strict=True)]] = None
     best_bid_usd: Optional[Annotated[str, Field(strict=True)]] = None
     avg_spread_pct: Optional[Union[StrictFloat, StrictInt]] = None
     total_volume_24h: StrictInt = Field(description="Alias of sales_1d for backward compatibility.")
@@ -39,6 +40,7 @@ class MarketItemAnalyticsSummary(BaseModel):
     marketcap: Optional[Annotated[str, Field(strict=True)]] = None
     price_rate_24h: Optional[Union[StrictFloat, StrictInt]] = None
     price_diff_24h: Optional[Annotated[str, Field(strict=True)]] = None
+    price_change_confirmed_24h: Optional[StrictBool] = Field(default=False, description="Whether the 24-hour change is corroborated in direction and magnitude across multiple marketplaces. When `false`, treat the 24h change as unconfirmed.")
     price_rate_7d: Optional[Union[StrictFloat, StrictInt]] = None
     price_diff_7d: Optional[Annotated[str, Field(strict=True)]] = None
     price_rate_30d: Optional[Union[StrictFloat, StrictInt]] = None
@@ -54,10 +56,20 @@ class MarketItemAnalyticsSummary(BaseModel):
     stability_score: Optional[StrictInt] = None
     external_score: Optional[StrictInt] = None
     liquidity_last_updated: Optional[datetime] = None
-    __properties: ClassVar[List[str]] = ["provider_count", "best_ask_usd", "best_bid_usd", "avg_spread_pct", "total_volume_24h", "liquidity", "supply", "rank", "marketcap", "price_rate_24h", "price_diff_24h", "price_rate_7d", "price_diff_7d", "price_rate_30d", "price_diff_30d", "sales_1d", "sales_7d", "sales_30d", "steam_sales_7d", "steam_sales_30d", "listing_score", "gap_score", "volume_score", "stability_score", "external_score", "liquidity_last_updated"]
+    __properties: ClassVar[List[str]] = ["provider_count", "best_ask_usd", "reference_price_usd", "best_bid_usd", "avg_spread_pct", "total_volume_24h", "liquidity", "supply", "rank", "marketcap", "price_rate_24h", "price_diff_24h", "price_change_confirmed_24h", "price_rate_7d", "price_diff_7d", "price_rate_30d", "price_diff_30d", "sales_1d", "sales_7d", "sales_30d", "steam_sales_7d", "steam_sales_30d", "listing_score", "gap_score", "volume_score", "stability_score", "external_score", "liquidity_last_updated"]
 
     @field_validator('best_ask_usd')
     def best_ask_usd_validate_regular_expression(cls, value):
+        """Validates the regular expression"""
+        if value is None:
+            return value
+
+        if not re.match(r"^(?!^[-+.]*$)[+-]?0*\d*\.?\d*$", value):
+            raise ValueError(r"must validate the regular expression /^(?!^[-+.]*$)[+-]?0*\d*\.?\d*$/")
+        return value
+
+    @field_validator('reference_price_usd')
+    def reference_price_usd_validate_regular_expression(cls, value):
         """Validates the regular expression"""
         if value is None:
             return value
@@ -159,6 +171,11 @@ class MarketItemAnalyticsSummary(BaseModel):
         # and model_fields_set contains the field
         if self.best_ask_usd is None and "best_ask_usd" in self.model_fields_set:
             _dict['best_ask_usd'] = None
+
+        # set to None if reference_price_usd (nullable) is None
+        # and model_fields_set contains the field
+        if self.reference_price_usd is None and "reference_price_usd" in self.model_fields_set:
+            _dict['reference_price_usd'] = None
 
         # set to None if best_bid_usd (nullable) is None
         # and model_fields_set contains the field
@@ -274,6 +291,7 @@ class MarketItemAnalyticsSummary(BaseModel):
         _obj = cls.model_validate({
             "provider_count": obj.get("provider_count"),
             "best_ask_usd": obj.get("best_ask_usd"),
+            "reference_price_usd": obj.get("reference_price_usd"),
             "best_bid_usd": obj.get("best_bid_usd"),
             "avg_spread_pct": obj.get("avg_spread_pct"),
             "total_volume_24h": obj.get("total_volume_24h"),
@@ -283,6 +301,7 @@ class MarketItemAnalyticsSummary(BaseModel):
             "marketcap": obj.get("marketcap"),
             "price_rate_24h": obj.get("price_rate_24h"),
             "price_diff_24h": obj.get("price_diff_24h"),
+            "price_change_confirmed_24h": obj.get("price_change_confirmed_24h") if obj.get("price_change_confirmed_24h") is not None else False,
             "price_rate_7d": obj.get("price_rate_7d"),
             "price_diff_7d": obj.get("price_diff_7d"),
             "price_rate_30d": obj.get("price_rate_30d"),

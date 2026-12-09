@@ -27,6 +27,7 @@ Filters:
 Response:
 - opportunities ranked by estimated net profit in USD with buy-side and sell-side provider context
 - pagination total reflects every matching item across the market
+- providers with no live prices or bids are left out
 
 Tier: Quant-only.
 
@@ -62,7 +63,7 @@ configuration = cs2cap.Configuration(
 with cs2cap.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = cs2cap.MarketIntelligenceApi(api_client)
-    limit = 56 # int | Maximum number of results to return. Defaults to the effective tier cap. (optional)
+    limit = 56 # int | Maximum number of results to return. Defaults to the effective tier cap; values above the tier cap or 100 are lowered to that cap. (optional)
     offset = 0 # int | Requested offset into the ranked opportunity list. (optional) (default to 0)
     min_spread_pct = 1.0 # float | Minimum gross spread percentage between buy and sell prices. (optional) (default to 1.0)
     providers_buy = [cs2cap.AllProviders()] # List[AllProviders] | Buy-side provider key enum filters (plural parameter). Repeat `providers_buy` to pass multiple values. (optional)
@@ -84,7 +85,7 @@ with cs2cap.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **limit** | **int**| Maximum number of results to return. Defaults to the effective tier cap. | [optional] 
+ **limit** | **int**| Maximum number of results to return. Defaults to the effective tier cap; values above the tier cap or 100 are lowered to that cap. | [optional] 
  **offset** | **int**| Requested offset into the ranked opportunity list. | [optional] [default to 0]
  **min_spread_pct** | **float**| Minimum gross spread percentage between buy and sell prices. | [optional] [default to 1.0]
  **providers_buy** | [**List[AllProviders]**](AllProviders.md)| Buy-side provider key enum filters (plural parameter). Repeat &#x60;providers_buy&#x60; to pass multiple values. | [optional] 
@@ -112,8 +113,8 @@ Name | Type | Description  | Notes
 **403** | Analytics tier required to access this endpoint. |  -  |
 **429** | Rate limit exceeded (burst or monthly quota). |  * Retry-After - Seconds to wait before retrying when present. <br>  * X-RateLimit-Tier - Authenticated caller tier code when available. <br>  * X-RateLimit-Limit - Request limit for the rate-limit window that was exceeded. <br>  * X-RateLimit-Remaining - Remaining requests in the rate-limit window that was exceeded. <br>  * X-RateLimit-Reset - Seconds until the rate-limit window resets. <br>  |
 **422** | Request validation failed. The detail list contains field-specific validation errors. |  * X-RateLimit-Tier - Authenticated caller tier code when available. <br>  |
-**400** | Invalid cursor or unsupported cursor parameter. |  -  |
-**503** | FX rates or analytics database capacity are temporarily unavailable. |  -  |
+**400** | The removed &#x60;cursor&#x60; parameter was supplied; use &#x60;offset&#x60;. |  -  |
+**503** | FX rates, live market data, or analytics database capacity are temporarily unavailable. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -168,7 +169,7 @@ with cs2cap.ApiClient(configuration) as api_client:
     providers = ['providers_example'] # List[str] | Provider key(s). Repeatable. Omit for all providers with data. (optional)
     start = '2013-10-20T19:20:30+01:00' # datetime | ISO 8601 UTC start of the window. (optional)
     end = '2013-10-20T19:20:30+01:00' # datetime | ISO 8601 UTC end of the window. (optional)
-    lookback = 56 # int | Window length in days; overrides start. (optional)
+    lookback = 'lookback_example' # str | Duration window such as `7d` or `30`; overrides start. (optional)
     currency = 'USD' # str | Target currency for returned prices. Default: USD. (optional) (default to 'USD')
     include_defunct = False # bool | Include providers that have shut down but still have historical data (e.g. GamerPay, BitSkins). Defaults to false. (optional) (default to False)
 
@@ -193,7 +194,7 @@ Name | Type | Description  | Notes
  **providers** | [**List[str]**](str.md)| Provider key(s). Repeatable. Omit for all providers with data. | [optional] 
  **start** | **datetime**| ISO 8601 UTC start of the window. | [optional] 
  **end** | **datetime**| ISO 8601 UTC end of the window. | [optional] 
- **lookback** | **int**| Window length in days; overrides start. | [optional] 
+ **lookback** | **str**| Duration window such as &#x60;7d&#x60; or &#x60;30&#x60;; overrides start. | [optional] 
  **currency** | **str**| Target currency for returned prices. Default: USD. | [optional] [default to &#39;USD&#39;]
  **include_defunct** | **bool**| Include providers that have shut down but still have historical data (e.g. GamerPay, BitSkins). Defaults to false. | [optional] [default to False]
 
@@ -320,6 +321,7 @@ Name | Type | Description  | Notes
 **429** | Rate limit exceeded (burst or monthly quota). |  * Retry-After - Seconds to wait before retrying when present. <br>  * X-RateLimit-Tier - Authenticated caller tier code when available. <br>  * X-RateLimit-Limit - Request limit for the rate-limit window that was exceeded. <br>  * X-RateLimit-Remaining - Remaining requests in the rate-limit window that was exceeded. <br>  * X-RateLimit-Reset - Seconds until the rate-limit window resets. <br>  |
 **422** | Insufficient candle data for indicator computation |  -  |
 **400** | Invalid parameters |  -  |
+**404** | Item not found |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -413,6 +415,7 @@ Name | Type | Description  | Notes
 **429** | Rate limit exceeded (burst or monthly quota). |  * Retry-After - Seconds to wait before retrying when present. <br>  * X-RateLimit-Tier - Authenticated caller tier code when available. <br>  * X-RateLimit-Limit - Request limit for the rate-limit window that was exceeded. <br>  * X-RateLimit-Remaining - Remaining requests in the rate-limit window that was exceeded. <br>  * X-RateLimit-Reset - Seconds until the rate-limit window resets. <br>  |
 **422** | Request validation failed. The detail list contains field-specific validation errors. |  * X-RateLimit-Tier - Authenticated caller tier code when available. <br>  |
 **404** | No analytics data exists for the provided item_id. |  -  |
+**503** | The item summary is still warming; retry shortly. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

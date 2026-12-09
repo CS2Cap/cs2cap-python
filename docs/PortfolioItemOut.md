@@ -11,13 +11,15 @@ Name | Type | Description | Notes
 **market_hash_name** | **str** | Steam market hash name. | 
 **phase** | **str** |  | [optional] 
 **quantity** | **int** | Number of units held. | 
-**source** | **str** | How the item was added: &#39;steam&#39; or &#39;manual&#39;. | 
+**source** | **str** | How the item was added: &#39;steam&#39;, &#39;manual&#39;, &#39;csv&#39;, or &#39;extension&#39;. | 
 **steam_assetid** | **str** |  | [optional] 
+**gc_item_id** | **str** |  | [optional] 
+**casket_id** | **str** |  | [optional] 
 **float_value** | **float** |  | [optional] 
 **paint_seed** | **int** |  | [optional] 
 **inspect_link** | **str** |  | [optional] 
 **name_tag** | **str** |  | [optional] 
-**stickers** | [**List[StickerInfo]**](StickerInfo.md) |  | [optional] 
+**stickers** | [**List[PlacedStickerInfo]**](PlacedStickerInfo.md) |  | [optional] 
 **charms** | [**List[CharmInfo]**](CharmInfo.md) |  | [optional] 
 **created_at** | **datetime** | When this entry was added. | 
 

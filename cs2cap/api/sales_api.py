@@ -53,7 +53,7 @@ class SalesApi:
         charms: Annotated[Optional[StrictStr], Field(description="Charm/keychain name to require on returned sales. Only one `charms` value is allowed.")] = None,
         currency: Annotated[Optional[StrictStr], Field(description="Target currency. Any ISO 4217 code supported by `/v1/fx` (see `/v1/fx` for the full list). Invalid codes return a 422 validation error.")] = None,
         limit: Annotated[Optional[Annotated[int, Field(strict=True, ge=1)]], Field(description="Maximum number of results to return. Defaults to the effective tier cap.")] = None,
-        cursor: Annotated[Optional[StrictStr], Field(description="Cursor for keyset pagination. Use next_cursor from previous response. When provided, offset is ignored and keyset pagination is used for O(1) seek.")] = None,
+        cursor: Annotated[Optional[StrictStr], Field(description="Pagination cursor. Use `next_cursor` from the previous response to fetch the next page.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -69,7 +69,7 @@ class SalesApi:
     ) -> SalesHistoryResponse:
         """List Recent Sales
 
-        Return recent sales across providers with recent-sales support, newest first.  With no filters, returns the global recent-sales feed ordered by sale time (most recent first). Optional filters narrow the results: - `item_id` — restrict to one catalog item (its canonical market_hash_name and phase are used) - `market_hash_name` (+ optional `phase`) — restrict to one item by name - `min_float` / `max_float` — restrict to a float-value range - `paint_seed` — restrict to an exact paint seed - `stickers` — restrict to sales containing every requested sticker name - `charms` — restrict to sales containing one requested charm name - `providers` — restrict to specific sales-capable provider keys - `currency` — convert values to the target currency  Pagination: - `limit` sets the page size (max 100 for Pro, 1000 for Quant) - pass `cursor` from the previous response's `pagination.next_cursor` to page through results; `pagination.total` is `-1` (count intentionally skipped)  Behavior: - recent-sales data refreshes roughly once every 24 hours, so results may be up to a day old  Response: - request metadata, providers queried, and a cursor pagination footer - sales records with sticker, charm, and inspect metadata when available
+        Return recent sales across providers with recent-sales support, newest first.  With no filters, returns the global recent-sales feed ordered by sale time (most recent first). Optional filters narrow the results: - `item_id` — restrict to one catalog item (its canonical market_hash_name and phase are used) - `market_hash_name` (+ optional `phase`) — restrict to one item by name - `min_float` / `max_float` — restrict to a float-value range - `paint_seed` — restrict to an exact paint seed - `stickers` — restrict to sales containing every requested sticker name - `charms` — restrict to sales containing one requested charm name - `providers` — restrict to specific sales-capable provider keys - `currency` — convert values to the target currency  Pagination: - `limit` sets the page size (max 100 for Pro, 1000 for Quant) - pass `cursor` from the previous response's `pagination.next_cursor` to page through results; `pagination.total` is always `-1` (no total count is computed)  Behavior: - recent-sales data refreshes roughly once every 24 hours, so results may be up to a day old  Response: - request metadata, providers queried, and a cursor pagination footer - sales records with sticker, charm, and inspect metadata when available
 
         :param item_id: Filter by item ID. When provided, canonical market_hash_name and phase from catalog are used and take precedence over request market_hash_name/phase.
         :type item_id: int
@@ -93,7 +93,7 @@ class SalesApi:
         :type currency: str
         :param limit: Maximum number of results to return. Defaults to the effective tier cap.
         :type limit: int
-        :param cursor: Cursor for keyset pagination. Use next_cursor from previous response. When provided, offset is ignored and keyset pagination is used for O(1) seek.
+        :param cursor: Pagination cursor. Use `next_cursor` from the previous response to fetch the next page.
         :type cursor: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -170,7 +170,7 @@ class SalesApi:
         charms: Annotated[Optional[StrictStr], Field(description="Charm/keychain name to require on returned sales. Only one `charms` value is allowed.")] = None,
         currency: Annotated[Optional[StrictStr], Field(description="Target currency. Any ISO 4217 code supported by `/v1/fx` (see `/v1/fx` for the full list). Invalid codes return a 422 validation error.")] = None,
         limit: Annotated[Optional[Annotated[int, Field(strict=True, ge=1)]], Field(description="Maximum number of results to return. Defaults to the effective tier cap.")] = None,
-        cursor: Annotated[Optional[StrictStr], Field(description="Cursor for keyset pagination. Use next_cursor from previous response. When provided, offset is ignored and keyset pagination is used for O(1) seek.")] = None,
+        cursor: Annotated[Optional[StrictStr], Field(description="Pagination cursor. Use `next_cursor` from the previous response to fetch the next page.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -186,7 +186,7 @@ class SalesApi:
     ) -> ApiResponse[SalesHistoryResponse]:
         """List Recent Sales
 
-        Return recent sales across providers with recent-sales support, newest first.  With no filters, returns the global recent-sales feed ordered by sale time (most recent first). Optional filters narrow the results: - `item_id` — restrict to one catalog item (its canonical market_hash_name and phase are used) - `market_hash_name` (+ optional `phase`) — restrict to one item by name - `min_float` / `max_float` — restrict to a float-value range - `paint_seed` — restrict to an exact paint seed - `stickers` — restrict to sales containing every requested sticker name - `charms` — restrict to sales containing one requested charm name - `providers` — restrict to specific sales-capable provider keys - `currency` — convert values to the target currency  Pagination: - `limit` sets the page size (max 100 for Pro, 1000 for Quant) - pass `cursor` from the previous response's `pagination.next_cursor` to page through results; `pagination.total` is `-1` (count intentionally skipped)  Behavior: - recent-sales data refreshes roughly once every 24 hours, so results may be up to a day old  Response: - request metadata, providers queried, and a cursor pagination footer - sales records with sticker, charm, and inspect metadata when available
+        Return recent sales across providers with recent-sales support, newest first.  With no filters, returns the global recent-sales feed ordered by sale time (most recent first). Optional filters narrow the results: - `item_id` — restrict to one catalog item (its canonical market_hash_name and phase are used) - `market_hash_name` (+ optional `phase`) — restrict to one item by name - `min_float` / `max_float` — restrict to a float-value range - `paint_seed` — restrict to an exact paint seed - `stickers` — restrict to sales containing every requested sticker name - `charms` — restrict to sales containing one requested charm name - `providers` — restrict to specific sales-capable provider keys - `currency` — convert values to the target currency  Pagination: - `limit` sets the page size (max 100 for Pro, 1000 for Quant) - pass `cursor` from the previous response's `pagination.next_cursor` to page through results; `pagination.total` is always `-1` (no total count is computed)  Behavior: - recent-sales data refreshes roughly once every 24 hours, so results may be up to a day old  Response: - request metadata, providers queried, and a cursor pagination footer - sales records with sticker, charm, and inspect metadata when available
 
         :param item_id: Filter by item ID. When provided, canonical market_hash_name and phase from catalog are used and take precedence over request market_hash_name/phase.
         :type item_id: int
@@ -210,7 +210,7 @@ class SalesApi:
         :type currency: str
         :param limit: Maximum number of results to return. Defaults to the effective tier cap.
         :type limit: int
-        :param cursor: Cursor for keyset pagination. Use next_cursor from previous response. When provided, offset is ignored and keyset pagination is used for O(1) seek.
+        :param cursor: Pagination cursor. Use `next_cursor` from the previous response to fetch the next page.
         :type cursor: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -287,7 +287,7 @@ class SalesApi:
         charms: Annotated[Optional[StrictStr], Field(description="Charm/keychain name to require on returned sales. Only one `charms` value is allowed.")] = None,
         currency: Annotated[Optional[StrictStr], Field(description="Target currency. Any ISO 4217 code supported by `/v1/fx` (see `/v1/fx` for the full list). Invalid codes return a 422 validation error.")] = None,
         limit: Annotated[Optional[Annotated[int, Field(strict=True, ge=1)]], Field(description="Maximum number of results to return. Defaults to the effective tier cap.")] = None,
-        cursor: Annotated[Optional[StrictStr], Field(description="Cursor for keyset pagination. Use next_cursor from previous response. When provided, offset is ignored and keyset pagination is used for O(1) seek.")] = None,
+        cursor: Annotated[Optional[StrictStr], Field(description="Pagination cursor. Use `next_cursor` from the previous response to fetch the next page.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -303,7 +303,7 @@ class SalesApi:
     ) -> RESTResponseType:
         """List Recent Sales
 
-        Return recent sales across providers with recent-sales support, newest first.  With no filters, returns the global recent-sales feed ordered by sale time (most recent first). Optional filters narrow the results: - `item_id` — restrict to one catalog item (its canonical market_hash_name and phase are used) - `market_hash_name` (+ optional `phase`) — restrict to one item by name - `min_float` / `max_float` — restrict to a float-value range - `paint_seed` — restrict to an exact paint seed - `stickers` — restrict to sales containing every requested sticker name - `charms` — restrict to sales containing one requested charm name - `providers` — restrict to specific sales-capable provider keys - `currency` — convert values to the target currency  Pagination: - `limit` sets the page size (max 100 for Pro, 1000 for Quant) - pass `cursor` from the previous response's `pagination.next_cursor` to page through results; `pagination.total` is `-1` (count intentionally skipped)  Behavior: - recent-sales data refreshes roughly once every 24 hours, so results may be up to a day old  Response: - request metadata, providers queried, and a cursor pagination footer - sales records with sticker, charm, and inspect metadata when available
+        Return recent sales across providers with recent-sales support, newest first.  With no filters, returns the global recent-sales feed ordered by sale time (most recent first). Optional filters narrow the results: - `item_id` — restrict to one catalog item (its canonical market_hash_name and phase are used) - `market_hash_name` (+ optional `phase`) — restrict to one item by name - `min_float` / `max_float` — restrict to a float-value range - `paint_seed` — restrict to an exact paint seed - `stickers` — restrict to sales containing every requested sticker name - `charms` — restrict to sales containing one requested charm name - `providers` — restrict to specific sales-capable provider keys - `currency` — convert values to the target currency  Pagination: - `limit` sets the page size (max 100 for Pro, 1000 for Quant) - pass `cursor` from the previous response's `pagination.next_cursor` to page through results; `pagination.total` is always `-1` (no total count is computed)  Behavior: - recent-sales data refreshes roughly once every 24 hours, so results may be up to a day old  Response: - request metadata, providers queried, and a cursor pagination footer - sales records with sticker, charm, and inspect metadata when available
 
         :param item_id: Filter by item ID. When provided, canonical market_hash_name and phase from catalog are used and take precedence over request market_hash_name/phase.
         :type item_id: int
@@ -327,7 +327,7 @@ class SalesApi:
         :type currency: str
         :param limit: Maximum number of results to return. Defaults to the effective tier cap.
         :type limit: int
-        :param cursor: Cursor for keyset pagination. Use next_cursor from previous response. When provided, offset is ignored and keyset pagination is used for O(1) seek.
+        :param cursor: Pagination cursor. Use `next_cursor` from the previous response to fetch the next page.
         :type cursor: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request

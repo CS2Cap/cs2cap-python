@@ -33,7 +33,7 @@ class MarketIndicatorsMeta(BaseModel):
     data_source: StrictStr = Field(description="Primary data source used to build this response.")
     freshness_sec: Annotated[int, Field(strict=True, ge=0)] = Field(description="Estimated freshness of source data in seconds.")
     window: Optional[MarketTimeWindowMeta] = None
-    interval: StrictStr = Field(description="Interval value.")
+    interval: StrictStr = Field(description="Candle interval used for indicator computation.")
     provider: Optional[StrictStr] = None
     __properties: ClassVar[List[str]] = ["generated_at", "data_source", "freshness_sec", "window", "interval", "provider"]
 

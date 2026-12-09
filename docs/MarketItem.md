@@ -12,11 +12,12 @@ Name | Type | Description | Notes
 **phase** | **str** |  | [optional] 
 **lowest_ask** | **int** | Money amount in minor units of the response currency (for example USD cents when currency&#x3D;USD). Divide by 100 for display. | 
 **lowest_ask_decimal** | **str** |  | [optional] 
-**quantity** | **int** | Quantity count for this record. | 
+**quantity** | **int** | Number of listings available at this provider. | 
 **link** | **str** |  | [optional] 
 **url** | **str** |  | [optional] 
 **timestamp** | **datetime** |  | [optional] 
 **last_updated** | **datetime** |  | [optional] 
+**stale** | **bool** | &#x60;true&#x60; when the provider&#39;s most recent scan did not include this listing. The price shown is the last one observed and may no longer be available. | [optional] [default to False]
 
 ## Example
 

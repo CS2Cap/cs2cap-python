@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **market_hash_names** | **List[str]** |  | [optional] 
 **providers** | **List[str]** |  | [optional] 
 **currency** | **str** | Target currency code for returned prices. | [optional] [default to 'USD']
+**exclude_stale** | **bool** | Leave out quotes for listings that the provider&#39;s most recent scan did not include. An item whose only quotes are left out is listed in &#x60;items_not_found&#x60;. | [optional] [default to False]
 
 ## Example
 

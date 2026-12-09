@@ -16,7 +16,7 @@ Name | Type | Description | Notes
 **gross_spread_pct** | **float** | Gross spread percentage. | 
 **estimated_fees_usd** | **str** | Money amount as a decimal string in USD major units (for example \&quot;25.82\&quot;). | 
 **net_profit_usd** | **str** | Money amount as a decimal string in USD major units (for example \&quot;25.82\&quot;). | 
-**last_updated** | **datetime** | ISO 8601 UTC timestamp when this record was last ingested or processed. | 
+**last_updated** | **datetime** | ISO 8601 UTC timestamp when this data was last refreshed. | 
 
 ## Example
 

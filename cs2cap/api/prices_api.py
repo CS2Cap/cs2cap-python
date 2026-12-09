@@ -360,7 +360,7 @@ class PricesApi:
     ) -> PriceCandlesPage:
         """Get Price Candles
 
-        Return composite OHLCV candle data for a single item across all providers.  Parameters: - Item filter: `item_id` or `market_hash_name` (one is required). - Optional filter: `phase`. - Time window: `start`/`end` (ISO 8601) or `lookback` (for example `7d` or `7`). - `interval`: `5m`, `1h`, or `1d`. - `fill`: Include empty buckets with carry-forward prices when `true`. - `currency`: Quote currency (default `USD`).  Notes: - If `lookback` is sent with `start` or `end`, `lookback` takes precedence.   Lookback requests are aligned to completed candle buckets; `1h` lookback   windows use a 15-minute freshness buffer before flooring to the hour. - Maximum lookback depends on `interval`:   `5m` up to 7 days, `1h` up to 30 days, `1d` up to 365 days. - Free tiers are additionally capped by their tier restrictions and default   to the maximum allowed window when no explicit lookback is supplied.  Response: - `meta`: Item, provider scope, interval, phase, currency, and effective query-window   start/end timestamps. - `data`: Candle buckets in oldest-to-newest order   (`t`, `o`, `h`, `l`, `c`, `v`, `q`, `providers`).   `o`/`c` are the best ask prices at the start/end of the bucket, `l` is the   lowest ask, `h` is the highest ask (capped to reduce the impact of outliers), `v`   is the estimated trade volume derived from inventory changes, and `q` is the total   active listings at bucket end when available. `providers.o`, `providers.h`,   `providers.l`, and `providers.c` identify the provider keys contributing the   returned open/high/low/close values. For `1d` requests starting more than 30 days   back, `v` uses an alternate volume estimate and `q` is `null`.  Requirements: - Valid API key with access to `/v1/prices/candles`. - `item_id` or `market_hash_name` is required. - `start`/`end` must be valid ISO 8601 timestamps.
+        Return composite OHLCV candle data for a single item across all providers.  Parameters: - Item filter: `item_id` or `market_hash_name` (one is required). - Optional filter: `phase`. - Time window: `start`/`end` (ISO 8601) or `lookback` (for example `7d` or `7`). - `interval`: `5m`, `1h`, or `1d`. - `fill`: Include empty buckets with carry-forward prices when `true`. - `currency`: Quote currency (default `USD`).  Notes: - If `lookback` is sent with `start` or `end`, `lookback` takes precedence.   Lookback requests are aligned to completed candle buckets, so the   effective window may end slightly before the current time. - Maximum lookback depends on `interval`:   `5m` up to 7 days, `1h` up to 30 days, `1d` up to 365 days. - Free tiers are additionally capped by their tier restrictions and default   to the maximum allowed window when no explicit lookback is supplied.  Response: - `meta`: Item, provider scope, interval, phase, currency, and effective query-window   start/end timestamps. - `data`: Candle buckets in oldest-to-newest order   (`t`, `o`, `h`, `l`, `c`, `v`, `q`, `providers`).   All four price legs track one series: the best (lowest) ask available   across marketplaces. `o`/`c` are that best ask at the start/end of the   bucket, and `h`/`l` are the highest and lowest values it reached within   the bucket. `v` is the estimated trade volume derived from inventory   changes, and `q` is the total active listings at bucket end when   available. `providers.o`, `providers.h`, `providers.l`, and `providers.c`   identify the marketplace that was the best ask at each of those moments.   For `1d` requests starting more than 30 days back, `v` is estimated from   a different data source and may not be directly comparable across the   30-day boundary, and `q` is `null`.  Requirements: - Valid API key with access to `/v1/prices/candles`. - `item_id` or `market_hash_name` is required. - `start`/`end` must be valid ISO 8601 timestamps.
 
         :param item_id: Filter by item ID
         :type item_id: int
@@ -464,7 +464,7 @@ class PricesApi:
     ) -> ApiResponse[PriceCandlesPage]:
         """Get Price Candles
 
-        Return composite OHLCV candle data for a single item across all providers.  Parameters: - Item filter: `item_id` or `market_hash_name` (one is required). - Optional filter: `phase`. - Time window: `start`/`end` (ISO 8601) or `lookback` (for example `7d` or `7`). - `interval`: `5m`, `1h`, or `1d`. - `fill`: Include empty buckets with carry-forward prices when `true`. - `currency`: Quote currency (default `USD`).  Notes: - If `lookback` is sent with `start` or `end`, `lookback` takes precedence.   Lookback requests are aligned to completed candle buckets; `1h` lookback   windows use a 15-minute freshness buffer before flooring to the hour. - Maximum lookback depends on `interval`:   `5m` up to 7 days, `1h` up to 30 days, `1d` up to 365 days. - Free tiers are additionally capped by their tier restrictions and default   to the maximum allowed window when no explicit lookback is supplied.  Response: - `meta`: Item, provider scope, interval, phase, currency, and effective query-window   start/end timestamps. - `data`: Candle buckets in oldest-to-newest order   (`t`, `o`, `h`, `l`, `c`, `v`, `q`, `providers`).   `o`/`c` are the best ask prices at the start/end of the bucket, `l` is the   lowest ask, `h` is the highest ask (capped to reduce the impact of outliers), `v`   is the estimated trade volume derived from inventory changes, and `q` is the total   active listings at bucket end when available. `providers.o`, `providers.h`,   `providers.l`, and `providers.c` identify the provider keys contributing the   returned open/high/low/close values. For `1d` requests starting more than 30 days   back, `v` uses an alternate volume estimate and `q` is `null`.  Requirements: - Valid API key with access to `/v1/prices/candles`. - `item_id` or `market_hash_name` is required. - `start`/`end` must be valid ISO 8601 timestamps.
+        Return composite OHLCV candle data for a single item across all providers.  Parameters: - Item filter: `item_id` or `market_hash_name` (one is required). - Optional filter: `phase`. - Time window: `start`/`end` (ISO 8601) or `lookback` (for example `7d` or `7`). - `interval`: `5m`, `1h`, or `1d`. - `fill`: Include empty buckets with carry-forward prices when `true`. - `currency`: Quote currency (default `USD`).  Notes: - If `lookback` is sent with `start` or `end`, `lookback` takes precedence.   Lookback requests are aligned to completed candle buckets, so the   effective window may end slightly before the current time. - Maximum lookback depends on `interval`:   `5m` up to 7 days, `1h` up to 30 days, `1d` up to 365 days. - Free tiers are additionally capped by their tier restrictions and default   to the maximum allowed window when no explicit lookback is supplied.  Response: - `meta`: Item, provider scope, interval, phase, currency, and effective query-window   start/end timestamps. - `data`: Candle buckets in oldest-to-newest order   (`t`, `o`, `h`, `l`, `c`, `v`, `q`, `providers`).   All four price legs track one series: the best (lowest) ask available   across marketplaces. `o`/`c` are that best ask at the start/end of the   bucket, and `h`/`l` are the highest and lowest values it reached within   the bucket. `v` is the estimated trade volume derived from inventory   changes, and `q` is the total active listings at bucket end when   available. `providers.o`, `providers.h`, `providers.l`, and `providers.c`   identify the marketplace that was the best ask at each of those moments.   For `1d` requests starting more than 30 days back, `v` is estimated from   a different data source and may not be directly comparable across the   30-day boundary, and `q` is `null`.  Requirements: - Valid API key with access to `/v1/prices/candles`. - `item_id` or `market_hash_name` is required. - `start`/`end` must be valid ISO 8601 timestamps.
 
         :param item_id: Filter by item ID
         :type item_id: int
@@ -568,7 +568,7 @@ class PricesApi:
     ) -> RESTResponseType:
         """Get Price Candles
 
-        Return composite OHLCV candle data for a single item across all providers.  Parameters: - Item filter: `item_id` or `market_hash_name` (one is required). - Optional filter: `phase`. - Time window: `start`/`end` (ISO 8601) or `lookback` (for example `7d` or `7`). - `interval`: `5m`, `1h`, or `1d`. - `fill`: Include empty buckets with carry-forward prices when `true`. - `currency`: Quote currency (default `USD`).  Notes: - If `lookback` is sent with `start` or `end`, `lookback` takes precedence.   Lookback requests are aligned to completed candle buckets; `1h` lookback   windows use a 15-minute freshness buffer before flooring to the hour. - Maximum lookback depends on `interval`:   `5m` up to 7 days, `1h` up to 30 days, `1d` up to 365 days. - Free tiers are additionally capped by their tier restrictions and default   to the maximum allowed window when no explicit lookback is supplied.  Response: - `meta`: Item, provider scope, interval, phase, currency, and effective query-window   start/end timestamps. - `data`: Candle buckets in oldest-to-newest order   (`t`, `o`, `h`, `l`, `c`, `v`, `q`, `providers`).   `o`/`c` are the best ask prices at the start/end of the bucket, `l` is the   lowest ask, `h` is the highest ask (capped to reduce the impact of outliers), `v`   is the estimated trade volume derived from inventory changes, and `q` is the total   active listings at bucket end when available. `providers.o`, `providers.h`,   `providers.l`, and `providers.c` identify the provider keys contributing the   returned open/high/low/close values. For `1d` requests starting more than 30 days   back, `v` uses an alternate volume estimate and `q` is `null`.  Requirements: - Valid API key with access to `/v1/prices/candles`. - `item_id` or `market_hash_name` is required. - `start`/`end` must be valid ISO 8601 timestamps.
+        Return composite OHLCV candle data for a single item across all providers.  Parameters: - Item filter: `item_id` or `market_hash_name` (one is required). - Optional filter: `phase`. - Time window: `start`/`end` (ISO 8601) or `lookback` (for example `7d` or `7`). - `interval`: `5m`, `1h`, or `1d`. - `fill`: Include empty buckets with carry-forward prices when `true`. - `currency`: Quote currency (default `USD`).  Notes: - If `lookback` is sent with `start` or `end`, `lookback` takes precedence.   Lookback requests are aligned to completed candle buckets, so the   effective window may end slightly before the current time. - Maximum lookback depends on `interval`:   `5m` up to 7 days, `1h` up to 30 days, `1d` up to 365 days. - Free tiers are additionally capped by their tier restrictions and default   to the maximum allowed window when no explicit lookback is supplied.  Response: - `meta`: Item, provider scope, interval, phase, currency, and effective query-window   start/end timestamps. - `data`: Candle buckets in oldest-to-newest order   (`t`, `o`, `h`, `l`, `c`, `v`, `q`, `providers`).   All four price legs track one series: the best (lowest) ask available   across marketplaces. `o`/`c` are that best ask at the start/end of the   bucket, and `h`/`l` are the highest and lowest values it reached within   the bucket. `v` is the estimated trade volume derived from inventory   changes, and `q` is the total active listings at bucket end when   available. `providers.o`, `providers.h`, `providers.l`, and `providers.c`   identify the marketplace that was the best ask at each of those moments.   For `1d` requests starting more than 30 days back, `v` is estimated from   a different data source and may not be directly comparable across the   30-day boundary, and `q` is `null`.  Requirements: - Valid API key with access to `/v1/prices/candles`. - `item_id` or `market_hash_name` is required. - `start`/`end` must be valid ISO 8601 timestamps.
 
         :param item_id: Filter by item ID
         :type item_id: int
@@ -771,12 +771,12 @@ class PricesApi:
         item_id: Annotated[Optional[StrictInt], Field(description="Filter by item ID")] = None,
         market_hash_name: Annotated[Optional[StrictStr], Field(description="Filter by market hash name")] = None,
         phase: Annotated[Optional[Any], Field(description="Filter by phase (e.g., Phase 1, Ruby, Sapphire)")] = None,
-        provider: Annotated[Optional[Any], Field(description="Single provider key for provider-scoped historical snapshots. Use repeated `providers` on `/v1/prices` for live snapshot filtering; `/v1/prices/candles` is composite and intentionally has no provider filter.")] = None,
+        provider: Annotated[Optional[Any], Field(description="Single provider key for provider-scoped historical snapshots. Use repeated `providers` on `/v1/prices` for live snapshot filtering; `/v1/prices/candles` returns composite candles and has no provider filter.")] = None,
         start: Annotated[Optional[datetime], Field(description="ISO 8601 timestamp")] = None,
         end: Annotated[Optional[datetime], Field(description="ISO 8601 timestamp")] = None,
         currency: Annotated[Optional[StrictStr], Field(description="Target currency. Any ISO 4217 code supported by `/v1/fx` (see `/v1/fx` for the full list). Invalid codes return a 422 validation error.")] = None,
         limit: Annotated[Optional[Annotated[int, Field(strict=True, ge=1)]], Field(description="Maximum number of results to return. Defaults to the effective tier cap.")] = None,
-        cursor: Annotated[Optional[StrictStr], Field(description="Cursor for keyset pagination. Use next_cursor from previous response. When provided, offset is ignored and keyset pagination is used for O(1) seek.")] = None,
+        cursor: Annotated[Optional[StrictStr], Field(description="Pagination cursor. Use `next_cursor` from the previous response to fetch the next page.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -792,7 +792,7 @@ class PricesApi:
     ) -> PriceSnapshotPage:
         """Get Price History
 
-        Return historical price snapshots.  Parameters: - Filters: `item_id`, `market_hash_name`, `phase`, `provider` (singular string key). - Time window: `start`, `end` (ISO 8601). If `start` is omitted, the   endpoint defaults to the last 14 days of raw history. - `currency`: Quote currency (default `USD`). - `limit`: Items per page. - `cursor`: Opaque cursor from `next_cursor` for the next page.  Response: - `items`: Historical snapshots ordered newest first. - `meta`: Applied filters and time window. - `pagination`: Standardized pagination footer with cursor state.  Requirements: - Valid API key with access to `/v1/prices/history`. - `start`/`end` must be valid ISO 8601 timestamps. - Requested time range must be within the endpoint retention window. - `limit` is capped by your tier.
+        Return historical price snapshots.  Parameters: - Filters: `item_id`, `market_hash_name`, `phase`, `provider` (singular string key). - Time window: `start`, `end` (ISO 8601). If `start` is omitted, the   endpoint defaults to the last 14 days of raw history. - `currency`: Quote currency (default `USD`). - `limit`: Items per page. - `cursor`: Opaque cursor from `next_cursor` for the next page.  Response: - `items`: Historical snapshots ordered newest first.   A snapshot is recorded only when the price or quantity changes, so each one applies   until the next one or until its `delisted_at`, whichever is earlier. `delisted_at` is   recorded since December 2026; most earlier removals are not known. - `meta`: Applied filters and time window. - `pagination`: Standardized pagination footer with cursor state.  Requirements: - Valid API key with access to `/v1/prices/history`. - `start`/`end` must be valid ISO 8601 timestamps. - Requested time range must be within the endpoint retention window. - `limit` is capped by your tier.
 
         :param item_id: Filter by item ID
         :type item_id: int
@@ -800,7 +800,7 @@ class PricesApi:
         :type market_hash_name: str
         :param phase: Filter by phase (e.g., Phase 1, Ruby, Sapphire)
         :type phase: PhaseName
-        :param provider: Single provider key for provider-scoped historical snapshots. Use repeated `providers` on `/v1/prices` for live snapshot filtering; `/v1/prices/candles` is composite and intentionally has no provider filter.
+        :param provider: Single provider key for provider-scoped historical snapshots. Use repeated `providers` on `/v1/prices` for live snapshot filtering; `/v1/prices/candles` returns composite candles and has no provider filter.
         :type provider: AllProviders
         :param start: ISO 8601 timestamp
         :type start: datetime
@@ -810,7 +810,7 @@ class PricesApi:
         :type currency: str
         :param limit: Maximum number of results to return. Defaults to the effective tier cap.
         :type limit: int
-        :param cursor: Cursor for keyset pagination. Use next_cursor from previous response. When provided, offset is ignored and keyset pagination is used for O(1) seek.
+        :param cursor: Pagination cursor. Use `next_cursor` from the previous response to fetch the next page.
         :type cursor: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -875,12 +875,12 @@ class PricesApi:
         item_id: Annotated[Optional[StrictInt], Field(description="Filter by item ID")] = None,
         market_hash_name: Annotated[Optional[StrictStr], Field(description="Filter by market hash name")] = None,
         phase: Annotated[Optional[Any], Field(description="Filter by phase (e.g., Phase 1, Ruby, Sapphire)")] = None,
-        provider: Annotated[Optional[Any], Field(description="Single provider key for provider-scoped historical snapshots. Use repeated `providers` on `/v1/prices` for live snapshot filtering; `/v1/prices/candles` is composite and intentionally has no provider filter.")] = None,
+        provider: Annotated[Optional[Any], Field(description="Single provider key for provider-scoped historical snapshots. Use repeated `providers` on `/v1/prices` for live snapshot filtering; `/v1/prices/candles` returns composite candles and has no provider filter.")] = None,
         start: Annotated[Optional[datetime], Field(description="ISO 8601 timestamp")] = None,
         end: Annotated[Optional[datetime], Field(description="ISO 8601 timestamp")] = None,
         currency: Annotated[Optional[StrictStr], Field(description="Target currency. Any ISO 4217 code supported by `/v1/fx` (see `/v1/fx` for the full list). Invalid codes return a 422 validation error.")] = None,
         limit: Annotated[Optional[Annotated[int, Field(strict=True, ge=1)]], Field(description="Maximum number of results to return. Defaults to the effective tier cap.")] = None,
-        cursor: Annotated[Optional[StrictStr], Field(description="Cursor for keyset pagination. Use next_cursor from previous response. When provided, offset is ignored and keyset pagination is used for O(1) seek.")] = None,
+        cursor: Annotated[Optional[StrictStr], Field(description="Pagination cursor. Use `next_cursor` from the previous response to fetch the next page.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -896,7 +896,7 @@ class PricesApi:
     ) -> ApiResponse[PriceSnapshotPage]:
         """Get Price History
 
-        Return historical price snapshots.  Parameters: - Filters: `item_id`, `market_hash_name`, `phase`, `provider` (singular string key). - Time window: `start`, `end` (ISO 8601). If `start` is omitted, the   endpoint defaults to the last 14 days of raw history. - `currency`: Quote currency (default `USD`). - `limit`: Items per page. - `cursor`: Opaque cursor from `next_cursor` for the next page.  Response: - `items`: Historical snapshots ordered newest first. - `meta`: Applied filters and time window. - `pagination`: Standardized pagination footer with cursor state.  Requirements: - Valid API key with access to `/v1/prices/history`. - `start`/`end` must be valid ISO 8601 timestamps. - Requested time range must be within the endpoint retention window. - `limit` is capped by your tier.
+        Return historical price snapshots.  Parameters: - Filters: `item_id`, `market_hash_name`, `phase`, `provider` (singular string key). - Time window: `start`, `end` (ISO 8601). If `start` is omitted, the   endpoint defaults to the last 14 days of raw history. - `currency`: Quote currency (default `USD`). - `limit`: Items per page. - `cursor`: Opaque cursor from `next_cursor` for the next page.  Response: - `items`: Historical snapshots ordered newest first.   A snapshot is recorded only when the price or quantity changes, so each one applies   until the next one or until its `delisted_at`, whichever is earlier. `delisted_at` is   recorded since December 2026; most earlier removals are not known. - `meta`: Applied filters and time window. - `pagination`: Standardized pagination footer with cursor state.  Requirements: - Valid API key with access to `/v1/prices/history`. - `start`/`end` must be valid ISO 8601 timestamps. - Requested time range must be within the endpoint retention window. - `limit` is capped by your tier.
 
         :param item_id: Filter by item ID
         :type item_id: int
@@ -904,7 +904,7 @@ class PricesApi:
         :type market_hash_name: str
         :param phase: Filter by phase (e.g., Phase 1, Ruby, Sapphire)
         :type phase: PhaseName
-        :param provider: Single provider key for provider-scoped historical snapshots. Use repeated `providers` on `/v1/prices` for live snapshot filtering; `/v1/prices/candles` is composite and intentionally has no provider filter.
+        :param provider: Single provider key for provider-scoped historical snapshots. Use repeated `providers` on `/v1/prices` for live snapshot filtering; `/v1/prices/candles` returns composite candles and has no provider filter.
         :type provider: AllProviders
         :param start: ISO 8601 timestamp
         :type start: datetime
@@ -914,7 +914,7 @@ class PricesApi:
         :type currency: str
         :param limit: Maximum number of results to return. Defaults to the effective tier cap.
         :type limit: int
-        :param cursor: Cursor for keyset pagination. Use next_cursor from previous response. When provided, offset is ignored and keyset pagination is used for O(1) seek.
+        :param cursor: Pagination cursor. Use `next_cursor` from the previous response to fetch the next page.
         :type cursor: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -979,12 +979,12 @@ class PricesApi:
         item_id: Annotated[Optional[StrictInt], Field(description="Filter by item ID")] = None,
         market_hash_name: Annotated[Optional[StrictStr], Field(description="Filter by market hash name")] = None,
         phase: Annotated[Optional[Any], Field(description="Filter by phase (e.g., Phase 1, Ruby, Sapphire)")] = None,
-        provider: Annotated[Optional[Any], Field(description="Single provider key for provider-scoped historical snapshots. Use repeated `providers` on `/v1/prices` for live snapshot filtering; `/v1/prices/candles` is composite and intentionally has no provider filter.")] = None,
+        provider: Annotated[Optional[Any], Field(description="Single provider key for provider-scoped historical snapshots. Use repeated `providers` on `/v1/prices` for live snapshot filtering; `/v1/prices/candles` returns composite candles and has no provider filter.")] = None,
         start: Annotated[Optional[datetime], Field(description="ISO 8601 timestamp")] = None,
         end: Annotated[Optional[datetime], Field(description="ISO 8601 timestamp")] = None,
         currency: Annotated[Optional[StrictStr], Field(description="Target currency. Any ISO 4217 code supported by `/v1/fx` (see `/v1/fx` for the full list). Invalid codes return a 422 validation error.")] = None,
         limit: Annotated[Optional[Annotated[int, Field(strict=True, ge=1)]], Field(description="Maximum number of results to return. Defaults to the effective tier cap.")] = None,
-        cursor: Annotated[Optional[StrictStr], Field(description="Cursor for keyset pagination. Use next_cursor from previous response. When provided, offset is ignored and keyset pagination is used for O(1) seek.")] = None,
+        cursor: Annotated[Optional[StrictStr], Field(description="Pagination cursor. Use `next_cursor` from the previous response to fetch the next page.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1000,7 +1000,7 @@ class PricesApi:
     ) -> RESTResponseType:
         """Get Price History
 
-        Return historical price snapshots.  Parameters: - Filters: `item_id`, `market_hash_name`, `phase`, `provider` (singular string key). - Time window: `start`, `end` (ISO 8601). If `start` is omitted, the   endpoint defaults to the last 14 days of raw history. - `currency`: Quote currency (default `USD`). - `limit`: Items per page. - `cursor`: Opaque cursor from `next_cursor` for the next page.  Response: - `items`: Historical snapshots ordered newest first. - `meta`: Applied filters and time window. - `pagination`: Standardized pagination footer with cursor state.  Requirements: - Valid API key with access to `/v1/prices/history`. - `start`/`end` must be valid ISO 8601 timestamps. - Requested time range must be within the endpoint retention window. - `limit` is capped by your tier.
+        Return historical price snapshots.  Parameters: - Filters: `item_id`, `market_hash_name`, `phase`, `provider` (singular string key). - Time window: `start`, `end` (ISO 8601). If `start` is omitted, the   endpoint defaults to the last 14 days of raw history. - `currency`: Quote currency (default `USD`). - `limit`: Items per page. - `cursor`: Opaque cursor from `next_cursor` for the next page.  Response: - `items`: Historical snapshots ordered newest first.   A snapshot is recorded only when the price or quantity changes, so each one applies   until the next one or until its `delisted_at`, whichever is earlier. `delisted_at` is   recorded since December 2026; most earlier removals are not known. - `meta`: Applied filters and time window. - `pagination`: Standardized pagination footer with cursor state.  Requirements: - Valid API key with access to `/v1/prices/history`. - `start`/`end` must be valid ISO 8601 timestamps. - Requested time range must be within the endpoint retention window. - `limit` is capped by your tier.
 
         :param item_id: Filter by item ID
         :type item_id: int
@@ -1008,7 +1008,7 @@ class PricesApi:
         :type market_hash_name: str
         :param phase: Filter by phase (e.g., Phase 1, Ruby, Sapphire)
         :type phase: PhaseName
-        :param provider: Single provider key for provider-scoped historical snapshots. Use repeated `providers` on `/v1/prices` for live snapshot filtering; `/v1/prices/candles` is composite and intentionally has no provider filter.
+        :param provider: Single provider key for provider-scoped historical snapshots. Use repeated `providers` on `/v1/prices` for live snapshot filtering; `/v1/prices/candles` returns composite candles and has no provider filter.
         :type provider: AllProviders
         :param start: ISO 8601 timestamp
         :type start: datetime
@@ -1018,7 +1018,7 @@ class PricesApi:
         :type currency: str
         :param limit: Maximum number of results to return. Defaults to the effective tier cap.
         :type limit: int
-        :param cursor: Cursor for keyset pagination. Use next_cursor from previous response. When provided, offset is ignored and keyset pagination is used for O(1) seek.
+        :param cursor: Pagination cursor. Use `next_cursor` from the previous response to fetch the next page.
         :type cursor: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1207,6 +1207,7 @@ class PricesApi:
         currency: Annotated[Optional[StrictStr], Field(description="Target currency. Any ISO 4217 code supported by `/v1/fx` (see `/v1/fx` for the full list). Invalid codes return a 422 validation error.")] = None,
         limit: Annotated[Optional[Annotated[int, Field(strict=True, ge=1)]], Field(description="Results per page. Defaults to the effective tier cap.")] = None,
         offset: Annotated[Optional[Annotated[int, Field(strict=True, ge=0)]], Field(description="Pagination offset")] = None,
+        exclude_stale: Annotated[Optional[StrictBool], Field(description="Leave out listings that the provider's most recent scan did not include. When listing without `item_id` or `market_hash_name`, `pagination.total` still counts them, so a page can contain fewer than `limit` items.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1222,7 +1223,7 @@ class PricesApi:
     ) -> PricesPaginatedResponseMarketItem:
         """List Prices
 
-        Return current lowest ask listings.  Parameters: - `item_id`: Exact item ID (recommended when known). - `market_hash_name`: Exact market name. - `phase`: Optional Doppler phase filter. - `providers`: Optional provider-key enum list (repeat `providers` to pass multiple values). - `currency`: Quote currency for prices (default `USD`). - `limit`, `offset`: Offset pagination controls.  Behavior: - If no filters are provided, returns a broad paginated listing. - If `market_hash_name` is Doppler and `phase` is omitted, results aggregate across phases per provider. - If `market_hash_name` and `phase` are both provided, only that exact phase is returned. - If the item exists in the catalog but none of the queried providers currently has a   listing, returns `200` with an empty `items` array.  Response: - `meta`: Applied filters, requested providers, returned providers, currency. - `items`: Per-provider lowest ask entries. - `pagination`: `limit`, `offset`, `total`, `has_next`, `has_prev`.  Requirements: - Valid API key with access to `/v1/prices`. - `limit` is capped by your tier.
+        Return current lowest ask listings.  Parameters: - `item_id`: Exact item ID (recommended when known). - `market_hash_name`: Exact market name. - `phase`: Optional Doppler phase filter. - `providers`: Optional provider-key enum list (repeat `providers` to pass multiple values). - `currency`: Quote currency for prices (default `USD`). - `limit`, `offset`: Offset pagination controls. - `exclude_stale`: Leave out listings missing from the provider's most recent scan.  Behavior: - If no filters are provided, returns a broad paginated listing. - If `market_hash_name` is Doppler and `phase` is omitted, results aggregate across phases per provider. - If `market_hash_name` and `phase` are both provided, only that exact phase is returned. - If the item exists in the catalog but none of the queried providers currently has a   listing, returns `200` with an empty `items` array. - When listing without `item_id` or `market_hash_name`, requested providers whose data is   temporarily unavailable are left out and listed in `meta.unavailable_providers`; the   request returns `503` only when none of them are available.  Response: - `meta`: Applied filters, requested providers, returned providers, unavailable providers,   currency. - `items`: Per-provider lowest ask entries. - Each item carries `stale`: `true` when the provider's most recent scan did not include the listing. - `pagination`: `limit`, `offset`, `total`, `has_next`, `has_prev`.  Requirements: - Valid API key with access to `/v1/prices`. - `limit` is capped by your tier.
 
         :param item_id: Item ID (fastest lookup). Use /v1/items to search for IDs.
         :type item_id: int
@@ -1238,6 +1239,8 @@ class PricesApi:
         :type limit: int
         :param offset: Pagination offset
         :type offset: int
+        :param exclude_stale: Leave out listings that the provider's most recent scan did not include. When listing without `item_id` or `market_hash_name`, `pagination.total` still counts them, so a page can contain fewer than `limit` items.
+        :type exclude_stale: bool
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1268,6 +1271,7 @@ class PricesApi:
             currency=currency,
             limit=limit,
             offset=offset,
+            exclude_stale=exclude_stale,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1303,6 +1307,7 @@ class PricesApi:
         currency: Annotated[Optional[StrictStr], Field(description="Target currency. Any ISO 4217 code supported by `/v1/fx` (see `/v1/fx` for the full list). Invalid codes return a 422 validation error.")] = None,
         limit: Annotated[Optional[Annotated[int, Field(strict=True, ge=1)]], Field(description="Results per page. Defaults to the effective tier cap.")] = None,
         offset: Annotated[Optional[Annotated[int, Field(strict=True, ge=0)]], Field(description="Pagination offset")] = None,
+        exclude_stale: Annotated[Optional[StrictBool], Field(description="Leave out listings that the provider's most recent scan did not include. When listing without `item_id` or `market_hash_name`, `pagination.total` still counts them, so a page can contain fewer than `limit` items.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1318,7 +1323,7 @@ class PricesApi:
     ) -> ApiResponse[PricesPaginatedResponseMarketItem]:
         """List Prices
 
-        Return current lowest ask listings.  Parameters: - `item_id`: Exact item ID (recommended when known). - `market_hash_name`: Exact market name. - `phase`: Optional Doppler phase filter. - `providers`: Optional provider-key enum list (repeat `providers` to pass multiple values). - `currency`: Quote currency for prices (default `USD`). - `limit`, `offset`: Offset pagination controls.  Behavior: - If no filters are provided, returns a broad paginated listing. - If `market_hash_name` is Doppler and `phase` is omitted, results aggregate across phases per provider. - If `market_hash_name` and `phase` are both provided, only that exact phase is returned. - If the item exists in the catalog but none of the queried providers currently has a   listing, returns `200` with an empty `items` array.  Response: - `meta`: Applied filters, requested providers, returned providers, currency. - `items`: Per-provider lowest ask entries. - `pagination`: `limit`, `offset`, `total`, `has_next`, `has_prev`.  Requirements: - Valid API key with access to `/v1/prices`. - `limit` is capped by your tier.
+        Return current lowest ask listings.  Parameters: - `item_id`: Exact item ID (recommended when known). - `market_hash_name`: Exact market name. - `phase`: Optional Doppler phase filter. - `providers`: Optional provider-key enum list (repeat `providers` to pass multiple values). - `currency`: Quote currency for prices (default `USD`). - `limit`, `offset`: Offset pagination controls. - `exclude_stale`: Leave out listings missing from the provider's most recent scan.  Behavior: - If no filters are provided, returns a broad paginated listing. - If `market_hash_name` is Doppler and `phase` is omitted, results aggregate across phases per provider. - If `market_hash_name` and `phase` are both provided, only that exact phase is returned. - If the item exists in the catalog but none of the queried providers currently has a   listing, returns `200` with an empty `items` array. - When listing without `item_id` or `market_hash_name`, requested providers whose data is   temporarily unavailable are left out and listed in `meta.unavailable_providers`; the   request returns `503` only when none of them are available.  Response: - `meta`: Applied filters, requested providers, returned providers, unavailable providers,   currency. - `items`: Per-provider lowest ask entries. - Each item carries `stale`: `true` when the provider's most recent scan did not include the listing. - `pagination`: `limit`, `offset`, `total`, `has_next`, `has_prev`.  Requirements: - Valid API key with access to `/v1/prices`. - `limit` is capped by your tier.
 
         :param item_id: Item ID (fastest lookup). Use /v1/items to search for IDs.
         :type item_id: int
@@ -1334,6 +1339,8 @@ class PricesApi:
         :type limit: int
         :param offset: Pagination offset
         :type offset: int
+        :param exclude_stale: Leave out listings that the provider's most recent scan did not include. When listing without `item_id` or `market_hash_name`, `pagination.total` still counts them, so a page can contain fewer than `limit` items.
+        :type exclude_stale: bool
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1364,6 +1371,7 @@ class PricesApi:
             currency=currency,
             limit=limit,
             offset=offset,
+            exclude_stale=exclude_stale,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1399,6 +1407,7 @@ class PricesApi:
         currency: Annotated[Optional[StrictStr], Field(description="Target currency. Any ISO 4217 code supported by `/v1/fx` (see `/v1/fx` for the full list). Invalid codes return a 422 validation error.")] = None,
         limit: Annotated[Optional[Annotated[int, Field(strict=True, ge=1)]], Field(description="Results per page. Defaults to the effective tier cap.")] = None,
         offset: Annotated[Optional[Annotated[int, Field(strict=True, ge=0)]], Field(description="Pagination offset")] = None,
+        exclude_stale: Annotated[Optional[StrictBool], Field(description="Leave out listings that the provider's most recent scan did not include. When listing without `item_id` or `market_hash_name`, `pagination.total` still counts them, so a page can contain fewer than `limit` items.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1414,7 +1423,7 @@ class PricesApi:
     ) -> RESTResponseType:
         """List Prices
 
-        Return current lowest ask listings.  Parameters: - `item_id`: Exact item ID (recommended when known). - `market_hash_name`: Exact market name. - `phase`: Optional Doppler phase filter. - `providers`: Optional provider-key enum list (repeat `providers` to pass multiple values). - `currency`: Quote currency for prices (default `USD`). - `limit`, `offset`: Offset pagination controls.  Behavior: - If no filters are provided, returns a broad paginated listing. - If `market_hash_name` is Doppler and `phase` is omitted, results aggregate across phases per provider. - If `market_hash_name` and `phase` are both provided, only that exact phase is returned. - If the item exists in the catalog but none of the queried providers currently has a   listing, returns `200` with an empty `items` array.  Response: - `meta`: Applied filters, requested providers, returned providers, currency. - `items`: Per-provider lowest ask entries. - `pagination`: `limit`, `offset`, `total`, `has_next`, `has_prev`.  Requirements: - Valid API key with access to `/v1/prices`. - `limit` is capped by your tier.
+        Return current lowest ask listings.  Parameters: - `item_id`: Exact item ID (recommended when known). - `market_hash_name`: Exact market name. - `phase`: Optional Doppler phase filter. - `providers`: Optional provider-key enum list (repeat `providers` to pass multiple values). - `currency`: Quote currency for prices (default `USD`). - `limit`, `offset`: Offset pagination controls. - `exclude_stale`: Leave out listings missing from the provider's most recent scan.  Behavior: - If no filters are provided, returns a broad paginated listing. - If `market_hash_name` is Doppler and `phase` is omitted, results aggregate across phases per provider. - If `market_hash_name` and `phase` are both provided, only that exact phase is returned. - If the item exists in the catalog but none of the queried providers currently has a   listing, returns `200` with an empty `items` array. - When listing without `item_id` or `market_hash_name`, requested providers whose data is   temporarily unavailable are left out and listed in `meta.unavailable_providers`; the   request returns `503` only when none of them are available.  Response: - `meta`: Applied filters, requested providers, returned providers, unavailable providers,   currency. - `items`: Per-provider lowest ask entries. - Each item carries `stale`: `true` when the provider's most recent scan did not include the listing. - `pagination`: `limit`, `offset`, `total`, `has_next`, `has_prev`.  Requirements: - Valid API key with access to `/v1/prices`. - `limit` is capped by your tier.
 
         :param item_id: Item ID (fastest lookup). Use /v1/items to search for IDs.
         :type item_id: int
@@ -1430,6 +1439,8 @@ class PricesApi:
         :type limit: int
         :param offset: Pagination offset
         :type offset: int
+        :param exclude_stale: Leave out listings that the provider's most recent scan did not include. When listing without `item_id` or `market_hash_name`, `pagination.total` still counts them, so a page can contain fewer than `limit` items.
+        :type exclude_stale: bool
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1460,6 +1471,7 @@ class PricesApi:
             currency=currency,
             limit=limit,
             offset=offset,
+            exclude_stale=exclude_stale,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1490,6 +1502,7 @@ class PricesApi:
         currency,
         limit,
         offset,
+        exclude_stale,
         _request_auth,
         _content_type,
         _headers,
@@ -1541,6 +1554,10 @@ class PricesApi:
             
             _query_params.append(('offset', offset))
             
+        if exclude_stale is not None:
+            
+            _query_params.append(('exclude_stale', exclude_stale))
+            
         # process the header parameters
         # process the form parameters
         # process the body parameter
@@ -1581,7 +1598,8 @@ class PricesApi:
     @validate_call
     def stream_full_prices_snapshot(
         self,
-        providers: Optional[List[AllProviders]] = None,
+        providers: Annotated[Optional[List[AllProviders]], Field(description="Provider keys to include. Repeat the query parameter to pass multiple providers, e.g. providers=steam&providers=skinport. Omit for all providers.")] = None,
+        exclude_stale: Annotated[Optional[StrictBool], Field(description="Leave out listings that the provider's most recent scan did not include. `X-Snapshot-Total` still counts them.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1597,10 +1615,12 @@ class PricesApi:
     ) -> str:
         """Stream Full Prices Snapshot
 
-        Return the full live prices snapshot as an NDJSON stream.  Behavior: - pro and quant tiers only - requires an API key (not a session token) - optional `providers` filter; omit to stream all providers - fixed USD output - `lowest_ask` values are returned in USD minor units - one JSON object per line using the `MarketItem` field set - per-API-key rolling 24h quota of successful stream starts (pro: 50, quant: 300, per endpoint) - max 1 concurrent stream per API key for this endpoint (409 otherwise)
+        Return the full live prices snapshot as an NDJSON stream.  Behavior: - pro and quant tiers only - requires an API key (not a session token) - optional `providers` filter; omit to stream all providers - if some requested providers are temporarily unavailable, the stream returns the others and names the missing ones in `X-Snapshot-Unavailable-Providers`; `503` only when none are available - optional `exclude_stale` filter leaves out listings the provider's most recent scan did not include - fixed USD output - `lowest_ask` values are returned in USD minor units - one JSON object per line using the `MarketItem` field set - per-API-key rolling 24h quota of successful stream starts (pro: 50, quant: 300, per endpoint) - max 1 concurrent stream per API key for this endpoint (409 otherwise)
 
-        :param providers:
+        :param providers: Provider keys to include. Repeat the query parameter to pass multiple providers, e.g. providers=steam&providers=skinport. Omit for all providers.
         :type providers: List[AllProviders]
+        :param exclude_stale: Leave out listings that the provider's most recent scan did not include. `X-Snapshot-Total` still counts them.
+        :type exclude_stale: bool
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1625,6 +1645,7 @@ class PricesApi:
 
         _param = self._stream_full_prices_snapshot_serialize(
             providers=providers,
+            exclude_stale=exclude_stale,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1654,7 +1675,8 @@ class PricesApi:
     @validate_call
     def stream_full_prices_snapshot_with_http_info(
         self,
-        providers: Optional[List[AllProviders]] = None,
+        providers: Annotated[Optional[List[AllProviders]], Field(description="Provider keys to include. Repeat the query parameter to pass multiple providers, e.g. providers=steam&providers=skinport. Omit for all providers.")] = None,
+        exclude_stale: Annotated[Optional[StrictBool], Field(description="Leave out listings that the provider's most recent scan did not include. `X-Snapshot-Total` still counts them.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1670,10 +1692,12 @@ class PricesApi:
     ) -> ApiResponse[str]:
         """Stream Full Prices Snapshot
 
-        Return the full live prices snapshot as an NDJSON stream.  Behavior: - pro and quant tiers only - requires an API key (not a session token) - optional `providers` filter; omit to stream all providers - fixed USD output - `lowest_ask` values are returned in USD minor units - one JSON object per line using the `MarketItem` field set - per-API-key rolling 24h quota of successful stream starts (pro: 50, quant: 300, per endpoint) - max 1 concurrent stream per API key for this endpoint (409 otherwise)
+        Return the full live prices snapshot as an NDJSON stream.  Behavior: - pro and quant tiers only - requires an API key (not a session token) - optional `providers` filter; omit to stream all providers - if some requested providers are temporarily unavailable, the stream returns the others and names the missing ones in `X-Snapshot-Unavailable-Providers`; `503` only when none are available - optional `exclude_stale` filter leaves out listings the provider's most recent scan did not include - fixed USD output - `lowest_ask` values are returned in USD minor units - one JSON object per line using the `MarketItem` field set - per-API-key rolling 24h quota of successful stream starts (pro: 50, quant: 300, per endpoint) - max 1 concurrent stream per API key for this endpoint (409 otherwise)
 
-        :param providers:
+        :param providers: Provider keys to include. Repeat the query parameter to pass multiple providers, e.g. providers=steam&providers=skinport. Omit for all providers.
         :type providers: List[AllProviders]
+        :param exclude_stale: Leave out listings that the provider's most recent scan did not include. `X-Snapshot-Total` still counts them.
+        :type exclude_stale: bool
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1698,6 +1722,7 @@ class PricesApi:
 
         _param = self._stream_full_prices_snapshot_serialize(
             providers=providers,
+            exclude_stale=exclude_stale,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1727,7 +1752,8 @@ class PricesApi:
     @validate_call
     def stream_full_prices_snapshot_without_preload_content(
         self,
-        providers: Optional[List[AllProviders]] = None,
+        providers: Annotated[Optional[List[AllProviders]], Field(description="Provider keys to include. Repeat the query parameter to pass multiple providers, e.g. providers=steam&providers=skinport. Omit for all providers.")] = None,
+        exclude_stale: Annotated[Optional[StrictBool], Field(description="Leave out listings that the provider's most recent scan did not include. `X-Snapshot-Total` still counts them.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1743,10 +1769,12 @@ class PricesApi:
     ) -> RESTResponseType:
         """Stream Full Prices Snapshot
 
-        Return the full live prices snapshot as an NDJSON stream.  Behavior: - pro and quant tiers only - requires an API key (not a session token) - optional `providers` filter; omit to stream all providers - fixed USD output - `lowest_ask` values are returned in USD minor units - one JSON object per line using the `MarketItem` field set - per-API-key rolling 24h quota of successful stream starts (pro: 50, quant: 300, per endpoint) - max 1 concurrent stream per API key for this endpoint (409 otherwise)
+        Return the full live prices snapshot as an NDJSON stream.  Behavior: - pro and quant tiers only - requires an API key (not a session token) - optional `providers` filter; omit to stream all providers - if some requested providers are temporarily unavailable, the stream returns the others and names the missing ones in `X-Snapshot-Unavailable-Providers`; `503` only when none are available - optional `exclude_stale` filter leaves out listings the provider's most recent scan did not include - fixed USD output - `lowest_ask` values are returned in USD minor units - one JSON object per line using the `MarketItem` field set - per-API-key rolling 24h quota of successful stream starts (pro: 50, quant: 300, per endpoint) - max 1 concurrent stream per API key for this endpoint (409 otherwise)
 
-        :param providers:
+        :param providers: Provider keys to include. Repeat the query parameter to pass multiple providers, e.g. providers=steam&providers=skinport. Omit for all providers.
         :type providers: List[AllProviders]
+        :param exclude_stale: Leave out listings that the provider's most recent scan did not include. `X-Snapshot-Total` still counts them.
+        :type exclude_stale: bool
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1771,6 +1799,7 @@ class PricesApi:
 
         _param = self._stream_full_prices_snapshot_serialize(
             providers=providers,
+            exclude_stale=exclude_stale,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1796,6 +1825,7 @@ class PricesApi:
     def _stream_full_prices_snapshot_serialize(
         self,
         providers,
+        exclude_stale,
         _request_auth,
         _content_type,
         _headers,
@@ -1822,6 +1852,10 @@ class PricesApi:
         if providers is not None:
             
             _query_params.append(('providers', providers))
+            
+        if exclude_stale is not None:
+            
+            _query_params.append(('exclude_stale', exclude_stale))
             
         # process the header parameters
         # process the form parameters

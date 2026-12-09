@@ -25,11 +25,11 @@ from typing_extensions import Self
 
 class CursorPaginationMeta(BaseModel):
     """
-    Cursor pagination metadata for keyset-based endpoints.
+    Pagination metadata for cursor-paginated endpoints.
     """ # noqa: E501
     limit: Annotated[int, Field(le=1000, strict=True, ge=1)] = Field(description="Items returned per page.")
     has_next: StrictBool = Field(description="Whether another page can be requested with `next_cursor`.")
-    has_prev: StrictBool = Field(description="Whether this response was derived from a cursor-aware follow-up request.")
+    has_prev: StrictBool = Field(description="Whether this page was requested with a cursor (`false` on the first page).")
     next_cursor: Optional[StrictStr]
     __properties: ClassVar[List[str]] = ["limit", "has_next", "has_prev", "next_cursor"]
 

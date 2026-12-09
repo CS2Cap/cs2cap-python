@@ -30,7 +30,7 @@ class MarketItemsSnapshotItem(BaseModel):
     item_id: StrictInt = Field(description="Normalized catalog item ID used by this API.")
     market_hash_name: StrictStr = Field(description="Canonical Steam market hash name for the item.")
     phase: Optional[StrictStr] = None
-    summary: MarketItemAnalyticsSummary = Field(description="Summary value.")
+    summary: MarketItemAnalyticsSummary = Field(description="Item-level market summary.")
     __properties: ClassVar[List[str]] = ["item_id", "market_hash_name", "phase", "summary"]
 
     model_config = ConfigDict(

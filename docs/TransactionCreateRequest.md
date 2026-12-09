@@ -6,6 +6,7 @@ Request body for adding a transaction to a portfolio.
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**entry_id** | **str** |  | [optional] 
 **item_id** | **int** |  | [optional] 
 **market_hash_name** | **str** |  | [optional] 
 **phase** | **str** |  | [optional] 

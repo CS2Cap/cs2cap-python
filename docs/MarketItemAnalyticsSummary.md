@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **provider_count** | **int** | Number of providers with at least one active listing for this item. | 
 **best_ask_usd** | **str** |  | [optional] 
+**reference_price_usd** | **str** |  | [optional] 
 **best_bid_usd** | **str** |  | [optional] 
 **avg_spread_pct** | **float** |  | [optional] 
 **total_volume_24h** | **int** | Alias of sales_1d for backward compatibility. | 
@@ -17,6 +18,7 @@ Name | Type | Description | Notes
 **marketcap** | **str** |  | [optional] 
 **price_rate_24h** | **float** |  | [optional] 
 **price_diff_24h** | **str** |  | [optional] 
+**price_change_confirmed_24h** | **bool** | Whether the 24-hour change is corroborated in direction and magnitude across multiple marketplaces. When &#x60;false&#x60;, treat the 24h change as unconfirmed. | [optional] [default to False]
 **price_rate_7d** | **float** |  | [optional] 
 **price_diff_7d** | **str** |  | [optional] 
 **price_rate_30d** | **float** |  | [optional] 

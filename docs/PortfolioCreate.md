@@ -7,6 +7,8 @@ Request body for POST /v1/portfolio.
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **name** | **str** | Display name for this portfolio. | 
+**icon_shape** | **str** |  | [optional] 
+**icon_color** | **int** |  | [optional] 
 
 ## Example
 

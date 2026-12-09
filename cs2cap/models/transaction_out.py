@@ -39,10 +39,11 @@ class TransactionOut(BaseModel):
     marketplace: Optional[StrictStr] = None
     var_date: date = Field(description="Transaction date.", alias="date")
     note: Optional[StrictStr] = None
+    entry_id: Optional[StrictStr] = None
     currency: StrictStr = Field(description="Currency code.")
     created_at: datetime = Field(description="When this transaction was recorded.")
     updated_at: datetime = Field(description="When this transaction was last modified.")
-    __properties: ClassVar[List[str]] = ["id", "item_id", "market_hash_name", "phase", "type", "quantity", "price", "fee_amount", "fee_percentage", "marketplace", "date", "note", "currency", "created_at", "updated_at"]
+    __properties: ClassVar[List[str]] = ["id", "item_id", "market_hash_name", "phase", "type", "quantity", "price", "fee_amount", "fee_percentage", "marketplace", "date", "note", "entry_id", "currency", "created_at", "updated_at"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -108,6 +109,11 @@ class TransactionOut(BaseModel):
         if self.note is None and "note" in self.model_fields_set:
             _dict['note'] = None
 
+        # set to None if entry_id (nullable) is None
+        # and model_fields_set contains the field
+        if self.entry_id is None and "entry_id" in self.model_fields_set:
+            _dict['entry_id'] = None
+
         return _dict
 
     @classmethod
@@ -132,6 +138,7 @@ class TransactionOut(BaseModel):
             "marketplace": obj.get("marketplace"),
             "date": obj.get("date"),
             "note": obj.get("note"),
+            "entry_id": obj.get("entry_id"),
             "currency": obj.get("currency"),
             "created_at": obj.get("created_at"),
             "updated_at": obj.get("updated_at")

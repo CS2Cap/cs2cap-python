@@ -49,7 +49,7 @@ class MarketIntelligenceApi:
     @validate_call
     def get_arbitrage_opportunities(
         self,
-        limit: Annotated[Optional[Annotated[int, Field(strict=True, ge=1)]], Field(description="Maximum number of results to return. Defaults to the effective tier cap.")] = None,
+        limit: Annotated[Optional[Annotated[int, Field(strict=True, ge=1)]], Field(description="Maximum number of results to return. Defaults to the effective tier cap; values above the tier cap or 100 are lowered to that cap.")] = None,
         offset: Annotated[Optional[Annotated[int, Field(strict=True, ge=0)]], Field(description="Requested offset into the ranked opportunity list.")] = None,
         min_spread_pct: Annotated[Optional[Union[Annotated[float, Field(strict=True, ge=0)], Annotated[int, Field(strict=True, ge=0)]]], Field(description="Minimum gross spread percentage between buy and sell prices.")] = None,
         providers_buy: Annotated[Optional[List[AllProviders]], Field(description="Buy-side provider key enum filters (plural parameter). Repeat `providers_buy` to pass multiple values.")] = None,
@@ -69,9 +69,9 @@ class MarketIntelligenceApi:
     ) -> MarketArbitrageResponse:
         """Get Arbitrage Opportunities
 
-        Scan providers for cross-market arbitrage opportunities.  Filters: - `min_spread_pct` - `providers_buy` and `providers_sell` (sell-side limited to buy-order providers) - offset pagination via `offset`  Response: - opportunities ranked by estimated net profit in USD with buy-side and sell-side provider context - pagination total reflects every matching item across the market  Tier: Quant-only.
+        Scan providers for cross-market arbitrage opportunities.  Filters: - `min_spread_pct` - `providers_buy` and `providers_sell` (sell-side limited to buy-order providers) - offset pagination via `offset`  Response: - opportunities ranked by estimated net profit in USD with buy-side and sell-side provider context - pagination total reflects every matching item across the market - providers with no live prices or bids are left out  Tier: Quant-only.
 
-        :param limit: Maximum number of results to return. Defaults to the effective tier cap.
+        :param limit: Maximum number of results to return. Defaults to the effective tier cap; values above the tier cap or 100 are lowered to that cap.
         :type limit: int
         :param offset: Requested offset into the ranked opportunity list.
         :type offset: int
@@ -138,7 +138,7 @@ class MarketIntelligenceApi:
     @validate_call
     def get_arbitrage_opportunities_with_http_info(
         self,
-        limit: Annotated[Optional[Annotated[int, Field(strict=True, ge=1)]], Field(description="Maximum number of results to return. Defaults to the effective tier cap.")] = None,
+        limit: Annotated[Optional[Annotated[int, Field(strict=True, ge=1)]], Field(description="Maximum number of results to return. Defaults to the effective tier cap; values above the tier cap or 100 are lowered to that cap.")] = None,
         offset: Annotated[Optional[Annotated[int, Field(strict=True, ge=0)]], Field(description="Requested offset into the ranked opportunity list.")] = None,
         min_spread_pct: Annotated[Optional[Union[Annotated[float, Field(strict=True, ge=0)], Annotated[int, Field(strict=True, ge=0)]]], Field(description="Minimum gross spread percentage between buy and sell prices.")] = None,
         providers_buy: Annotated[Optional[List[AllProviders]], Field(description="Buy-side provider key enum filters (plural parameter). Repeat `providers_buy` to pass multiple values.")] = None,
@@ -158,9 +158,9 @@ class MarketIntelligenceApi:
     ) -> ApiResponse[MarketArbitrageResponse]:
         """Get Arbitrage Opportunities
 
-        Scan providers for cross-market arbitrage opportunities.  Filters: - `min_spread_pct` - `providers_buy` and `providers_sell` (sell-side limited to buy-order providers) - offset pagination via `offset`  Response: - opportunities ranked by estimated net profit in USD with buy-side and sell-side provider context - pagination total reflects every matching item across the market  Tier: Quant-only.
+        Scan providers for cross-market arbitrage opportunities.  Filters: - `min_spread_pct` - `providers_buy` and `providers_sell` (sell-side limited to buy-order providers) - offset pagination via `offset`  Response: - opportunities ranked by estimated net profit in USD with buy-side and sell-side provider context - pagination total reflects every matching item across the market - providers with no live prices or bids are left out  Tier: Quant-only.
 
-        :param limit: Maximum number of results to return. Defaults to the effective tier cap.
+        :param limit: Maximum number of results to return. Defaults to the effective tier cap; values above the tier cap or 100 are lowered to that cap.
         :type limit: int
         :param offset: Requested offset into the ranked opportunity list.
         :type offset: int
@@ -227,7 +227,7 @@ class MarketIntelligenceApi:
     @validate_call
     def get_arbitrage_opportunities_without_preload_content(
         self,
-        limit: Annotated[Optional[Annotated[int, Field(strict=True, ge=1)]], Field(description="Maximum number of results to return. Defaults to the effective tier cap.")] = None,
+        limit: Annotated[Optional[Annotated[int, Field(strict=True, ge=1)]], Field(description="Maximum number of results to return. Defaults to the effective tier cap; values above the tier cap or 100 are lowered to that cap.")] = None,
         offset: Annotated[Optional[Annotated[int, Field(strict=True, ge=0)]], Field(description="Requested offset into the ranked opportunity list.")] = None,
         min_spread_pct: Annotated[Optional[Union[Annotated[float, Field(strict=True, ge=0)], Annotated[int, Field(strict=True, ge=0)]]], Field(description="Minimum gross spread percentage between buy and sell prices.")] = None,
         providers_buy: Annotated[Optional[List[AllProviders]], Field(description="Buy-side provider key enum filters (plural parameter). Repeat `providers_buy` to pass multiple values.")] = None,
@@ -247,9 +247,9 @@ class MarketIntelligenceApi:
     ) -> RESTResponseType:
         """Get Arbitrage Opportunities
 
-        Scan providers for cross-market arbitrage opportunities.  Filters: - `min_spread_pct` - `providers_buy` and `providers_sell` (sell-side limited to buy-order providers) - offset pagination via `offset`  Response: - opportunities ranked by estimated net profit in USD with buy-side and sell-side provider context - pagination total reflects every matching item across the market  Tier: Quant-only.
+        Scan providers for cross-market arbitrage opportunities.  Filters: - `min_spread_pct` - `providers_buy` and `providers_sell` (sell-side limited to buy-order providers) - offset pagination via `offset`  Response: - opportunities ranked by estimated net profit in USD with buy-side and sell-side provider context - pagination total reflects every matching item across the market - providers with no live prices or bids are left out  Tier: Quant-only.
 
-        :param limit: Maximum number of results to return. Defaults to the effective tier cap.
+        :param limit: Maximum number of results to return. Defaults to the effective tier cap; values above the tier cap or 100 are lowered to that cap.
         :type limit: int
         :param offset: Requested offset into the ranked opportunity list.
         :type offset: int
@@ -405,7 +405,7 @@ class MarketIntelligenceApi:
         providers: Annotated[Optional[List[StrictStr]], Field(description="Provider key(s). Repeatable. Omit for all providers with data.")] = None,
         start: Annotated[Optional[datetime], Field(description="ISO 8601 UTC start of the window.")] = None,
         end: Annotated[Optional[datetime], Field(description="ISO 8601 UTC end of the window.")] = None,
-        lookback: Annotated[Optional[Annotated[int, Field(strict=True, ge=1)]], Field(description="Window length in days; overrides start.")] = None,
+        lookback: Annotated[Optional[StrictStr], Field(description="Duration window such as `7d` or `30`; overrides start.")] = None,
         currency: Annotated[Optional[StrictStr], Field(description="Target currency for returned prices. Default: USD.")] = None,
         include_defunct: Annotated[Optional[StrictBool], Field(description="Include providers that have shut down but still have historical data (e.g. GamerPay, BitSkins). Defaults to false.")] = None,
         _request_timeout: Union[
@@ -435,8 +435,8 @@ class MarketIntelligenceApi:
         :type start: datetime
         :param end: ISO 8601 UTC end of the window.
         :type end: datetime
-        :param lookback: Window length in days; overrides start.
-        :type lookback: int
+        :param lookback: Duration window such as `7d` or `30`; overrides start.
+        :type lookback: str
         :param currency: Target currency for returned prices. Default: USD.
         :type currency: str
         :param include_defunct: Include providers that have shut down but still have historical data (e.g. GamerPay, BitSkins). Defaults to false.
@@ -506,7 +506,7 @@ class MarketIntelligenceApi:
         providers: Annotated[Optional[List[StrictStr]], Field(description="Provider key(s). Repeatable. Omit for all providers with data.")] = None,
         start: Annotated[Optional[datetime], Field(description="ISO 8601 UTC start of the window.")] = None,
         end: Annotated[Optional[datetime], Field(description="ISO 8601 UTC end of the window.")] = None,
-        lookback: Annotated[Optional[Annotated[int, Field(strict=True, ge=1)]], Field(description="Window length in days; overrides start.")] = None,
+        lookback: Annotated[Optional[StrictStr], Field(description="Duration window such as `7d` or `30`; overrides start.")] = None,
         currency: Annotated[Optional[StrictStr], Field(description="Target currency for returned prices. Default: USD.")] = None,
         include_defunct: Annotated[Optional[StrictBool], Field(description="Include providers that have shut down but still have historical data (e.g. GamerPay, BitSkins). Defaults to false.")] = None,
         _request_timeout: Union[
@@ -536,8 +536,8 @@ class MarketIntelligenceApi:
         :type start: datetime
         :param end: ISO 8601 UTC end of the window.
         :type end: datetime
-        :param lookback: Window length in days; overrides start.
-        :type lookback: int
+        :param lookback: Duration window such as `7d` or `30`; overrides start.
+        :type lookback: str
         :param currency: Target currency for returned prices. Default: USD.
         :type currency: str
         :param include_defunct: Include providers that have shut down but still have historical data (e.g. GamerPay, BitSkins). Defaults to false.
@@ -607,7 +607,7 @@ class MarketIntelligenceApi:
         providers: Annotated[Optional[List[StrictStr]], Field(description="Provider key(s). Repeatable. Omit for all providers with data.")] = None,
         start: Annotated[Optional[datetime], Field(description="ISO 8601 UTC start of the window.")] = None,
         end: Annotated[Optional[datetime], Field(description="ISO 8601 UTC end of the window.")] = None,
-        lookback: Annotated[Optional[Annotated[int, Field(strict=True, ge=1)]], Field(description="Window length in days; overrides start.")] = None,
+        lookback: Annotated[Optional[StrictStr], Field(description="Duration window such as `7d` or `30`; overrides start.")] = None,
         currency: Annotated[Optional[StrictStr], Field(description="Target currency for returned prices. Default: USD.")] = None,
         include_defunct: Annotated[Optional[StrictBool], Field(description="Include providers that have shut down but still have historical data (e.g. GamerPay, BitSkins). Defaults to false.")] = None,
         _request_timeout: Union[
@@ -637,8 +637,8 @@ class MarketIntelligenceApi:
         :type start: datetime
         :param end: ISO 8601 UTC end of the window.
         :type end: datetime
-        :param lookback: Window length in days; overrides start.
-        :type lookback: int
+        :param lookback: Duration window such as `7d` or `30`; overrides start.
+        :type lookback: str
         :param currency: Target currency for returned prices. Default: USD.
         :type currency: str
         :param include_defunct: Include providers that have shut down but still have historical data (e.g. GamerPay, BitSkins). Defaults to false.
@@ -892,6 +892,7 @@ class MarketIntelligenceApi:
             '429': "ErrorResponse",
             '422': "ErrorResponse",
             '400': "ErrorResponse",
+            '404': "ErrorResponse",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -980,6 +981,7 @@ class MarketIntelligenceApi:
             '429': "ErrorResponse",
             '422': "ErrorResponse",
             '400': "ErrorResponse",
+            '404': "ErrorResponse",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1068,6 +1070,7 @@ class MarketIntelligenceApi:
             '429': "ErrorResponse",
             '422': "ErrorResponse",
             '400': "ErrorResponse",
+            '404': "ErrorResponse",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1222,6 +1225,7 @@ class MarketIntelligenceApi:
             '429': "ErrorResponse",
             '422': "ValidationErrorResponse",
             '404': "ErrorResponse",
+            '503': "ErrorResponse",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1294,6 +1298,7 @@ class MarketIntelligenceApi:
             '429': "ErrorResponse",
             '422': "ValidationErrorResponse",
             '404': "ErrorResponse",
+            '503': "ErrorResponse",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1366,6 +1371,7 @@ class MarketIntelligenceApi:
             '429': "ErrorResponse",
             '422': "ValidationErrorResponse",
             '404': "ErrorResponse",
+            '503': "ErrorResponse",
         }
         response_data = self.api_client.call_api(
             *_param,

@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **limit** | **int** | Items per page | 
 **offset** | **int** | Starting position | 
-**total** | **int** | Total items available. Cursor-based endpoints may return &#x60;-1&#x60; when the total count is intentionally skipped for performance. | 
+**total** | **int** | Total items available. Cursor-based endpoints may return &#x60;-1&#x60; when no total count is computed. | 
 **has_next** | **bool** | More items available after current page | 
 **has_prev** | **bool** | Items available before current page | 
 **next_cursor** | **str** |  | [optional] 

@@ -1,6 +1,6 @@
 # AllProviders
 
-All available provider keys.  Members are generated from canonical endpoint metadata.
+All available provider keys.
 
 ## Enum
 
@@ -31,8 +31,6 @@ All available provider keys.  Members are generated from canonical endpoint meta
 * `DUPEFI` (value: `'dupefi'`)
 
 * `ECOSTEAM` (value: `'ecosteam'`)
-
-* `GAMEBOOST` (value: `'gameboost'`)
 
 * `HALOSKINS` (value: `'haloskins'`)
 
@@ -75,8 +73,6 @@ All available provider keys.  Members are generated from canonical endpoint meta
 * `SKINVAULT` (value: `'skinvault'`)
 
 * `STEAM` (value: `'steam'`)
-
-* `SWAPGG` (value: `'swapgg'`)
 
 * `TRADEIT` (value: `'tradeit'`)
 

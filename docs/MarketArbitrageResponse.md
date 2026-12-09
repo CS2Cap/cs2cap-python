@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **meta** | [**MarketArbitrageMeta**](MarketArbitrageMeta.md) | Response metadata for this payload. | 
 **data** | [**MarketArbitrageData**](MarketArbitrageData.md) | Primary data payload for this response. | 
-**pagination** | [**PaginationMeta**](PaginationMeta.md) | Cursor pagination metadata. | 
+**pagination** | [**PaginationMeta**](PaginationMeta.md) | Offset pagination metadata. | 
 
 ## Example
 

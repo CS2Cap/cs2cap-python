@@ -18,7 +18,7 @@ import re  # noqa: F401
 import json
 
 from datetime import datetime
-from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr, field_validator
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
 from typing import Optional, Set
@@ -34,12 +34,13 @@ class MarketItem(BaseModel):
     phase: Optional[StrictStr] = None
     lowest_ask: StrictInt = Field(description="Money amount in minor units of the response currency (for example USD cents when currency=USD). Divide by 100 for display.")
     lowest_ask_decimal: Optional[Annotated[str, Field(strict=True)]] = None
-    quantity: StrictInt = Field(description="Quantity count for this record.")
+    quantity: StrictInt = Field(description="Number of listings available at this provider.")
     link: Optional[StrictStr] = None
     url: Optional[StrictStr] = None
     timestamp: Optional[datetime] = None
     last_updated: Optional[datetime] = None
-    __properties: ClassVar[List[str]] = ["provider", "item_id", "market_hash_name", "phase", "lowest_ask", "lowest_ask_decimal", "quantity", "link", "url", "timestamp", "last_updated"]
+    stale: Optional[StrictBool] = Field(default=False, description="`true` when the provider's most recent scan did not include this listing. The price shown is the last one observed and may no longer be available.")
+    __properties: ClassVar[List[str]] = ["provider", "item_id", "market_hash_name", "phase", "lowest_ask", "lowest_ask_decimal", "quantity", "link", "url", "timestamp", "last_updated", "stale"]
 
     @field_validator('lowest_ask_decimal')
     def lowest_ask_decimal_validate_regular_expression(cls, value):
@@ -142,7 +143,8 @@ class MarketItem(BaseModel):
             "link": obj.get("link"),
             "url": obj.get("url"),
             "timestamp": obj.get("timestamp"),
-            "last_updated": obj.get("last_updated")
+            "last_updated": obj.get("last_updated"),
+            "stale": obj.get("stale") if obj.get("stale") is not None else False
         })
         return _obj
 

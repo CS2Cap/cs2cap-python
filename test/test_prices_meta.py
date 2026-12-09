@@ -45,6 +45,9 @@ class TestPricesMeta(unittest.TestCase):
                         ], ),
                 providers_queried = [
                     ''
+                    ],
+                unavailable_providers = [
+                    ''
                     ]
             )
         else:

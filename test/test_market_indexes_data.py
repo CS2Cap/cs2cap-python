@@ -35,13 +35,27 @@ class TestMarketIndexesData(unittest.TestCase):
         model = MarketIndexesData()
         if include_optional:
             return MarketIndexesData(
-                total_marketcap_usd = ERROR_TO_EXAMPLE_VALUE,
-                groups = ERROR_TO_EXAMPLE_VALUE
+                total_marketcap_usd = '1.23',
+                groups = [
+                    cs2cap.models.market_index_group.MarketIndexGroup(
+                        group = '', 
+                        marketcap_usd = '1.23', 
+                        item_count = 56, 
+                        included_count = 56, 
+                        excluded_count = 56, )
+                    ]
             )
         else:
             return MarketIndexesData(
-                total_marketcap_usd = ERROR_TO_EXAMPLE_VALUE,
-                groups = ERROR_TO_EXAMPLE_VALUE,
+                total_marketcap_usd = '1.23',
+                groups = [
+                    cs2cap.models.market_index_group.MarketIndexGroup(
+                        group = '', 
+                        marketcap_usd = '1.23', 
+                        item_count = 56, 
+                        included_count = 56, 
+                        excluded_count = 56, )
+                    ],
         )
         """
 

@@ -18,7 +18,7 @@ import re  # noqa: F401
 import json
 
 from datetime import datetime
-from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr, field_validator
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
 from typing import Optional, Set
@@ -34,10 +34,11 @@ class BuyOrderItem(BaseModel):
     provider: StrictStr = Field(description="Provider key used by this API.")
     highest_bid: StrictInt = Field(description="Money amount in minor units of the response currency (for example USD cents when currency=USD). Divide by 100 for display.")
     highest_bid_decimal: Optional[Annotated[str, Field(strict=True)]] = None
-    num_bids: StrictInt = Field(description="Num bids value.")
+    num_bids: StrictInt = Field(description="Number of active buy orders.")
     timestamp: Optional[datetime] = None
     last_updated: Optional[datetime] = None
-    __properties: ClassVar[List[str]] = ["item_id", "market_hash_name", "phase", "provider", "highest_bid", "highest_bid_decimal", "num_bids", "timestamp", "last_updated"]
+    stale: Optional[StrictBool] = Field(default=False, description="`true` when the provider's most recent scan did not include this buy order. The bid shown is the last one observed and may no longer be active.")
+    __properties: ClassVar[List[str]] = ["item_id", "market_hash_name", "phase", "provider", "highest_bid", "highest_bid_decimal", "num_bids", "timestamp", "last_updated", "stale"]
 
     @field_validator('highest_bid_decimal')
     def highest_bid_decimal_validate_regular_expression(cls, value):
@@ -128,7 +129,8 @@ class BuyOrderItem(BaseModel):
             "highest_bid_decimal": obj.get("highest_bid_decimal"),
             "num_bids": obj.get("num_bids"),
             "timestamp": obj.get("timestamp"),
-            "last_updated": obj.get("last_updated")
+            "last_updated": obj.get("last_updated"),
+            "stale": obj.get("stale") if obj.get("stale") is not None else False
         })
         return _obj
 

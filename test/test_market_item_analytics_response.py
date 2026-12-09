@@ -40,7 +40,32 @@ class TestMarketItemAnalyticsResponse(unittest.TestCase):
                     data_source = 'cache', 
                     freshness_sec = 0.0, 
                     window = null, ),
-                data = ERROR_TO_EXAMPLE_VALUE
+                data = cs2cap.models.market_item_analytics_data.MarketItemAnalyticsData(
+                    item_id = 56, 
+                    market_hash_name = '', 
+                    phase = '', 
+                    summary = null, 
+                    providers = [
+                        cs2cap.models.market_item_analytics_provider.MarketItemAnalyticsProvider(
+                            provider = '', 
+                            ask_usd = '1.23', 
+                            bid_usd = '1.23', 
+                            spread_usd = '1.23', 
+                            spread_pct = 1.337, 
+                            ask_depth = 56, 
+                            bid_depth = 56, 
+                            volume_24h = 56, 
+                            volume_7d = 56, 
+                            total_value_24h_usd = '1.23', 
+                            price_rate_24h = 1.337, 
+                            price_diff_24h = '1.23', 
+                            price_rate_7d = 1.337, 
+                            price_diff_7d = '1.23', 
+                            price_rate_30d = 1.337, 
+                            price_diff_30d = '1.23', 
+                            bid_anomaly = True, )
+                        ], 
+                    coverage = null, )
             )
         else:
             return MarketItemAnalyticsResponse(
@@ -49,7 +74,32 @@ class TestMarketItemAnalyticsResponse(unittest.TestCase):
                     data_source = 'cache', 
                     freshness_sec = 0.0, 
                     window = null, ),
-                data = ERROR_TO_EXAMPLE_VALUE,
+                data = cs2cap.models.market_item_analytics_data.MarketItemAnalyticsData(
+                    item_id = 56, 
+                    market_hash_name = '', 
+                    phase = '', 
+                    summary = null, 
+                    providers = [
+                        cs2cap.models.market_item_analytics_provider.MarketItemAnalyticsProvider(
+                            provider = '', 
+                            ask_usd = '1.23', 
+                            bid_usd = '1.23', 
+                            spread_usd = '1.23', 
+                            spread_pct = 1.337, 
+                            ask_depth = 56, 
+                            bid_depth = 56, 
+                            volume_24h = 56, 
+                            volume_7d = 56, 
+                            total_value_24h_usd = '1.23', 
+                            price_rate_24h = 1.337, 
+                            price_diff_24h = '1.23', 
+                            price_rate_7d = 1.337, 
+                            price_diff_7d = '1.23', 
+                            price_rate_30d = 1.337, 
+                            price_diff_30d = '1.23', 
+                            bid_anomaly = True, )
+                        ], 
+                    coverage = null, ),
         )
         """
 

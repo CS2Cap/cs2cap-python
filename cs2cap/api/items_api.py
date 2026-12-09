@@ -57,7 +57,7 @@ class ItemsApi:
     ) -> ItemsMetadataResponse:
         """Get Item Catalog Metadata
 
-        Return catalog counts and filter option values for frontend search controls.
+        Return the catalog item count and the available values for each `/v1/items` filter.
 
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -124,7 +124,7 @@ class ItemsApi:
     ) -> ApiResponse[ItemsMetadataResponse]:
         """Get Item Catalog Metadata
 
-        Return catalog counts and filter option values for frontend search controls.
+        Return the catalog item count and the available values for each `/v1/items` filter.
 
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -191,7 +191,7 @@ class ItemsApi:
     ) -> RESTResponseType:
         """Get Item Catalog Metadata
 
-        Return catalog counts and filter option values for frontend search controls.
+        Return the catalog item count and the available values for each `/v1/items` filter.
 
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -300,11 +300,12 @@ class ItemsApi:
     @validate_call
     def list_items(
         self,
+        only_tradable: Annotated[Optional[StrictBool], Field(description="Return only tradable items (default). Set false to include every item in the game, with market_hash_name null for untradable ones.")] = None,
         q: Annotated[Optional[StrictStr], Field(description="Search by name substring (case-insensitive)")] = None,
         item_id: Annotated[Optional[Annotated[int, Field(strict=True, ge=1)]], Field(description="Exact item ID match")] = None,
         market_hash_name: Annotated[Optional[StrictStr], Field(description="Exact market hash name match (case-insensitive)")] = None,
         item_type: Annotated[Optional[StrictStr], Field(description="Exact item type match (case-insensitive). Options: Weapon, Sticker, Sticker Slab, Graffiti, Charm, Crate, Music Kit, Patch, Collectible, Agent, Key, Tool.")] = None,
-        item_subtype: Annotated[Optional[StrictStr], Field(description="Exact item subtype match (case-insensitive). Options depend on item_type (for example Equipment, Gloves, Rifles, Autograph, Team, Capsule Key).")] = None,
+        item_subtype: Annotated[Optional[StrictStr], Field(description="Exact item subtype match (case-insensitive). Options depend on item_type (for example Equipment, Gloves, Rifles, Player Autograph, Team Logo, Tournament, Capsule Key). Legacy spellings Team, Event and Autograph are accepted as aliases.")] = None,
         weapon_type: Annotated[Optional[StrictStr], Field(description="Exact weapon type match (case-insensitive)")] = None,
         base_name: Annotated[Optional[StrictStr], Field(description="Exact base name match (case-insensitive)")] = None,
         skin_name: Annotated[Optional[StrictStr], Field(description="Exact skin name match (case-insensitive)")] = None,
@@ -334,8 +335,10 @@ class ItemsApi:
     ) -> ItemsPaginatedResponseItemOut:
         """List Items
 
-        Search the normalized CS2 item catalog with exact-match metadata filters and simple result limiting.  Filters: - exact catalog fields such as `item_type`, `collection`, `rarity_name`, and `phase` - `q` for case-insensitive substring search on `market_hash_name` - `item_id` for direct lookup  Result limiting: - provide `limit` to cap the number of returned items (still tier-capped, endpoint max 1000) - omit `limit` to return all matched items in one response, for any tier  Response: - item records with canonical identifiers and item metadata - optional `supply` values when available  Use this endpoint to resolve canonical `item_id` values before calling prices, bids, sales, or market analytics.
+        Search the normalized CS2 item catalog with exact-match metadata filters and simple result limiting.  Filters: - exact catalog fields such as `item_type`, `collection`, `rarity_name`, and `phase` - `q` for case-insensitive substring search on the display name - `item_id` for direct lookup  Result limiting: - provide `limit` to cap the number of returned items (still tier-capped, endpoint max 1000) - omit `limit` to return all matched items in one response, for any tier  Response: - item records with canonical identifiers and item metadata - optional `supply` values when available  Use this endpoint to resolve canonical `item_id` values before calling prices, bids, sales, or market analytics.
 
+        :param only_tradable: Return only tradable items (default). Set false to include every item in the game, with market_hash_name null for untradable ones.
+        :type only_tradable: bool
         :param q: Search by name substring (case-insensitive)
         :type q: str
         :param item_id: Exact item ID match
@@ -344,7 +347,7 @@ class ItemsApi:
         :type market_hash_name: str
         :param item_type: Exact item type match (case-insensitive). Options: Weapon, Sticker, Sticker Slab, Graffiti, Charm, Crate, Music Kit, Patch, Collectible, Agent, Key, Tool.
         :type item_type: str
-        :param item_subtype: Exact item subtype match (case-insensitive). Options depend on item_type (for example Equipment, Gloves, Rifles, Autograph, Team, Capsule Key).
+        :param item_subtype: Exact item subtype match (case-insensitive). Options depend on item_type (for example Equipment, Gloves, Rifles, Player Autograph, Team Logo, Tournament, Capsule Key). Legacy spellings Team, Event and Autograph are accepted as aliases.
         :type item_subtype: str
         :param weapon_type: Exact weapon type match (case-insensitive)
         :type weapon_type: str
@@ -397,6 +400,7 @@ class ItemsApi:
         """ # noqa: E501
 
         _param = self._list_items_serialize(
+            only_tradable=only_tradable,
             q=q,
             item_id=item_id,
             market_hash_name=market_hash_name,
@@ -443,11 +447,12 @@ class ItemsApi:
     @validate_call
     def list_items_with_http_info(
         self,
+        only_tradable: Annotated[Optional[StrictBool], Field(description="Return only tradable items (default). Set false to include every item in the game, with market_hash_name null for untradable ones.")] = None,
         q: Annotated[Optional[StrictStr], Field(description="Search by name substring (case-insensitive)")] = None,
         item_id: Annotated[Optional[Annotated[int, Field(strict=True, ge=1)]], Field(description="Exact item ID match")] = None,
         market_hash_name: Annotated[Optional[StrictStr], Field(description="Exact market hash name match (case-insensitive)")] = None,
         item_type: Annotated[Optional[StrictStr], Field(description="Exact item type match (case-insensitive). Options: Weapon, Sticker, Sticker Slab, Graffiti, Charm, Crate, Music Kit, Patch, Collectible, Agent, Key, Tool.")] = None,
-        item_subtype: Annotated[Optional[StrictStr], Field(description="Exact item subtype match (case-insensitive). Options depend on item_type (for example Equipment, Gloves, Rifles, Autograph, Team, Capsule Key).")] = None,
+        item_subtype: Annotated[Optional[StrictStr], Field(description="Exact item subtype match (case-insensitive). Options depend on item_type (for example Equipment, Gloves, Rifles, Player Autograph, Team Logo, Tournament, Capsule Key). Legacy spellings Team, Event and Autograph are accepted as aliases.")] = None,
         weapon_type: Annotated[Optional[StrictStr], Field(description="Exact weapon type match (case-insensitive)")] = None,
         base_name: Annotated[Optional[StrictStr], Field(description="Exact base name match (case-insensitive)")] = None,
         skin_name: Annotated[Optional[StrictStr], Field(description="Exact skin name match (case-insensitive)")] = None,
@@ -477,8 +482,10 @@ class ItemsApi:
     ) -> ApiResponse[ItemsPaginatedResponseItemOut]:
         """List Items
 
-        Search the normalized CS2 item catalog with exact-match metadata filters and simple result limiting.  Filters: - exact catalog fields such as `item_type`, `collection`, `rarity_name`, and `phase` - `q` for case-insensitive substring search on `market_hash_name` - `item_id` for direct lookup  Result limiting: - provide `limit` to cap the number of returned items (still tier-capped, endpoint max 1000) - omit `limit` to return all matched items in one response, for any tier  Response: - item records with canonical identifiers and item metadata - optional `supply` values when available  Use this endpoint to resolve canonical `item_id` values before calling prices, bids, sales, or market analytics.
+        Search the normalized CS2 item catalog with exact-match metadata filters and simple result limiting.  Filters: - exact catalog fields such as `item_type`, `collection`, `rarity_name`, and `phase` - `q` for case-insensitive substring search on the display name - `item_id` for direct lookup  Result limiting: - provide `limit` to cap the number of returned items (still tier-capped, endpoint max 1000) - omit `limit` to return all matched items in one response, for any tier  Response: - item records with canonical identifiers and item metadata - optional `supply` values when available  Use this endpoint to resolve canonical `item_id` values before calling prices, bids, sales, or market analytics.
 
+        :param only_tradable: Return only tradable items (default). Set false to include every item in the game, with market_hash_name null for untradable ones.
+        :type only_tradable: bool
         :param q: Search by name substring (case-insensitive)
         :type q: str
         :param item_id: Exact item ID match
@@ -487,7 +494,7 @@ class ItemsApi:
         :type market_hash_name: str
         :param item_type: Exact item type match (case-insensitive). Options: Weapon, Sticker, Sticker Slab, Graffiti, Charm, Crate, Music Kit, Patch, Collectible, Agent, Key, Tool.
         :type item_type: str
-        :param item_subtype: Exact item subtype match (case-insensitive). Options depend on item_type (for example Equipment, Gloves, Rifles, Autograph, Team, Capsule Key).
+        :param item_subtype: Exact item subtype match (case-insensitive). Options depend on item_type (for example Equipment, Gloves, Rifles, Player Autograph, Team Logo, Tournament, Capsule Key). Legacy spellings Team, Event and Autograph are accepted as aliases.
         :type item_subtype: str
         :param weapon_type: Exact weapon type match (case-insensitive)
         :type weapon_type: str
@@ -540,6 +547,7 @@ class ItemsApi:
         """ # noqa: E501
 
         _param = self._list_items_serialize(
+            only_tradable=only_tradable,
             q=q,
             item_id=item_id,
             market_hash_name=market_hash_name,
@@ -586,11 +594,12 @@ class ItemsApi:
     @validate_call
     def list_items_without_preload_content(
         self,
+        only_tradable: Annotated[Optional[StrictBool], Field(description="Return only tradable items (default). Set false to include every item in the game, with market_hash_name null for untradable ones.")] = None,
         q: Annotated[Optional[StrictStr], Field(description="Search by name substring (case-insensitive)")] = None,
         item_id: Annotated[Optional[Annotated[int, Field(strict=True, ge=1)]], Field(description="Exact item ID match")] = None,
         market_hash_name: Annotated[Optional[StrictStr], Field(description="Exact market hash name match (case-insensitive)")] = None,
         item_type: Annotated[Optional[StrictStr], Field(description="Exact item type match (case-insensitive). Options: Weapon, Sticker, Sticker Slab, Graffiti, Charm, Crate, Music Kit, Patch, Collectible, Agent, Key, Tool.")] = None,
-        item_subtype: Annotated[Optional[StrictStr], Field(description="Exact item subtype match (case-insensitive). Options depend on item_type (for example Equipment, Gloves, Rifles, Autograph, Team, Capsule Key).")] = None,
+        item_subtype: Annotated[Optional[StrictStr], Field(description="Exact item subtype match (case-insensitive). Options depend on item_type (for example Equipment, Gloves, Rifles, Player Autograph, Team Logo, Tournament, Capsule Key). Legacy spellings Team, Event and Autograph are accepted as aliases.")] = None,
         weapon_type: Annotated[Optional[StrictStr], Field(description="Exact weapon type match (case-insensitive)")] = None,
         base_name: Annotated[Optional[StrictStr], Field(description="Exact base name match (case-insensitive)")] = None,
         skin_name: Annotated[Optional[StrictStr], Field(description="Exact skin name match (case-insensitive)")] = None,
@@ -620,8 +629,10 @@ class ItemsApi:
     ) -> RESTResponseType:
         """List Items
 
-        Search the normalized CS2 item catalog with exact-match metadata filters and simple result limiting.  Filters: - exact catalog fields such as `item_type`, `collection`, `rarity_name`, and `phase` - `q` for case-insensitive substring search on `market_hash_name` - `item_id` for direct lookup  Result limiting: - provide `limit` to cap the number of returned items (still tier-capped, endpoint max 1000) - omit `limit` to return all matched items in one response, for any tier  Response: - item records with canonical identifiers and item metadata - optional `supply` values when available  Use this endpoint to resolve canonical `item_id` values before calling prices, bids, sales, or market analytics.
+        Search the normalized CS2 item catalog with exact-match metadata filters and simple result limiting.  Filters: - exact catalog fields such as `item_type`, `collection`, `rarity_name`, and `phase` - `q` for case-insensitive substring search on the display name - `item_id` for direct lookup  Result limiting: - provide `limit` to cap the number of returned items (still tier-capped, endpoint max 1000) - omit `limit` to return all matched items in one response, for any tier  Response: - item records with canonical identifiers and item metadata - optional `supply` values when available  Use this endpoint to resolve canonical `item_id` values before calling prices, bids, sales, or market analytics.
 
+        :param only_tradable: Return only tradable items (default). Set false to include every item in the game, with market_hash_name null for untradable ones.
+        :type only_tradable: bool
         :param q: Search by name substring (case-insensitive)
         :type q: str
         :param item_id: Exact item ID match
@@ -630,7 +641,7 @@ class ItemsApi:
         :type market_hash_name: str
         :param item_type: Exact item type match (case-insensitive). Options: Weapon, Sticker, Sticker Slab, Graffiti, Charm, Crate, Music Kit, Patch, Collectible, Agent, Key, Tool.
         :type item_type: str
-        :param item_subtype: Exact item subtype match (case-insensitive). Options depend on item_type (for example Equipment, Gloves, Rifles, Autograph, Team, Capsule Key).
+        :param item_subtype: Exact item subtype match (case-insensitive). Options depend on item_type (for example Equipment, Gloves, Rifles, Player Autograph, Team Logo, Tournament, Capsule Key). Legacy spellings Team, Event and Autograph are accepted as aliases.
         :type item_subtype: str
         :param weapon_type: Exact weapon type match (case-insensitive)
         :type weapon_type: str
@@ -683,6 +694,7 @@ class ItemsApi:
         """ # noqa: E501
 
         _param = self._list_items_serialize(
+            only_tradable=only_tradable,
             q=q,
             item_id=item_id,
             market_hash_name=market_hash_name,
@@ -724,6 +736,7 @@ class ItemsApi:
 
     def _list_items_serialize(
         self,
+        only_tradable,
         q,
         item_id,
         market_hash_name,
@@ -766,6 +779,10 @@ class ItemsApi:
 
         # process the path parameters
         # process the query parameters
+        if only_tradable is not None:
+            
+            _query_params.append(('only_tradable', only_tradable))
+            
         if q is not None:
             
             _query_params.append(('q', q))

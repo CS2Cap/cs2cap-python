@@ -24,7 +24,7 @@ from typing_extensions import Self
 
 class ErrorResponse(BaseModel):
     """
-    Standard error response payload returned by HTTPException.
+    Standard error response payload.
     """ # noqa: E501
     code: StrictStr = Field(description="Stable machine-readable error code")
     detail: StrictStr = Field(description="Human-readable error detail message")

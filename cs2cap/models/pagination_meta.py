@@ -29,7 +29,7 @@ class PaginationMeta(BaseModel):
     """ # noqa: E501
     limit: Annotated[int, Field(le=1000, strict=True, ge=1)] = Field(description="Items per page")
     offset: Annotated[int, Field(strict=True, ge=0)] = Field(description="Starting position")
-    total: Annotated[int, Field(strict=True, ge=-1)] = Field(description="Total items available. Cursor-based endpoints may return `-1` when the total count is intentionally skipped for performance.")
+    total: Annotated[int, Field(strict=True, ge=-1)] = Field(description="Total items available. Cursor-based endpoints may return `-1` when no total count is computed.")
     has_next: StrictBool = Field(description="More items available after current page")
     has_prev: StrictBool = Field(description="Items available before current page")
     next_cursor: Optional[StrictStr] = None

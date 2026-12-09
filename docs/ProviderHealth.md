@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**status** | **str** | Health or processing status value. | 
+**status** | **str** | Ingestion health: &#x60;up&#x60;, &#x60;degraded&#x60; (some provider jobs failing), &#x60;down&#x60;, or &#x60;unknown&#x60; (no recent health data). | 
 **last_checked_at** | **datetime** |  | [optional] 
 **total_offers** | **int** |  | [optional] 
 **unique_items** | **int** |  | [optional] 

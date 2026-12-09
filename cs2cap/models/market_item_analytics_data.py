@@ -32,9 +32,9 @@ class MarketItemAnalyticsData(BaseModel):
     item_id: StrictInt = Field(description="Normalized catalog item ID used by this API.")
     market_hash_name: StrictStr = Field(description="Canonical Steam market hash name for the item.")
     phase: Optional[StrictStr] = None
-    summary: MarketItemAnalyticsSummary = Field(description="Summary value.")
-    providers: List[MarketItemAnalyticsProvider] = Field(description="Providers value.")
-    coverage: MarketItemAnalyticsCoverage = Field(description="Coverage value.")
+    summary: MarketItemAnalyticsSummary = Field(description="Item-level summary; the same fields `/v1/market/items` returns per item.")
+    providers: List[MarketItemAnalyticsProvider] = Field(description="Per-provider price, depth, and volume metrics.")
+    coverage: MarketItemAnalyticsCoverage = Field(description="Counts of providers that contributed each kind of data.")
     __properties: ClassVar[List[str]] = ["item_id", "market_hash_name", "phase", "summary", "providers", "coverage"]
 
     model_config = ConfigDict(

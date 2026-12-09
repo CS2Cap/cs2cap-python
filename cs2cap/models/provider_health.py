@@ -27,7 +27,7 @@ class ProviderHealth(BaseModel):
     """
     ProviderHealth
     """ # noqa: E501
-    status: StrictStr = Field(description="Health or processing status value.")
+    status: StrictStr = Field(description="Ingestion health: `up`, `degraded` (some provider jobs failing), `down`, or `unknown` (no recent health data).")
     last_checked_at: Optional[datetime] = None
     total_offers: Optional[StrictInt] = None
     unique_items: Optional[StrictInt] = None

@@ -40,12 +40,13 @@ class TestMarketItem(unittest.TestCase):
                 market_hash_name = '',
                 phase = '',
                 lowest_ask = 56,
-                lowest_ask_decimal = ERROR_TO_EXAMPLE_VALUE,
+                lowest_ask_decimal = '1.23',
                 quantity = 56,
                 link = '',
                 url = '',
                 timestamp = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
-                last_updated = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f')
+                last_updated = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                stale = True
             )
         else:
             return MarketItem(

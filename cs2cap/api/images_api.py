@@ -40,7 +40,7 @@ class ImagesApi:
     @validate_call
     def list_game_images(
         self,
-        format: Annotated[Optional[StrictStr], Field(description="Image URL format. Defaults to png; webp rewrites .png URL suffixes.")] = None,
+        format: Annotated[Optional[StrictStr], Field(description="Image URL format: `png` (default) or `webp` for WebP versions of the same images.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -58,7 +58,7 @@ class ImagesApi:
 
         Return a directory of CS2 catalog display names mapped to their image URLs on the CS2Cap CDN. Names that map to multiple distinct images return all URLs.
 
-        :param format: Image URL format. Defaults to png; webp rewrites .png URL suffixes.
+        :param format: Image URL format: `png` (default) or `webp` for WebP versions of the same images.
         :type format: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -96,6 +96,7 @@ class ImagesApi:
             '403': "ErrorResponse",
             '429': "ErrorResponse",
             '422': "ValidationErrorResponse",
+            '503': "ErrorResponse",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -111,7 +112,7 @@ class ImagesApi:
     @validate_call
     def list_game_images_with_http_info(
         self,
-        format: Annotated[Optional[StrictStr], Field(description="Image URL format. Defaults to png; webp rewrites .png URL suffixes.")] = None,
+        format: Annotated[Optional[StrictStr], Field(description="Image URL format: `png` (default) or `webp` for WebP versions of the same images.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -129,7 +130,7 @@ class ImagesApi:
 
         Return a directory of CS2 catalog display names mapped to their image URLs on the CS2Cap CDN. Names that map to multiple distinct images return all URLs.
 
-        :param format: Image URL format. Defaults to png; webp rewrites .png URL suffixes.
+        :param format: Image URL format: `png` (default) or `webp` for WebP versions of the same images.
         :type format: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -167,6 +168,7 @@ class ImagesApi:
             '403': "ErrorResponse",
             '429': "ErrorResponse",
             '422': "ValidationErrorResponse",
+            '503': "ErrorResponse",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -182,7 +184,7 @@ class ImagesApi:
     @validate_call
     def list_game_images_without_preload_content(
         self,
-        format: Annotated[Optional[StrictStr], Field(description="Image URL format. Defaults to png; webp rewrites .png URL suffixes.")] = None,
+        format: Annotated[Optional[StrictStr], Field(description="Image URL format: `png` (default) or `webp` for WebP versions of the same images.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -200,7 +202,7 @@ class ImagesApi:
 
         Return a directory of CS2 catalog display names mapped to their image URLs on the CS2Cap CDN. Names that map to multiple distinct images return all URLs.
 
-        :param format: Image URL format. Defaults to png; webp rewrites .png URL suffixes.
+        :param format: Image URL format: `png` (default) or `webp` for WebP versions of the same images.
         :type format: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -238,6 +240,7 @@ class ImagesApi:
             '403': "ErrorResponse",
             '429': "ErrorResponse",
             '422': "ValidationErrorResponse",
+            '503': "ErrorResponse",
         }
         response_data = self.api_client.call_api(
             *_param,

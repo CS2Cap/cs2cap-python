@@ -16,7 +16,7 @@ from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
 from datetime import date
-from pydantic import Field, StrictStr, field_validator
+from pydantic import Field, StrictBool, StrictInt, StrictStr, field_validator
 from typing import List, Optional
 from typing_extensions import Annotated
 from uuid import UUID
@@ -28,6 +28,7 @@ from cs2cap.models.portfolio_import_result import PortfolioImportResult
 from cs2cap.models.portfolio_item_out import PortfolioItemOut
 from cs2cap.models.portfolio_list_response import PortfolioListResponse
 from cs2cap.models.portfolio_out import PortfolioOut
+from cs2cap.models.portfolio_positions_response import PortfolioPositionsResponse
 from cs2cap.models.portfolio_request import PortfolioRequest
 from cs2cap.models.portfolio_response import PortfolioResponse
 from cs2cap.models.transaction_create_request import TransactionCreateRequest
@@ -115,6 +116,7 @@ class PortfolioApi:
             '403': "ErrorResponse",
             '429': "ErrorResponse",
             '422': "ValidationErrorResponse",
+            '409': "ErrorResponse",
             '400': "ErrorResponse",
             '404': "ErrorResponse",
         }
@@ -192,6 +194,7 @@ class PortfolioApi:
             '403': "ErrorResponse",
             '429': "ErrorResponse",
             '422': "ValidationErrorResponse",
+            '409': "ErrorResponse",
             '400': "ErrorResponse",
             '404': "ErrorResponse",
         }
@@ -269,6 +272,7 @@ class PortfolioApi:
             '403': "ErrorResponse",
             '429': "ErrorResponse",
             '422': "ValidationErrorResponse",
+            '409': "ErrorResponse",
             '400': "ErrorResponse",
             '404': "ErrorResponse",
         }
@@ -1014,6 +1018,7 @@ class PortfolioApi:
             '403': "ErrorResponse",
             '429': "ErrorResponse",
             '422': "ValidationErrorResponse",
+            '409': "ErrorResponse",
             '404': "ErrorResponse",
         }
         response_data = self.api_client.call_api(
@@ -1086,6 +1091,7 @@ class PortfolioApi:
             '403': "ErrorResponse",
             '429': "ErrorResponse",
             '422': "ValidationErrorResponse",
+            '409': "ErrorResponse",
             '404': "ErrorResponse",
         }
         response_data = self.api_client.call_api(
@@ -1158,6 +1164,7 @@ class PortfolioApi:
             '403': "ErrorResponse",
             '429': "ErrorResponse",
             '422': "ValidationErrorResponse",
+            '409': "ErrorResponse",
             '404': "ErrorResponse",
         }
         response_data = self.api_client.call_api(
@@ -1528,6 +1535,7 @@ class PortfolioApi:
         portfolio_id: UUID,
         currency: Annotated[Optional[StrictStr], Field(description="Target currency code. Defaults to the portfolio's base currency.")] = None,
         providers: Annotated[Optional[List[StrictStr]], Field(description="Provider keys to include. Repeat to pass multiple, e.g. providers=steam&providers=skinport. Omit for all providers.")] = None,
+        line_items: Annotated[Optional[StrictBool], Field(description="Include per-entry `line_items`. Set to false for totals only: `line_items` is returned empty and every total is unchanged.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1551,6 +1559,8 @@ class PortfolioApi:
         :type currency: str
         :param providers: Provider keys to include. Repeat to pass multiple, e.g. providers=steam&providers=skinport. Omit for all providers.
         :type providers: List[str]
+        :param line_items: Include per-entry `line_items`. Set to false for totals only: `line_items` is returned empty and every total is unchanged.
+        :type line_items: bool
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1577,6 +1587,7 @@ class PortfolioApi:
             portfolio_id=portfolio_id,
             currency=currency,
             providers=providers,
+            line_items=line_items,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1608,6 +1619,7 @@ class PortfolioApi:
         portfolio_id: UUID,
         currency: Annotated[Optional[StrictStr], Field(description="Target currency code. Defaults to the portfolio's base currency.")] = None,
         providers: Annotated[Optional[List[StrictStr]], Field(description="Provider keys to include. Repeat to pass multiple, e.g. providers=steam&providers=skinport. Omit for all providers.")] = None,
+        line_items: Annotated[Optional[StrictBool], Field(description="Include per-entry `line_items`. Set to false for totals only: `line_items` is returned empty and every total is unchanged.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1631,6 +1643,8 @@ class PortfolioApi:
         :type currency: str
         :param providers: Provider keys to include. Repeat to pass multiple, e.g. providers=steam&providers=skinport. Omit for all providers.
         :type providers: List[str]
+        :param line_items: Include per-entry `line_items`. Set to false for totals only: `line_items` is returned empty and every total is unchanged.
+        :type line_items: bool
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1657,6 +1671,7 @@ class PortfolioApi:
             portfolio_id=portfolio_id,
             currency=currency,
             providers=providers,
+            line_items=line_items,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1688,6 +1703,7 @@ class PortfolioApi:
         portfolio_id: UUID,
         currency: Annotated[Optional[StrictStr], Field(description="Target currency code. Defaults to the portfolio's base currency.")] = None,
         providers: Annotated[Optional[List[StrictStr]], Field(description="Provider keys to include. Repeat to pass multiple, e.g. providers=steam&providers=skinport. Omit for all providers.")] = None,
+        line_items: Annotated[Optional[StrictBool], Field(description="Include per-entry `line_items`. Set to false for totals only: `line_items` is returned empty and every total is unchanged.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1711,6 +1727,8 @@ class PortfolioApi:
         :type currency: str
         :param providers: Provider keys to include. Repeat to pass multiple, e.g. providers=steam&providers=skinport. Omit for all providers.
         :type providers: List[str]
+        :param line_items: Include per-entry `line_items`. Set to false for totals only: `line_items` is returned empty and every total is unchanged.
+        :type line_items: bool
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1737,6 +1755,7 @@ class PortfolioApi:
             portfolio_id=portfolio_id,
             currency=currency,
             providers=providers,
+            line_items=line_items,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1763,6 +1782,7 @@ class PortfolioApi:
         portfolio_id,
         currency,
         providers,
+        line_items,
         _request_auth,
         _content_type,
         _headers,
@@ -1795,6 +1815,10 @@ class PortfolioApi:
         if providers is not None:
             
             _query_params.append(('providers', providers))
+            
+        if line_items is not None:
+            
+            _query_params.append(('line_items', line_items))
             
         # process the header parameters
         # process the form parameters
@@ -1860,7 +1884,7 @@ class PortfolioApi:
     ) -> PortfolioHistoryPage:
         """Get Portfolio Value History
 
-        Replay saved-portfolio holdings from the transaction ledger and return daily historical valuation points priced from stored daily market closes. This endpoint is daily-only because portfolio transactions are date-granular.
+        Return daily historical valuation points for a saved portfolio. Each day's holdings are derived from the portfolio's recorded transactions and priced at that day's market close. This endpoint is daily-only because portfolio transactions are date-granular. Portfolios synced by the browser extension always use the holdings basis, whatever `basis` is requested.
 
         :param portfolio_id: (required)
         :type portfolio_id: UUID
@@ -1965,7 +1989,7 @@ class PortfolioApi:
     ) -> ApiResponse[PortfolioHistoryPage]:
         """Get Portfolio Value History
 
-        Replay saved-portfolio holdings from the transaction ledger and return daily historical valuation points priced from stored daily market closes. This endpoint is daily-only because portfolio transactions are date-granular.
+        Return daily historical valuation points for a saved portfolio. Each day's holdings are derived from the portfolio's recorded transactions and priced at that day's market close. This endpoint is daily-only because portfolio transactions are date-granular. Portfolios synced by the browser extension always use the holdings basis, whatever `basis` is requested.
 
         :param portfolio_id: (required)
         :type portfolio_id: UUID
@@ -2070,7 +2094,7 @@ class PortfolioApi:
     ) -> RESTResponseType:
         """Get Portfolio Value History
 
-        Replay saved-portfolio holdings from the transaction ledger and return daily historical valuation points priced from stored daily market closes. This endpoint is daily-only because portfolio transactions are date-granular.
+        Return daily historical valuation points for a saved portfolio. Each day's holdings are derived from the portfolio's recorded transactions and priced at that day's market close. This endpoint is daily-only because portfolio transactions are date-granular. Portfolios synced by the browser extension always use the holdings basis, whatever `basis` is requested.
 
         :param portfolio_id: (required)
         :type portfolio_id: UUID
@@ -2330,6 +2354,7 @@ class PortfolioApi:
             '403': "ErrorResponse",
             '429': "ErrorResponse",
             '422': "ValidationErrorResponse",
+            '409': "ErrorResponse",
             '404': "ErrorResponse",
             '503': "ErrorResponse",
         }
@@ -2407,6 +2432,7 @@ class PortfolioApi:
             '403': "ErrorResponse",
             '429': "ErrorResponse",
             '422': "ValidationErrorResponse",
+            '409': "ErrorResponse",
             '404': "ErrorResponse",
             '503': "ErrorResponse",
         }
@@ -2484,6 +2510,7 @@ class PortfolioApi:
             '403': "ErrorResponse",
             '429': "ErrorResponse",
             '422': "ValidationErrorResponse",
+            '409': "ErrorResponse",
             '404': "ErrorResponse",
             '503': "ErrorResponse",
         }
@@ -2578,6 +2605,8 @@ class PortfolioApi:
     def list_portfolio_items(
         self,
         portfolio_id: UUID,
+        item_id: Annotated[Optional[StrictInt], Field(description="Only entries of this catalog item.")] = None,
+        casket_id: Annotated[Optional[Annotated[str, Field(strict=True, max_length=32)]], Field(description="Only entries in this storage unit. Use `inventory` for entries outside any storage unit.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2597,6 +2626,10 @@ class PortfolioApi:
 
         :param portfolio_id: (required)
         :type portfolio_id: UUID
+        :param item_id: Only entries of this catalog item.
+        :type item_id: int
+        :param casket_id: Only entries in this storage unit. Use `inventory` for entries outside any storage unit.
+        :type casket_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2621,6 +2654,8 @@ class PortfolioApi:
 
         _param = self._list_portfolio_items_serialize(
             portfolio_id=portfolio_id,
+            item_id=item_id,
+            casket_id=casket_id,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2650,6 +2685,8 @@ class PortfolioApi:
     def list_portfolio_items_with_http_info(
         self,
         portfolio_id: UUID,
+        item_id: Annotated[Optional[StrictInt], Field(description="Only entries of this catalog item.")] = None,
+        casket_id: Annotated[Optional[Annotated[str, Field(strict=True, max_length=32)]], Field(description="Only entries in this storage unit. Use `inventory` for entries outside any storage unit.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2669,6 +2706,10 @@ class PortfolioApi:
 
         :param portfolio_id: (required)
         :type portfolio_id: UUID
+        :param item_id: Only entries of this catalog item.
+        :type item_id: int
+        :param casket_id: Only entries in this storage unit. Use `inventory` for entries outside any storage unit.
+        :type casket_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2693,6 +2734,8 @@ class PortfolioApi:
 
         _param = self._list_portfolio_items_serialize(
             portfolio_id=portfolio_id,
+            item_id=item_id,
+            casket_id=casket_id,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2722,6 +2765,8 @@ class PortfolioApi:
     def list_portfolio_items_without_preload_content(
         self,
         portfolio_id: UUID,
+        item_id: Annotated[Optional[StrictInt], Field(description="Only entries of this catalog item.")] = None,
+        casket_id: Annotated[Optional[Annotated[str, Field(strict=True, max_length=32)]], Field(description="Only entries in this storage unit. Use `inventory` for entries outside any storage unit.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2741,6 +2786,10 @@ class PortfolioApi:
 
         :param portfolio_id: (required)
         :type portfolio_id: UUID
+        :param item_id: Only entries of this catalog item.
+        :type item_id: int
+        :param casket_id: Only entries in this storage unit. Use `inventory` for entries outside any storage unit.
+        :type casket_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2765,6 +2814,8 @@ class PortfolioApi:
 
         _param = self._list_portfolio_items_serialize(
             portfolio_id=portfolio_id,
+            item_id=item_id,
+            casket_id=casket_id,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2789,6 +2840,8 @@ class PortfolioApi:
     def _list_portfolio_items_serialize(
         self,
         portfolio_id,
+        item_id,
+        casket_id,
         _request_auth,
         _content_type,
         _headers,
@@ -2813,6 +2866,14 @@ class PortfolioApi:
         if portfolio_id is not None:
             _path_params['portfolio_id'] = portfolio_id
         # process the query parameters
+        if item_id is not None:
+            
+            _query_params.append(('item_id', item_id))
+            
+        if casket_id is not None:
+            
+            _query_params.append(('casket_id', casket_id))
+            
         # process the header parameters
         # process the form parameters
         # process the body parameter
@@ -2835,6 +2896,384 @@ class PortfolioApi:
         return self.api_client.param_serialize(
             method='GET',
             resource_path='/v1/portfolio/{portfolio_id}/items',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    def list_portfolio_positions(
+        self,
+        portfolio_id: UUID,
+        limit: Annotated[Optional[Annotated[int, Field(le=200, strict=True, ge=1)]], Field(description="Positions per page.")] = None,
+        offset: Annotated[Optional[Annotated[int, Field(strict=True, ge=0)]], Field(description="Positions to skip.")] = None,
+        sort: Annotated[Optional[StrictStr], Field(description="Sort key.")] = None,
+        dir: Annotated[Optional[StrictStr], Field(description="Sort direction.")] = None,
+        q: Annotated[Optional[Annotated[str, Field(strict=True, max_length=100)]], Field(description="Case-insensitive substring of the market hash name.")] = None,
+        casket_id: Annotated[Optional[Annotated[str, Field(strict=True, max_length=32)]], Field(description="Only positions with at least one entry in this storage unit, with quantity, value and totals scoped to that unit's entries (`units` still lists every location). Use `inventory` for entries outside any storage unit.")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> PortfolioPositionsResponse:
+        """List Portfolio Positions
+
+        Items in a saved portfolio grouped by catalog item, valued at the best ask (honoring the portfolio's pinned price provider) and paginated. Each position carries its quantity per storage unit. Totals cover every position matching the filters, not just the page. Positions without price data sort last when sorting by value. All money values are in minor units (e.g. USD cents).
+
+        :param portfolio_id: (required)
+        :type portfolio_id: UUID
+        :param limit: Positions per page.
+        :type limit: int
+        :param offset: Positions to skip.
+        :type offset: int
+        :param sort: Sort key.
+        :type sort: str
+        :param dir: Sort direction.
+        :type dir: str
+        :param q: Case-insensitive substring of the market hash name.
+        :type q: str
+        :param casket_id: Only positions with at least one entry in this storage unit, with quantity, value and totals scoped to that unit's entries (`units` still lists every location). Use `inventory` for entries outside any storage unit.
+        :type casket_id: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._list_portfolio_positions_serialize(
+            portfolio_id=portfolio_id,
+            limit=limit,
+            offset=offset,
+            sort=sort,
+            dir=dir,
+            q=q,
+            casket_id=casket_id,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "PortfolioPositionsResponse",
+            '401': "ErrorResponse",
+            '403': "ErrorResponse",
+            '429': "ErrorResponse",
+            '422': "ValidationErrorResponse",
+            '404': "ErrorResponse",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def list_portfolio_positions_with_http_info(
+        self,
+        portfolio_id: UUID,
+        limit: Annotated[Optional[Annotated[int, Field(le=200, strict=True, ge=1)]], Field(description="Positions per page.")] = None,
+        offset: Annotated[Optional[Annotated[int, Field(strict=True, ge=0)]], Field(description="Positions to skip.")] = None,
+        sort: Annotated[Optional[StrictStr], Field(description="Sort key.")] = None,
+        dir: Annotated[Optional[StrictStr], Field(description="Sort direction.")] = None,
+        q: Annotated[Optional[Annotated[str, Field(strict=True, max_length=100)]], Field(description="Case-insensitive substring of the market hash name.")] = None,
+        casket_id: Annotated[Optional[Annotated[str, Field(strict=True, max_length=32)]], Field(description="Only positions with at least one entry in this storage unit, with quantity, value and totals scoped to that unit's entries (`units` still lists every location). Use `inventory` for entries outside any storage unit.")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[PortfolioPositionsResponse]:
+        """List Portfolio Positions
+
+        Items in a saved portfolio grouped by catalog item, valued at the best ask (honoring the portfolio's pinned price provider) and paginated. Each position carries its quantity per storage unit. Totals cover every position matching the filters, not just the page. Positions without price data sort last when sorting by value. All money values are in minor units (e.g. USD cents).
+
+        :param portfolio_id: (required)
+        :type portfolio_id: UUID
+        :param limit: Positions per page.
+        :type limit: int
+        :param offset: Positions to skip.
+        :type offset: int
+        :param sort: Sort key.
+        :type sort: str
+        :param dir: Sort direction.
+        :type dir: str
+        :param q: Case-insensitive substring of the market hash name.
+        :type q: str
+        :param casket_id: Only positions with at least one entry in this storage unit, with quantity, value and totals scoped to that unit's entries (`units` still lists every location). Use `inventory` for entries outside any storage unit.
+        :type casket_id: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._list_portfolio_positions_serialize(
+            portfolio_id=portfolio_id,
+            limit=limit,
+            offset=offset,
+            sort=sort,
+            dir=dir,
+            q=q,
+            casket_id=casket_id,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "PortfolioPositionsResponse",
+            '401': "ErrorResponse",
+            '403': "ErrorResponse",
+            '429': "ErrorResponse",
+            '422': "ValidationErrorResponse",
+            '404': "ErrorResponse",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def list_portfolio_positions_without_preload_content(
+        self,
+        portfolio_id: UUID,
+        limit: Annotated[Optional[Annotated[int, Field(le=200, strict=True, ge=1)]], Field(description="Positions per page.")] = None,
+        offset: Annotated[Optional[Annotated[int, Field(strict=True, ge=0)]], Field(description="Positions to skip.")] = None,
+        sort: Annotated[Optional[StrictStr], Field(description="Sort key.")] = None,
+        dir: Annotated[Optional[StrictStr], Field(description="Sort direction.")] = None,
+        q: Annotated[Optional[Annotated[str, Field(strict=True, max_length=100)]], Field(description="Case-insensitive substring of the market hash name.")] = None,
+        casket_id: Annotated[Optional[Annotated[str, Field(strict=True, max_length=32)]], Field(description="Only positions with at least one entry in this storage unit, with quantity, value and totals scoped to that unit's entries (`units` still lists every location). Use `inventory` for entries outside any storage unit.")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """List Portfolio Positions
+
+        Items in a saved portfolio grouped by catalog item, valued at the best ask (honoring the portfolio's pinned price provider) and paginated. Each position carries its quantity per storage unit. Totals cover every position matching the filters, not just the page. Positions without price data sort last when sorting by value. All money values are in minor units (e.g. USD cents).
+
+        :param portfolio_id: (required)
+        :type portfolio_id: UUID
+        :param limit: Positions per page.
+        :type limit: int
+        :param offset: Positions to skip.
+        :type offset: int
+        :param sort: Sort key.
+        :type sort: str
+        :param dir: Sort direction.
+        :type dir: str
+        :param q: Case-insensitive substring of the market hash name.
+        :type q: str
+        :param casket_id: Only positions with at least one entry in this storage unit, with quantity, value and totals scoped to that unit's entries (`units` still lists every location). Use `inventory` for entries outside any storage unit.
+        :type casket_id: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._list_portfolio_positions_serialize(
+            portfolio_id=portfolio_id,
+            limit=limit,
+            offset=offset,
+            sort=sort,
+            dir=dir,
+            q=q,
+            casket_id=casket_id,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "PortfolioPositionsResponse",
+            '401': "ErrorResponse",
+            '403': "ErrorResponse",
+            '429': "ErrorResponse",
+            '422': "ValidationErrorResponse",
+            '404': "ErrorResponse",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _list_portfolio_positions_serialize(
+        self,
+        portfolio_id,
+        limit,
+        offset,
+        sort,
+        dir,
+        q,
+        casket_id,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        if portfolio_id is not None:
+            _path_params['portfolio_id'] = portfolio_id
+        # process the query parameters
+        if limit is not None:
+            
+            _query_params.append(('limit', limit))
+            
+        if offset is not None:
+            
+            _query_params.append(('offset', offset))
+            
+        if sort is not None:
+            
+            _query_params.append(('sort', sort))
+            
+        if dir is not None:
+            
+            _query_params.append(('dir', dir))
+            
+        if q is not None:
+            
+            _query_params.append(('q', q))
+            
+        if casket_id is not None:
+            
+            _query_params.append(('casket_id', casket_id))
+            
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'BearerAuth'
+        ]
+
+        return self.api_client.param_serialize(
+            method='GET',
+            resource_path='/v1/portfolio/{portfolio_id}/positions',
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,
@@ -3464,6 +3903,7 @@ class PortfolioApi:
             '403': "ErrorResponse",
             '429': "ErrorResponse",
             '422': "ValidationErrorResponse",
+            '409': "ErrorResponse",
             '404': "ErrorResponse",
         }
         response_data = self.api_client.call_api(
@@ -3540,6 +3980,7 @@ class PortfolioApi:
             '403': "ErrorResponse",
             '429': "ErrorResponse",
             '422': "ValidationErrorResponse",
+            '409': "ErrorResponse",
             '404': "ErrorResponse",
         }
         response_data = self.api_client.call_api(
@@ -3616,6 +4057,7 @@ class PortfolioApi:
             '403': "ErrorResponse",
             '429': "ErrorResponse",
             '422': "ValidationErrorResponse",
+            '409': "ErrorResponse",
             '404': "ErrorResponse",
         }
         response_data = self.api_client.call_api(

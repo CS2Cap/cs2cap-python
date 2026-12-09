@@ -20,7 +20,7 @@ from typing_extensions import Self
 
 class AllProviders(str, Enum):
     """
-    All available provider keys.  Members are generated from canonical endpoint metadata.
+    All available provider keys.
     """
 
     """
@@ -40,7 +40,6 @@ class AllProviders(str, Enum):
     DMARKET = 'dmarket'
     DUPEFI = 'dupefi'
     ECOSTEAM = 'ecosteam'
-    GAMEBOOST = 'gameboost'
     HALOSKINS = 'haloskins'
     ITRADEGG = 'itradegg'
     LISSKINS = 'lisskins'
@@ -62,7 +61,6 @@ class AllProviders(str, Enum):
     SKINSWAP_T = 'skinswap_t'
     SKINVAULT = 'skinvault'
     STEAM = 'steam'
-    SWAPGG = 'swapgg'
     TRADEIT = 'tradeit'
     WAXPEER = 'waxpeer'
     WHITEMARKET = 'whitemarket'

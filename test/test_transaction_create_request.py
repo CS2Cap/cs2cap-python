@@ -35,6 +35,7 @@ class TestTransactionCreateRequest(unittest.TestCase):
         model = TransactionCreateRequest()
         if include_optional:
             return TransactionCreateRequest(
+                entry_id = '62ECB020-8429-30cc-01FF-CCfeEe150AC3',
                 item_id = 56,
                 market_hash_name = '',
                 phase = '',

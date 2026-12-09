@@ -42,7 +42,8 @@ class TestPriceSnapshot(unittest.TestCase):
                 time = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
                 price = 56,
                 currency = '',
-                quantity = 56
+                quantity = 56,
+                delisted_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f')
             )
         else:
             return PriceSnapshot(

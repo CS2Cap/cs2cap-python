@@ -25,7 +25,7 @@ from typing_extensions import Self
 
 class ValidationErrorItem(BaseModel):
     """
-    Single validation error entry returned by FastAPI/Pydantic.
+    Single field-level validation error entry returned for invalid request input.
     """ # noqa: E501
     type: StrictStr = Field(description="Validation error type (e.g., enum, greater_than)")
     loc: List[LocInner] = Field(description="Location of the error (e.g., ['query', 'limit'])")

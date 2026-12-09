@@ -36,13 +36,13 @@ class MarketIndicatorsItemData(BaseModel):
     market_hash_name: StrictStr = Field(description="Canonical Steam market hash name for the item.")
     phase: Optional[StrictStr] = None
     provider: StrictStr = Field(description="Provider key used by this API.")
-    interval: StrictStr = Field(description="Interval value.")
-    close_price_usd: Annotated[str, Field(strict=True)] = Field(description="USD-denominated value for close price.")
-    momentum: IndicatorMomentum = Field(description="Momentum value.")
-    volatility: IndicatorVolatility = Field(description="Volatility value.")
-    volume: IndicatorVolume = Field(description="Volume value.")
-    signals: IndicatorSignals = Field(description="Signals value.")
-    coverage: IndicatorDataCoverage = Field(description="Coverage value.")
+    interval: StrictStr = Field(description="Candle interval used for indicator computation.")
+    close_price_usd: Annotated[str, Field(strict=True)] = Field(description="Latest composite close price as a decimal string in major units of the requested `currency`. Despite the `_usd` suffix, it is USD only when `currency=USD`.")
+    momentum: IndicatorMomentum = Field(description="Momentum indicators. Price-level values (SMA, EMA, Bollinger Bands) are in major units of the requested `currency`; RSI is 0-100.")
+    volatility: IndicatorVolatility = Field(description="Volatility indicators. ATR and Keltner Channels are in major units of the requested `currency`.")
+    volume: IndicatorVolume = Field(description="Volume indicators. VWAP is in major units of the requested `currency`.")
+    signals: IndicatorSignals = Field(description="Signal labels derived from the indicators.")
+    coverage: IndicatorDataCoverage = Field(description="How many candles were available and which indicators they support.")
     __properties: ClassVar[List[str]] = ["item_id", "market_hash_name", "phase", "provider", "interval", "close_price_usd", "momentum", "volatility", "volume", "signals", "coverage"]
 
     @field_validator('close_price_usd')

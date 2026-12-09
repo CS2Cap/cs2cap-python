@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 **data_source** | **str** | Primary data source used to build this response. | 
 **freshness_sec** | **int** | Estimated freshness of source data in seconds. | 
 **window** | [**MarketTimeWindowMeta**](MarketTimeWindowMeta.md) |  | [optional] 
-**interval** | **str** | Interval value. | 
+**interval** | **str** | Candle interval used for indicator computation. | 
 **provider** | **str** |  | [optional] 
 
 ## Example

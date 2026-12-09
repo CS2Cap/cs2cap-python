@@ -28,7 +28,7 @@ class BatchPricesMeta(BaseModel):
     Response metadata for batch prices.
     """ # noqa: E501
     currency: StrictStr = Field(description="Currency code for all money values in this response.")
-    requested_item_count: StrictInt = Field(description="Number of item IDs in the request.")
+    requested_item_count: StrictInt = Field(description="Number of lookups in the request: `item_ids` plus `market_hash_names`, before de-duplication.")
     found_item_count: StrictInt = Field(description="Number of items with at least one price quote.")
     providers_queried: List[StrictStr] = Field(description="Provider keys queried.")
     generated_at: datetime = Field(description="UTC timestamp when this response was generated.")

@@ -18,7 +18,7 @@ import re  # noqa: F401
 import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
-from typing import Any, ClassVar, Dict, List
+from typing import Any, ClassVar, Dict, List, Optional
 from cs2cap.models.prices_filter_meta import PricesFilterMeta
 from typing import Optional, Set
 from typing_extensions import Self
@@ -30,7 +30,8 @@ class PricesMeta(BaseModel):
     currency: StrictStr = Field(description="ISO 4217 currency code for the value context.")
     filters: PricesFilterMeta = Field(description="Effective request filters applied to this response.")
     providers_queried: List[StrictStr] = Field(description="Provider keys queried.")
-    __properties: ClassVar[List[str]] = ["currency", "filters", "providers_queried"]
+    unavailable_providers: Optional[List[StrictStr]] = Field(default=None, description="Providers in this query whose data is temporarily unavailable, so the response has no rows for them. Empty when every queried provider is available.")
+    __properties: ClassVar[List[str]] = ["currency", "filters", "providers_queried", "unavailable_providers"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -88,7 +89,8 @@ class PricesMeta(BaseModel):
         _obj = cls.model_validate({
             "currency": obj.get("currency"),
             "filters": PricesFilterMeta.from_dict(obj["filters"]) if obj.get("filters") is not None else None,
-            "providers_queried": obj.get("providers_queried")
+            "providers_queried": obj.get("providers_queried"),
+            "unavailable_providers": obj.get("unavailable_providers")
         })
         return _obj
 

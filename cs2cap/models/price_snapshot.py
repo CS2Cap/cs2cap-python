@@ -31,11 +31,12 @@ class PriceSnapshot(BaseModel):
     market_hash_name: StrictStr = Field(description="Canonical Steam market hash name for the item.")
     phase: Optional[StrictStr] = None
     provider: StrictStr = Field(description="Provider key used by this API.")
-    time: datetime = Field(description="Time value.")
+    time: datetime = Field(description="ISO 8601 UTC timestamp of the price observation.")
     price: StrictInt = Field(description="Money amount in minor units of the response currency (for example USD cents when currency=USD). Divide by 100 for display.")
     currency: StrictStr = Field(description="ISO 4217 currency code for the value context.")
-    quantity: StrictInt = Field(description="Quantity value.")
-    __properties: ClassVar[List[str]] = ["item_id", "market_hash_name", "phase", "provider", "time", "price", "currency", "quantity"]
+    quantity: StrictInt = Field(description="Number of listings available at this observation.")
+    delisted_at: Optional[datetime] = None
+    __properties: ClassVar[List[str]] = ["item_id", "market_hash_name", "phase", "provider", "time", "price", "currency", "quantity", "delisted_at"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -81,6 +82,11 @@ class PriceSnapshot(BaseModel):
         if self.phase is None and "phase" in self.model_fields_set:
             _dict['phase'] = None
 
+        # set to None if delisted_at (nullable) is None
+        # and model_fields_set contains the field
+        if self.delisted_at is None and "delisted_at" in self.model_fields_set:
+            _dict['delisted_at'] = None
+
         return _dict
 
     @classmethod
@@ -100,7 +106,8 @@ class PriceSnapshot(BaseModel):
             "time": obj.get("time"),
             "price": obj.get("price"),
             "currency": obj.get("currency"),
-            "quantity": obj.get("quantity")
+            "quantity": obj.get("quantity"),
+            "delisted_at": obj.get("delisted_at")
         })
         return _obj
 

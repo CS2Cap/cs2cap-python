@@ -40,11 +40,11 @@ class TestMarketArbitrageItem(unittest.TestCase):
                 phase = '',
                 buy_provider = '',
                 sell_provider = '',
-                buy_price_usd = ERROR_TO_EXAMPLE_VALUE,
-                sell_price_usd = ERROR_TO_EXAMPLE_VALUE,
+                buy_price_usd = '1.23',
+                sell_price_usd = '1.23',
                 gross_spread_pct = 1.337,
-                estimated_fees_usd = ERROR_TO_EXAMPLE_VALUE,
-                net_profit_usd = ERROR_TO_EXAMPLE_VALUE,
+                estimated_fees_usd = '1.23',
+                net_profit_usd = '1.23',
                 last_updated = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f')
             )
         else:
@@ -53,11 +53,11 @@ class TestMarketArbitrageItem(unittest.TestCase):
                 market_hash_name = '',
                 buy_provider = '',
                 sell_provider = '',
-                buy_price_usd = ERROR_TO_EXAMPLE_VALUE,
-                sell_price_usd = ERROR_TO_EXAMPLE_VALUE,
+                buy_price_usd = '1.23',
+                sell_price_usd = '1.23',
                 gross_spread_pct = 1.337,
-                estimated_fees_usd = ERROR_TO_EXAMPLE_VALUE,
-                net_profit_usd = ERROR_TO_EXAMPLE_VALUE,
+                estimated_fees_usd = '1.23',
+                net_profit_usd = '1.23',
                 last_updated = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
         )
         """

@@ -12,6 +12,7 @@ Name | Type | Description | Notes
 **quantity** | **int** | Available quantity at this provider. | 
 **timestamp** | **datetime** |  | [optional] 
 **last_updated** | **datetime** |  | [optional] 
+**stale** | **bool** | &#x60;true&#x60; when the provider&#39;s most recent scan did not include this listing. The price shown is the last one observed and may no longer be available. | [optional] [default to False]
 
 ## Example
 

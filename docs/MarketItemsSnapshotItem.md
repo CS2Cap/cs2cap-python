@@ -9,7 +9,7 @@ Name | Type | Description | Notes
 **item_id** | **int** | Normalized catalog item ID used by this API. | 
 **market_hash_name** | **str** | Canonical Steam market hash name for the item. | 
 **phase** | **str** |  | [optional] 
-**summary** | [**MarketItemAnalyticsSummary**](MarketItemAnalyticsSummary.md) | Summary value. | 
+**summary** | [**MarketItemAnalyticsSummary**](MarketItemAnalyticsSummary.md) | Item-level market summary. | 
 
 ## Example
 

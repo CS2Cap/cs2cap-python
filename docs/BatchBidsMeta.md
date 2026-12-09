@@ -7,7 +7,7 @@ Response metadata for batch bids.
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **currency** | **str** | Currency code for all money values in this response. | 
-**requested_item_count** | **int** | Number of item IDs in the request. | 
+**requested_item_count** | **int** | Number of lookups in the request: &#x60;item_ids&#x60; plus &#x60;market_hash_names&#x60;, before de-duplication. | 
 **found_item_count** | **int** | Number of items with at least one bid quote. | 
 **providers_queried** | **List[str]** | Provider keys queried. | 
 **generated_at** | **datetime** | UTC timestamp when this response was generated. | 

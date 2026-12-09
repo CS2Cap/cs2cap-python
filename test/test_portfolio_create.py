@@ -35,7 +35,9 @@ class TestPortfolioCreate(unittest.TestCase):
         model = PortfolioCreate()
         if include_optional:
             return PortfolioCreate(
-                name = '0'
+                name = '0',
+                icon_shape = 'circle',
+                icon_color = 1.0
             )
         else:
             return PortfolioCreate(

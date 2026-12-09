@@ -10,10 +10,11 @@ Name | Type | Description | Notes
 **market_hash_name** | **str** | Canonical Steam market hash name for the item. | 
 **phase** | **str** |  | [optional] 
 **provider** | **str** | Provider key used by this API. | 
-**time** | **datetime** | Time value. | 
+**time** | **datetime** | ISO 8601 UTC timestamp of the price observation. | 
 **price** | **int** | Money amount in minor units of the response currency (for example USD cents when currency&#x3D;USD). Divide by 100 for display. | 
 **currency** | **str** | ISO 4217 currency code for the value context. | 
-**quantity** | **int** | Quantity value. | 
+**quantity** | **int** | Number of listings available at this observation. | 
+**delisted_at** | **datetime** |  | [optional] 
 
 ## Example
 

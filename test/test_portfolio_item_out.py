@@ -42,15 +42,20 @@ class TestPortfolioItemOut(unittest.TestCase):
                 quantity = 56,
                 source = '',
                 steam_assetid = '',
+                gc_item_id = '',
+                casket_id = '',
                 float_value = 1.337,
                 paint_seed = 56,
                 inspect_link = '',
                 name_tag = '',
                 stickers = [
-                    cs2cap.models.sticker_info.StickerInfo(
+                    cs2cap.models.placed_sticker_info.PlacedStickerInfo(
                         name = '', 
                         slot = 56, 
-                        wear = 1.337, )
+                        wear = 1.337, 
+                        offset_x = 1.337, 
+                        offset_y = 1.337, 
+                        rotation = 1.337, )
                     ],
                 charms = [
                     cs2cap.models.charm_info.CharmInfo(

@@ -9,6 +9,7 @@ Name | Type | Description | Notes
 **currency** | **str** | ISO 4217 currency code for the value context. | 
 **filters** | [**PricesFilterMeta**](PricesFilterMeta.md) | Effective request filters applied to this response. | 
 **providers_queried** | **List[str]** | Provider keys queried. | 
+**unavailable_providers** | **List[str]** | Providers in this query whose data is temporarily unavailable, so the response has no rows for them. Empty when every queried provider is available. | [optional] 
 
 ## Example
 

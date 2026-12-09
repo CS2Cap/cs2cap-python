@@ -17,8 +17,8 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field
-from typing import Any, ClassVar, Dict, List
+from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
+from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
 from typing import Optional, Set
 from typing_extensions import Self
@@ -28,7 +28,19 @@ class PortfolioCreate(BaseModel):
     Request body for POST /v1/portfolio.
     """ # noqa: E501
     name: Annotated[str, Field(min_length=1, strict=True, max_length=100)] = Field(description="Display name for this portfolio.")
-    __properties: ClassVar[List[str]] = ["name"]
+    icon_shape: Optional[StrictStr] = None
+    icon_color: Optional[Annotated[int, Field(le=8, strict=True, ge=1)]] = None
+    __properties: ClassVar[List[str]] = ["name", "icon_shape", "icon_color"]
+
+    @field_validator('icon_shape')
+    def icon_shape_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['circle', 'triangle', 'square', 'diamond', 'hexagon']):
+            raise ValueError("must be one of enum values ('circle', 'triangle', 'square', 'diamond', 'hexagon')")
+        return value
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -69,6 +81,16 @@ class PortfolioCreate(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # set to None if icon_shape (nullable) is None
+        # and model_fields_set contains the field
+        if self.icon_shape is None and "icon_shape" in self.model_fields_set:
+            _dict['icon_shape'] = None
+
+        # set to None if icon_color (nullable) is None
+        # and model_fields_set contains the field
+        if self.icon_color is None and "icon_color" in self.model_fields_set:
+            _dict['icon_color'] = None
+
         return _dict
 
     @classmethod
@@ -81,7 +103,9 @@ class PortfolioCreate(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "name": obj.get("name")
+            "name": obj.get("name"),
+            "icon_shape": obj.get("icon_shape"),
+            "icon_color": obj.get("icon_color")
         })
         return _obj
 

@@ -6,7 +6,7 @@ Preset time window used for the analytics query.
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**timeframe** | **str** | Requested liquidity horizon. Liquidity v2 currently normalizes all requests to its canonical 24h score, which smooths confirmed 24h/7d/30d sales evidence. | 
+**timeframe** | **str** | Liquidity scoring horizon. Always &#x60;24h&#x60;. | 
 
 ## Example
 

@@ -7,7 +7,7 @@ FX rates response - returns USD to X conversion rates.
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **timestamp** | **datetime** |  | [optional] 
-**rates** | **Dict[str, float]** | Rates value. | 
+**rates** | **Dict[str, float]** | Map of ISO 4217 currency code to units of that currency per 1 USD. | 
 
 ## Example
 

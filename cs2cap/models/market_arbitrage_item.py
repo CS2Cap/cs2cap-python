@@ -38,7 +38,7 @@ class MarketArbitrageItem(BaseModel):
     gross_spread_pct: Union[StrictFloat, StrictInt] = Field(description="Gross spread percentage.")
     estimated_fees_usd: Annotated[str, Field(strict=True)] = Field(description="Money amount as a decimal string in USD major units (for example \"25.82\").")
     net_profit_usd: Annotated[str, Field(strict=True)] = Field(description="Money amount as a decimal string in USD major units (for example \"25.82\").")
-    last_updated: datetime = Field(description="ISO 8601 UTC timestamp when this record was last ingested or processed.")
+    last_updated: datetime = Field(description="ISO 8601 UTC timestamp when this data was last refreshed.")
     __properties: ClassVar[List[str]] = ["item_id", "market_hash_name", "phase", "buy_provider", "sell_provider", "buy_price_usd", "sell_price_usd", "gross_spread_pct", "estimated_fees_usd", "net_profit_usd", "last_updated"]
 
     @field_validator('buy_price_usd')

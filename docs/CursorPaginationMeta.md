@@ -1,6 +1,6 @@
 # CursorPaginationMeta
 
-Cursor pagination metadata for keyset-based endpoints.
+Pagination metadata for cursor-paginated endpoints.
 
 ## Properties
 
@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **limit** | **int** | Items returned per page. | 
 **has_next** | **bool** | Whether another page can be requested with &#x60;next_cursor&#x60;. | 
-**has_prev** | **bool** | Whether this response was derived from a cursor-aware follow-up request. | 
+**has_prev** | **bool** | Whether this page was requested with a cursor (&#x60;false&#x60; on the first page). | 
 **next_cursor** | **str** |  | 
 
 ## Example

@@ -36,7 +36,7 @@ class TestMarketIndexGroup(unittest.TestCase):
         if include_optional:
             return MarketIndexGroup(
                 group = '',
-                marketcap_usd = ERROR_TO_EXAMPLE_VALUE,
+                marketcap_usd = '1.23',
                 item_count = 56,
                 included_count = 56,
                 excluded_count = 56
@@ -44,7 +44,7 @@ class TestMarketIndexGroup(unittest.TestCase):
         else:
             return MarketIndexGroup(
                 group = '',
-                marketcap_usd = ERROR_TO_EXAMPLE_VALUE,
+                marketcap_usd = '1.23',
                 item_count = 56,
                 included_count = 56,
                 excluded_count = 56,
